@@ -6,70 +6,128 @@
 <title>أدلة دراسة الذكاء الاصطناعي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Cairo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#000;--panel:#140b05;--line:#3a1d0a;--or:#ff7a1a;--ord:#d9480f;--tx:#f4ede6;--mut:#b3a191;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#050507;--panel:#111116;--line:#2a2515;--g:#d4af37;--g2:#f5d76e;--gd:#b8941f;--tx:#ece6d3;--mut:#9a927c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*:before,*:after{box-sizing:inherit}
-html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.8 Cairo,Tahoma,sans-serif}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--tx);font:400 17px/1.8 Cairo,Tahoma,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--g),var(--g2))}
 h1,h2,h3{font-family:"Chakra Petch",Cairo,sans-serif;line-height:1.3;margin:0 0 .4em}
-h1{font-size:clamp(34px,8vw,68px)}
-main{max-width:900px;margin:auto;padding:0 18px 60px}
-.top{display:flex;justify-content:flex-end;padding:12px 0}
-.tg{display:flex;gap:6px}
-.tg button{color:var(--tx);font:inherit;font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:20px;background:none;cursor:pointer}
-.tg button.on,.tg button:hover{background:var(--or);color:#000;border-color:var(--or)}
-:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+main{max-width:1000px;margin:auto;padding:0 18px 50px}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
 body.en [lang=ar]{display:none}body.ar [lang=en]{display:none}
 span[lang]{display:block}
 span[lang=en]{direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif}
-.hero{text-align:center;padding:20px 0 30px}
-.hero svg{width:100%;max-width:520px;height:auto}
-.hero p{color:var(--mut);max-width:56ch;margin:8px auto}
-svg text{font-family:"Chakra Petch",sans-serif;fill:var(--tx)}
-.list{display:grid;gap:14px;margin-top:10px}
-.ch{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--tx);text-decoration:none}
-.ch .n{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 22px "Chakra Petch",sans-serif;border:2px solid var(--line);color:var(--mut)}
-.ch .t{flex:1}.ch h3{font-size:19px;margin:0}
-.ch .t span[lang=en]{color:var(--mut);font-size:14.5px}
-.ch .go{flex:none;font-weight:800;color:#000;background:var(--or);padding:6px 18px;border-radius:20px}
-.ch.on{border-color:var(--or);background:#ff7a1a14}
-.ch.on .n{background:var(--or);color:#000;border-color:var(--or)}
-.ch.on:hover{background:#ff7a1a26}
-.ch.off{opacity:.55}.ch.off .go{background:none;color:var(--mut);border:1px solid var(--line)}
-.stat{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
-.stat i{font-style:normal;font-size:13px;color:var(--or);border:1px solid var(--ord);border-radius:12px;padding:0 10px;line-height:1.7}
-footer{text-align:center;color:var(--mut);font-size:14px;margin-top:40px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{font:700 14px "Chakra Petch",sans-serif;letter-spacing:3px;color:var(--g);direction:ltr;display:flex;align-items:center;gap:8px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--g2);box-shadow:0 0 10px var(--g2);animation:pulse 1.6s infinite}
+.tg{display:flex;gap:6px;background:rgba(17,17,22,.8);border:1px solid var(--line);border-radius:24px;padding:3px}
+.tg button{color:var(--tx);font:inherit;font-size:14px;padding:3px 14px;border:0;border-radius:20px;background:none;cursor:pointer;transition:.2s}
+.tg button.on,.tg button:hover{background:linear-gradient(90deg,var(--g),var(--g2));color:#000}
+.hero{text-align:center;padding:36px 20px 30px;margin-top:8px;border:1px solid rgba(212,175,55,.5);border-radius:26px;background:radial-gradient(ellipse at top,rgba(212,175,55,.2),rgba(8,8,12,.82) 70%);box-shadow:0 0 50px rgba(212,175,55,.14);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(245,215,110,.12) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s infinite}
+.badge{display:inline-block;font:700 12px "Chakra Petch",sans-serif;letter-spacing:4px;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:2px 16px;margin-bottom:14px}
+h1{font-size:clamp(34px,8vw,72px);background:linear-gradient(90deg,var(--g),var(--g2),var(--g));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite;letter-spacing:1px;direction:ltr}
+.tick{height:34px;position:relative;font:700 20px "Chakra Petch",sans-serif;color:var(--g2);direction:ltr;margin-bottom:6px}
+.tick span{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:.5s}
+.tick span.on{opacity:1;transform:none}
+.hero p{color:var(--mut);max-width:58ch;margin:6px auto 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
+.stats div{text-align:center;background:rgba(17,17,22,.88);border:1px solid var(--line);border-radius:16px;padding:12px 6px;transition:.25s}
+.stats div:hover{border-color:var(--g);transform:translateY(-3px)}
+.stats b{display:block;font:700 clamp(26px,5vw,38px) "Chakra Petch",sans-serif;color:var(--g2);line-height:1.2;direction:ltr}
+.stats small{color:var(--mut);font-size:14px}
+.sec-t{display:flex;align-items:center;gap:14px;margin:34px 0 14px}
+.sec-t h2{font-size:22px;margin:0;color:var(--g);white-space:nowrap}
+.sec-t:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--g),transparent)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.ch{--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;gap:14px;background:rgba(17,17,22,.9);border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--tx);text-decoration:none;overflow:hidden;transition:transform .15s,border-color .25s,box-shadow .25s;transform-style:preserve-3d;opacity:0;translate:0 24px}
+.ch.show{opacity:1;translate:0 0;transition:opacity .7s,translate .7s,transform .15s,border-color .25s,box-shadow .25s}
+.ch:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(212,175,55,.22),transparent 60%);opacity:0;transition:.25s}
+.ch:hover{border-color:var(--g);box-shadow:0 0 34px rgba(212,175,55,.28)}
+.ch:hover:before{opacity:1}
+.ch>*{position:relative}
+.head{display:flex;align-items:center;gap:16px}
+.n{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:700 26px "Chakra Petch",sans-serif;color:#000;background:linear-gradient(135deg,var(--g),var(--g2));box-shadow:0 0 18px rgba(212,175,55,.45)}
+.head h3{font-size:20px;margin:0}
+.head h3 span[lang=en]{color:var(--mut);font-size:15px;font-weight:500}
+.desc{color:var(--mut);font-size:15.5px;margin:0}
+.desc span[lang=en]{font-size:14.5px}
+.stat{display:flex;gap:8px;flex-wrap:wrap}
+.stat i{font-style:normal;font-size:13px;color:var(--g2);border:1px solid var(--gd);background:rgba(212,175,55,.07);border-radius:14px;padding:0 12px;line-height:1.8}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.go{font-weight:800;color:#000;background:linear-gradient(90deg,var(--g),var(--g2));padding:6px 22px;border-radius:22px;transition:.25s;display:flex;gap:8px;align-items:center}
+.go b{display:inline-block;transition:.25s}
+.ch:hover .go{box-shadow:0 0 20px rgba(245,215,110,.5)}
+.ch:hover .go b{transform:translateX(-6px)}
+.tag{font:700 12px "Chakra Petch",sans-serif;color:var(--mut);letter-spacing:2px;direction:ltr}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:44px}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes sheen{60%,100%{transform:translateX(120%)}}
+@keyframes pulse{50%{opacity:.3}}
+@media(max-width:560px){.stats small{font-size:12.5px}.ch{padding:18px}.n{width:50px;height:50px;font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch{opacity:1;translate:0 0}}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas><div id="prog"></div>
 <main>
-<div class="top"><div class="tg" role="group" aria-label="Language"><button class="on" data-l="">AR + EN</button><button data-l="ar">عربي</button><button data-l="en">EN</button></div></div>
+<div class="top"><div class="brand"><i></i>AI STUDY HUB</div><div class="tg" role="group" aria-label="Language"><button class="on" data-l="">AR + EN</button><button data-l="ar">عربي</button><button data-l="en">EN</button></div></div>
+
 <header class="hero">
-<svg viewBox="0 0 560 160" role="img" aria-label="Neural network diagram">
-<g stroke="#d9480f" stroke-width="1.2" opacity=".8"><path d="M60 30L200 25M60 30L200 80M60 30L200 135M60 80L200 25M60 80L200 80M60 80L200 135M60 130L200 25M60 130L200 80M60 130L200 135M200 25L360 50M200 25L360 115M200 80L360 50M200 80L360 115M200 135L360 50M200 135L360 115M360 50L500 80M360 115L500 80"/></g>
-<g fill="#ff7a1a"><circle cx="60" cy="30" r="9"/><circle cx="60" cy="80" r="9"/><circle cx="60" cy="130" r="9"/><circle cx="200" cy="25" r="9"/><circle cx="200" cy="80" r="9"/><circle cx="200" cy="135" r="9"/><circle cx="360" cy="50" r="9"/><circle cx="360" cy="115" r="9"/><circle cx="500" cy="80" r="13"/></g>
-</svg>
+<span class="badge">INTRODUCTION TO AI</span>
 <h1>Introduction to AI</h1>
-<p><span lang="ar"><b style="color:var(--or)">أدلة الدراسة</b>: اختر الفصل لتبدأ المراجعة. كل دليل بالعربية والإنجليزية مع أمثلة وبطاقات واختبار.</span><span lang="en">Study guides: pick a chapter to start reviewing. Each guide is bilingual with examples, flashcards and a quiz.</span></p>
+<div class="tick" aria-hidden="true"><span class="on">Agents · Rationality</span><span>Search · Heuristics</span><span>Learn · Decide · Act</span><span>Think like a machine</span></div>
+<p><span lang="ar"><b style="color:var(--g)">أدلة الدراسة</b>: اختر الفصل لتبدأ المراجعة. كل دليل بالعربية والإنجليزية مع أمثلة وبطاقات واختبار.</span><span lang="en">Study guides: pick a chapter to start reviewing. Each guide is bilingual with examples, flashcards and a quiz.</span></p>
 </header>
+
+<div class="stats">
+<div><b data-n="2">0</b><small><span lang="ar">فصلان</span><span lang="en">Chapters</span></small></div>
+<div><b data-n="30">0</b><small><span lang="ar">بطاقة تعليمية</span><span lang="en">Flashcards</span></small></div>
+<div><b data-n="36">0</b><small><span lang="ar">سؤال اختبار</span><span lang="en">Quiz questions</span></small></div>
+</div>
+
+<div class="sec-t"><h2><span lang="ar">الفصول</span><span lang="en">Chapters</span></h2></div>
 <div class="list">
-<a class="ch on" href="ch1.html">
-<div class="n">1</div>
-<div class="t"><h3><span lang="ar">الفصل الأول: مقدمة في الذكاء الاصطناعي</span><span lang="en">Chapter 1: Introduction to Artificial Intelligence</span></h3>
-<div class="stat"><i><span lang="ar">شرح</span><span lang="en">Explanations</span></i><i><span lang="ar">14 بطاقة</span><span lang="en">14 flashcards</span></i><i><span lang="ar">16 سؤال</span><span lang="en">16-question quiz</span></i></div></div>
-<div class="go"><span lang="ar">ادخل</span><span lang="en">Open</span></div>
+<a class="ch" href="ch1.html">
+<div class="head"><div class="n">1</div><h3><span lang="ar">الفصل الأول: مقدمة في الذكاء الاصطناعي</span><span lang="en">Chapter 1: Introduction to Artificial Intelligence</span></h3></div>
+<p class="desc"><span lang="ar">الوكلاء الأذكياء، العقلانية، أنواع الذكاء الاصطناعي، وتاريخه.</span><span lang="en">Intelligent agents, rationality, types of AI and its history.</span></p>
+<div class="stat"><i><span lang="ar">شرح</span><span lang="en">Explanations</span></i><i><span lang="ar">14 بطاقة</span><span lang="en">14 flashcards</span></i><i><span lang="ar">16 سؤال</span><span lang="en">16-question quiz</span></i></div>
+<div class="foot"><span class="tag">CH 01</span><div class="go"><span lang="ar">ادخل</span><span lang="en">Open</span><b>←</b></div></div>
 </a>
-<div class="ch off"><div class="n">2</div><div class="t"><h3><span lang="ar">الفصل الثاني</span><span lang="en">Chapter 2</span></h3></div><div class="go"><span lang="ar">قريبًا</span><span lang="en">Soon</span></div></div>
-<a class="ch on" href="ch3.html">
-<div class="n">3</div>
-<div class="t"><h3><span lang="ar">الفصل الثالث: حل المشكلات بالبحث</span><span lang="en">Chapter 3: Solving Problems by Searching</span></h3>
-<div class="stat"><i><span lang="ar">شرح + أمثلة محلولة</span><span lang="en">Explanations + solved examples</span></i><i><span lang="ar">16 بطاقة</span><span lang="en">16 flashcards</span></i><i><span lang="ar">20 سؤال</span><span lang="en">20-question quiz</span></i></div></div>
-<div class="go"><span lang="ar">ادخل</span><span lang="en">Open</span></div>
+<a class="ch" href="ch3.html">
+<div class="head"><div class="n">3</div><h3><span lang="ar">الفصل الثالث: حل المشكلات بالبحث</span><span lang="en">Chapter 3: Solving Problems by Searching</span></h3></div>
+<p class="desc"><span lang="ar">صياغة المشكلات، البحث غير المستنير والمستنير، مع أمثلة محلولة.</span><span lang="en">Problem formulation, uninformed and informed search, with solved examples.</span></p>
+<div class="stat"><i><span lang="ar">شرح + أمثلة محلولة</span><span lang="en">Explanations + solved examples</span></i><i><span lang="ar">16 بطاقة</span><span lang="en">16 flashcards</span></i><i><span lang="ar">20 سؤال</span><span lang="en">20-question quiz</span></i></div>
+<div class="foot"><span class="tag">CH 03</span><div class="go"><span lang="ar">ادخل</span><span lang="en">Open</span><b>←</b></div></div>
 </a>
 </div>
 <footer><span lang="ar">الفصل الدراسي الثاني 2025-2026</span><span lang="en">Second Semester 2025-2026</span></footer>
 </main>
 <script>
 document.querySelectorAll(".tg button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tg button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.body.className=b.dataset.l}});
+var tk=document.querySelectorAll(".tick span"),ti=0;setInterval(function(){tk[ti].classList.remove("on");ti=(ti+1)%tk.length;tk[ti].classList.add("on")},2200);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+if(e.target.dataset.n){var el=e.target,n=+el.dataset.n,t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+else e.target.classList.add("show")})},{threshold:.2});
+document.querySelectorAll("[data-n]").forEach(function(e){io.observe(e)});
+document.querySelectorAll(".ch").forEach(function(c,i){c.style.transitionDelay=(i*.15)+"s";io.observe(c);
+c.addEventListener("mousemove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");c.style.transform="perspective(900px) rotateX("+((.5-y)*6)+"deg) rotateY("+((x-.5)*6)+"deg)"});
+c.addEventListener("mouseleave",function(){c.style.transform=""})});
+addEventListener("scroll",function(){var d=document.documentElement;document.getElementById("prog").style.width=(scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+"%"});
+(function(){var cv=document.getElementById("bg"),cx=cv.getContext("2d"),N=[],P=[],M={x:-999,y:-999},W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;N=[];var c=Math.min(90,Math.round(W*H/16000));for(var i=0;i<c;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:1.2+Math.random()*1.8})}
+rs();addEventListener("resize",rs);addEventListener("mousemove",function(e){M.x=e.clientX;M.y=e.clientY});addEventListener("touchmove",function(e){M.x=e.touches[0].clientX;M.y=e.touches[0].clientY},{passive:true});
+setInterval(function(){var a=N[Math.random()*N.length|0],b=N[Math.random()*N.length|0];if(a&&b&&Math.hypot(a.x-b.x,a.y-b.y)<150)P.push({a:a,b:b,t:0})},180);
+function f(){cx.clearRect(0,0,W,H);
+for(var i=0;i<N.length;i++){var a=N[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+var dm=Math.hypot(a.x-M.x,a.y-M.y);if(dm<150){a.x+=(M.x-a.x)*.012;a.y+=(M.y-a.y)*.012;cx.strokeStyle="rgba(245,215,110,"+(.5*(1-dm/150))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(M.x,M.y);cx.stroke()}
+cx.fillStyle="rgba(245,215,110,.85)";cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill();
+for(var j=i+1;j<N.length;j++){var b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){cx.strokeStyle="rgba(212,175,55,"+(.22*(1-d/140))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+P=P.filter(function(p){p.t+=.03;var x=p.a.x+(p.b.x-p.a.x)*p.t,y=p.a.y+(p.b.y-p.a.y)*p.t;cx.fillStyle="#fff6c8";cx.shadowColor="#f5d76e";cx.shadowBlur=12;cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill();cx.shadowBlur=0;return p.t<1});
+requestAnimationFrame(f)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f();
+})();
 </script>
 </body>
 </html>

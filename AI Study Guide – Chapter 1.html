@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Study Guide – Chapter 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600&display=swap">
+<style>
+:root{--bg:#07070a;--card:#111116;--tx:#ece6d3;--mut:#9a927c;--g:#d4af37;--g2:#f5d76e;--bd:#2a2515;--ok:#4cc38a;--no:#e5604d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07070a}}
+:root[data-theme="dark"]{--bg:#07070a}
+*{box-sizing:border-box}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 'Segoe UI',system-ui,sans-serif}
+#bg{position:fixed;inset:0;z-index:-1}
+header{text-align:center;padding:48px 16px 20px}
+h1{font-size:clamp(26px,5vw,44px);margin:0;background:linear-gradient(90deg,var(--g),var(--g2),var(--g));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+header p{color:var(--mut);margin:8px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px;background:rgba(7,7,10,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+button,.chip{font:inherit;cursor:pointer;border:1px solid var(--g);background:transparent;color:var(--g);border-radius:20px;padding:5px 14px;font-size:14px;transition:.2s}
+button:hover,.chip.on{background:var(--g);color:#000}
+#tr{background:linear-gradient(90deg,var(--g),var(--g2));color:#000;font-weight:700}
+main{max-width:900px;margin:auto;padding:16px}
+.sec{background:rgba(17,17,22,.92);border:1px solid var(--bd);border-radius:14px;margin:18px 0;overflow:hidden;box-shadow:0 0 24px rgba(212,175,55,.05)}
+.sec>h2{margin:0;padding:14px 18px;cursor:pointer;font-size:19px;color:var(--g2);display:flex;justify-content:space-between;border-bottom:1px solid var(--bd)}
+.sec>h2:after{content:'▾';transition:.3s}.sec.shut>h2:after{transform:rotate(-90deg)}
+.sec.shut .body{display:none}
+.body{padding:8px 18px 16px}
+.pt{padding:9px 0;border-bottom:1px dashed var(--bd);cursor:pointer}
+.pt:last-child{border:0}
+.pt b{color:var(--g)}
+.ar{display:none;direction:rtl;text-align:right;color:var(--g2);opacity:.9;margin-top:5px;padding-right:10px;border-right:3px solid var(--g);font-size:15px}
+.showar .ar,.pt.open .ar{display:block}
+.star{background:rgba(212,175,55,.08);border:1px solid var(--g);border-radius:10px;padding:10px 14px;margin:10px 0}
+.star:before{content:'★ KEY POINT  ';color:var(--g);font-weight:700;font-size:12px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#tlbox{background:#0b0b10;border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.tile{border:1px solid var(--bd);border-radius:10px;padding:12px;background:#0b0b10;cursor:pointer;transition:.2s}
+.tile:hover{border-color:var(--g);transform:translateY(-2px)}
+.tile h4{margin:0 0 4px;color:var(--g2)}.tile p{margin:0;font-size:14px;color:var(--mut)}
+#qbar{height:6px;background:#222;border-radius:4px;margin:8px 0}#qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:4px;transition:.4s}
+.q{padding:14px 0;border-bottom:1px dashed var(--bd)}
+.q p{margin:0 0 8px;font-weight:600}.q .tg{font-size:11px;color:var(--mut);letter-spacing:1px}
+.o{display:block;width:100%;text-align:left;margin:5px 0;border-radius:10px;border-color:var(--bd);color:var(--tx)}
+.o.c{background:var(--ok);color:#000;border-color:var(--ok)}.o.w{background:var(--no);color:#000;border-color:var(--no)}
+.ex{display:none;margin-top:6px;font-size:14px;color:var(--mut)}.q.done .ex{display:block}
+#res{font-size:22px;color:var(--g2);text-align:center;padding:10px}
+body{font-family:'Poppins','Cairo','Segoe UI',system-ui,sans-serif;font-size:15.5px;line-height:1.75}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:20;background:linear-gradient(90deg,var(--g),var(--g2))}
+#hero{max-width:900px;margin:30px auto 8px;padding:34px 22px;text-align:center;border:1px solid var(--g);border-radius:20px;background:radial-gradient(ellipse at top,rgba(212,175,55,.18),rgba(10,10,14,.92) 70%);box-shadow:0 0 40px rgba(212,175,55,.15)}
+#hero .tag{display:inline-block;font-size:12px;letter-spacing:3px;color:var(--g);border:1px solid var(--g);border-radius:20px;padding:3px 14px;margin-bottom:12px}
+#hero h1{font-size:clamp(24px,5vw,40px);line-height:1.25}
+#hero p{max-width:560px;margin:10px auto 0}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.stats div{min-width:110px;padding:10px 14px;border:1px solid var(--bd);border-radius:12px;background:rgba(0,0,0,.45)}
+.stats b{display:block;font-size:24px;color:var(--g2)}.stats span{font-size:12px;color:var(--mut)}
+nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin;padding:10px 14px}
+nav button{white-space:nowrap;flex:none;font-size:13px;padding:6px 14px}
+.sec{counter-increment:s;border-radius:18px;margin:22px 0;border:1px solid var(--bd);border-left:4px solid var(--g);background:rgba(14,14,19,.94)}
+.sec>h2{align-items:center;gap:12px;padding:16px 20px;font-size:18px;background:linear-gradient(90deg,rgba(212,175,55,.12),transparent);border-bottom:1px solid var(--bd)}
+.sec>h2 .ttl{flex:1}
+.sec>h2 .ara{font-size:15px;font-weight:600;direction:rtl;color:var(--g);opacity:.85;font-family:'Cairo',sans-serif}
+.sec>h2:after{color:var(--g);font-size:18px}
+.sec.shut>h2{border-bottom:0}
+.body{padding:10px 20px 20px}
+.pt{position:relative;padding:12px 14px 12px 38px;margin:8px 0;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.02);transition:.2s}
+.pt:hover{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.05);transform:translateX(3px)}
+.pt:before{content:'◆';position:absolute;left:14px;top:12px;color:var(--g);font-size:12px}
+.pt.tile{padding:14px;margin:0}.pt.tile:before{display:none}
+.pt.tile:hover{transform:translateY(-3px)}
+.ar{font-family:'Cairo',sans-serif;font-size:16px;background:rgba(212,175,55,.07);border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.9}
+.grid{gap:14px}
+.tile h4{font-size:16px}.tile p{color:var(--tx);opacity:.85}
+.star{border-radius:12px;border-left:4px solid var(--g);font-size:14.5px}
+#tlbox{padding:16px;border-radius:12px;border-color:var(--g);margin-top:4px}
+.tl .chip{font-size:13px;padding:4px 12px}
+h3{margin:22px 0 6px;font-size:16px}
+.q{background:rgba(255,255,255,.02);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.q p{font-size:16px;line-height:1.55}
+.q .tg{display:inline-block;margin-bottom:6px;color:var(--g);border:1px solid var(--bd);border-radius:10px;padding:1px 10px}
+.o{padding:10px 14px;line-height:1.4}.o:hover{border-color:var(--g);background:rgba(212,175,55,.1);color:var(--tx)}
+.o.c:hover{background:var(--ok);color:#000}.o.w:hover{background:var(--no);color:#000}
+.q.done .o{pointer-events:none}
+#res{padding:18px;margin:12px 0;border:1px solid var(--g);border-radius:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px}
+@media(max-width:600px){.sec>h2 .ara{display:none}.pt{padding-left:34px}}
+</style></head><body>
+<canvas id="bg"></canvas>
+<div id="prog"></div>
+<div id="hero"><span class="tag">CHAPTER 1 · EXAM GUIDE</span><h1>🧠 Introduction to Artificial Intelligence</h1><p>Everything from the slides, organized and explained. Tap any point for its Arabic translation, or switch all at once with the gold button.</p><div class="stats"><div><b>8</b><span>Sections</span></div><div><b>20+</b><span>Timeline events</span></div><div><b>39</b><span>Quiz questions</span></div><div><b>EN + عربي</b><span>Bilingual</span></div></div></div>
+<nav id="nav"><button id="tr">🌐 عربي: OFF</button></nav>
+<main id="m"></main>
+<script>
+const S=[
+{id:'apps',t:'1. Applications of AI',a:'تطبيقات الذكاء الاصطناعي',p:[
+['<b>Customer Service:</b> AI chatbots give 24/7 instant support and cut costs by automating routine inquiries.','خدمة العملاء: روبوتات الدردشة تقدم دعماً على مدار الساعة وتقلل التكاليف بأتمتة الاستفسارات الروتينية.'],
+['<b>Online Shopping:</b> personalized recommendations from user behavior + customer analytics to improve marketing and retention.','التسوق: توصيات مخصصة حسب سلوك المستخدم وتحليلات العملاء لتحسين التسويق والاحتفاظ بالعملاء.'],
+['<b>Smart Cars:</b> AI enables self-driving (autonomous) vehicles and reshapes the automotive industry.','السيارات الذكية: الذكاء الاصطناعي يمكّن المركبات ذاتية القيادة ويعيد تشكيل صناعة السيارات.'],
+['<b>Smart UAVs (Drones):</b> agriculture, search and rescue, monitoring, delivery services.','الطائرات المسيّرة الذكية: الزراعة، البحث والإنقاذ، المراقبة، خدمات التوصيل.'],
+['<b>Travel &amp; Navigation:</b> route optimization and traffic management reduce travel time and congestion; personalized travel suggestions.','السفر والملاحة: تحسين المسارات وإدارة المرور تقلل الوقت والازدحام، مع اقتراحات سفر مخصصة.'],
+['<b>Daily life:</b> smart assistants, social media, transportation, shopping, autonomous vehicles, customer service, education, healthcare, finance, security.','الحياة اليومية: المساعدات الذكية، التواصل الاجتماعي، النقل، التسوق، التعليم، الرعاية الصحية، المالية، الأمن.'],
+['<b>Customer Service extras:</b> better engagement (instant answers, higher satisfaction) + <b>cost efficiency</b>. <b>Smart UAV:</b> “AI-Powered Aerial Revolution”. <b>Travel:</b> improved efficiency + enhanced personalization.','خدمة العملاء: تفاعل أفضل وكفاءة في التكلفة. الطائرات المسيّرة: ثورة جوية مدعومة بالذكاء الاصطناعي. السفر: كفاءة أعلى وتخصيص أكبر.'],
+['<b>Class workflow (90 min):</b> Joining &amp; logistics 5 · Mini-lecture 30 · Assessment plan 5 · Mini-lecture 30 · Activity 15 · Reflections 5 · Wrap-up.','سير المحاضرة (90 دقيقة): التسجيل 5، محاضرة 30، خطة التقييم 5، محاضرة 30، نشاط 15، تأمل 5، ختام.']]},
+{id:'plat',t:'2. AI in Popular Platforms',a:'الذكاء الاصطناعي في المنصات الشهيرة',grid:[
+['Google Search','Ranking algorithm (ML relevance) · Voice search · Personalization by history · Autocomplete &amp; suggestions · Image/video search.','ترتيب النتائج، البحث الصوتي، التخصيص حسب السجل، الإكمال التلقائي، البحث بالصور والفيديو.'],
+['Facebook','Content personalization (News Feed) · Ad targeting · Auto image/video recognition (photo tagging) · Messenger bots · Voice &amp; speech recognition.','تخصيص المحتوى، استهداف الإعلانات، التعرف على الصور (الوسم)، بوتات ماسنجر، التعرف على الصوت.'],
+['Snapchat','AR Filters &amp; Lenses · Snap Map · Discover content · Friend suggestions · Dynamic ads.','الفلاتر والعدسات، خريطة سناب، المحتوى المقترح، اقتراح الأصدقاء، الإعلانات الديناميكية.'],
+['WhatsApp','End-to-end encryption · Image/video compression · Business chatbots · Search in chats · Voice message transcription.','التشفير من طرف لطرف، ضغط الصور والفيديو، بوتات الأعمال، البحث في المحادثات، تحويل الرسائل الصوتية لنص.']]},
+{id:'modern',t:'3. AI: A Modern Approach',a:'الذكاء الاصطناعي: نهج حديث',p:[
+['AI is an <b>applied computing discipline</b>: it spans general subfields (learning, reasoning, perception) and specific ones (chess, theorem proving, driving, diagnosing disease). It is relevant to <b>any intellectual task</b> – a universal field, powering the <b>Fourth Industrial Revolution</b>.','الذكاء الاصطناعي تخصص حوسبة تطبيقي يشمل التعلم والاستدلال والإدراك ومجالات محددة كالشطرنج والقيادة والتشخيص. وهو مناسب لأي مهمة فكرية ويقود الثورة الصناعية الرابعة.'],
+['<b>Goal: maximize expected UTILITY.</b> Old view: the objective is fixed and supplied by human designers. Modern view: the objective is <b>not fixed/known</b>; systems learn to maximize utility and behave correctly even while <b>uncertain of the objective</b>.','الهدف: تعظيم المنفعة المتوقعة. سابقاً كان الهدف ثابتاً يحدده المصممون، أما الآن فالهدف غير ثابت والأنظمة تتعلم وتعمل بشكل صحيح رغم عدم اليقين بالهدف.'],
+['<b>Utility vs Cost (trade-off):</b> Utility = benefit/value from a choice. Cost = resources needed. Agents seek the <b>greatest utility for the least cost</b>.','المنفعة مقابل التكلفة: المنفعة هي القيمة الناتجة عن الخيار والتكلفة هي الموارد المطلوبة. يسعى الوكيل لأعلى منفعة بأقل تكلفة.'],
+['<b>Rationality</b> = doing the “right thing”. It concerns <b>decisions</b>, achieving predefined goals expressed as <b>utility of outcomes</b>. Being rational = maximizing expected utility.','العقلانية = فعل الشيء الصحيح. تتعلق بالقرارات وتحقيق أهداف محددة مسبقاً بدلالة منفعة النتائج، والعقلاني يعظّم المنفعة المتوقعة.'],
+['Intelligence can be judged by <b>internal thought/reasoning</b> or by <b>external intelligent behavior</b>; by fidelity to humans or by an abstract formal definition (rationality).','يمكن الحكم على الذكاء من خلال التفكير الداخلي أو السلوك الخارجي، وبمحاكاة البشر أو بتعريف رسمي مجرد (العقلانية).']]},
+{id:'agent',t:'4. Intelligent Agents',a:'الوكلاء الأذكياء',p:[
+['<b>Main unifying theme of the course.</b> AI = the study of <b>agents</b> that receive <b>percepts</b> from the environment (via <b>sensors</b>) and perform <b>actions</b> (via <b>actuators</b>).','الموضوع الموحد للمقرر: دراسة الوكلاء الذين يستقبلون المدركات من البيئة عبر المستشعرات وينفذون أفعالاً عبر المشغّلات.'],
+['Each agent implements a <b>function mapping percept sequences → actions</b>. Examples: reactive agents, real-time planners, decision-theoretic systems, neural networks &amp; deep learning.','كل وكيل ينفذ دالة تربط تسلسل المدركات بالأفعال. أمثلة: الوكلاء التفاعليون، المخططون، أنظمة القرار، الشبكات العصبية.'],
+['<b>Task environment</b> determines the appropriate agent design. Robotics and vision are not independent problems – they serve goal achievement.','بيئة المهمة تحدد تصميم الوكيل المناسب، والروبوتات والرؤية تخدم تحقيق الأهداف وليست مشاكل مستقلة.']]},
+{id:'ml',t:'5. Machine Learning, Data &amp; Neural Networks',a:'تعلم الآلة والبيانات والشبكات العصبية',p:[
+['<b>Machine Learning</b> = data-driven approach (learns patterns, makes predictions). <b>Knowledge Engineering</b> = rule-based approach (human knowledge encoded as rules). The course focuses on ML because of more <b>data, computing resources, and new algorithms</b>.','تعلم الآلة نهج قائم على البيانات، وهندسة المعرفة نهج قائم على القواعد. يركز المقرر على التعلم الآلي بسبب توفر البيانات والحوسبة والخوارزميات.'],
+['Learning is a <b>construction method</b> for component systems and <b>extends the designer’s reach into unknown environments</b>.','التعلم طريقة لبناء مكونات النظام ويوسّع قدرة المصمم إلى بيئات غير معروفة.'],
+['<b>“Data is the new oil”</b> – a valuable resource that fuels AI and innovation. Data trains models to recognize patterns, predict, and do image recognition, NLP and recommendation.','البيانات هي النفط الجديد: مورد قيّم يغذي الذكاء الاصطناعي، وتُستخدم لتدريب النماذج على التعرف على الأنماط والتنبؤ.'],
+['<b>Neural networks</b>: ML models inspired by the human brain’s structure that recognize relationships in data. Activity: Google <b>Quick, Draw!</b> (AI guesses your drawing).','الشبكات العصبية: نماذج تعلم آلي مستوحاة من بنية الدماغ للتعرف على العلاقات في البيانات. نشاط: Quick, Draw من جوجل.'],
+['Term projects: <b>AI in Agriculture · AI in Arts · AI in Image Recognition</b>. Creative AI = Creative ML partnering with AI.','مشاريع الفصل: الذكاء الاصطناعي في الزراعة والفنون والتعرف على الصور.'],
+['<b>Curriculum pyramid (bottom → top):</b> AI &amp; Ethics → Computational Thinking for AI → Machine Learning → <b>Creative AI</b>.','هرم المنهج من الأسفل للأعلى: أخلاقيات الذكاء الاصطناعي ← التفكير الحاسوبي ← تعلم الآلة ← الذكاء الاصطناعي الإبداعي.'],
+['<b>AI ⊃ ML ⊃ Deep Learning:</b> 1950s–70s early AI stirs excitement · 1980s–90s machine learning begins to flourish · 2010s deep learning breakthroughs drive the AI boom.','الذكاء الاصطناعي يحتوي تعلم الآلة الذي يحتوي التعلم العميق: الخمسينات بدايات الحماس، الثمانينات ازدهار تعلم الآلة، 2010 طفرة التعلم العميق.'],
+['<b>Machines that learn – extra:</b> robotics &amp; vision are not independent problems, they serve goals; the aim is to convey ideas from the <b>past 70 years of AI research and two millennia of related work</b>. Examples: Mars rover, wildfire detection from images, healthcare AI.','الروبوتات والرؤية في خدمة الأهداف؛ الهدف نقل أفكار 70 عاماً من أبحاث الذكاء الاصطناعي وألفي عام من الأعمال ذات الصلة. أمثلة: مركبة المريخ، كشف الحرائق، الرعاية الصحية.'],
+['<b>Internet minute (2023):</b> 5.9M Google searches · 231M emails · 16.2M texts · 694M songs streamed (US) · 6M shopping online · 167M TikTok videos · 3.67M YouTube videos · 452K hrs Netflix · 66K Instagram photos · 2M Snapchats · 575K tweets · 174K apps downloaded · 12.5K ride-shares. <b>Older 60-sec wheel:</b> 3.8M Google queries, 188M emails, 41.6M Messenger/WhatsApp messages, $996,956 spent online.','ماذا يحدث في دقيقة إنترنت 2023: 5.9 مليون بحث جوجل، 231 مليون بريد، 16.2 مليون رسالة، 694 مليون أغنية، 167 مليون فيديو تيك توك وغيرها. هذه البيانات الضخمة وقود الذكاء الاصطناعي.'],
+['<b>Quick, Draw!</b> (Google): a neural-network game that guesses your doodle. Dataset: <b>50 million drawings</b>, 15M+ players; open-sourced to help developers train neural networks, researchers see patterns, and artists create. (e.g. 139,898 apple drawings).','Quick, Draw من جوجل: لعبة شبكة عصبية تخمّن رسمك. مجموعة بيانات من 50 مليون رسمة مفتوحة المصدر لتدريب الشبكات العصبية.'],
+['<b>MIT CityScope:</b> urban modelling, simulation and decision-making platform shown as an ML/AI example.','مشروع MIT CityScope: منصة للنمذجة والمحاكاة واتخاذ القرار الحضري.']]},
+{id:'types',t:'6. Four Approaches / Types of AI',a:'المناهج الأربعة للذكاء الاصطناعي',grid:[
+['Thinking Humanly','Cognitive models: mimic exactly how humans actually THINK (decisions, problem solving).','التفكير كالبشر: نماذج معرفية تحاكي كيف يفكر البشر فعلاً.'],
+['Acting Humanly','Models of human behavior: replicate what humans DO, not how they think. (Turing Test)','التصرف كالبشر: نمذجة ما يفعله البشر لا كيف يفكرون.'],
+['Thinking Rationally','Ideal agents “should think”: formal logic. Note: humans are often not rational!','التفكير عقلانياً: كيف «يجب» أن يفكر الوكيل المثالي باستخدام المنطق الصوري.'],
+['Acting Rationally','Ideal agents “should act”: rational actions to meet goals; black-box/engineering approach, no formal step-by-step justification. <b>(Course focus)</b>','التصرف عقلانياً: أفعال عقلانية لتحقيق الأهداف بنهج الصندوق الأسود دون تبرير منطقي تفصيلي.']],
+extra:[['<b>HAL (2001: A Space Odyssey, 1968, Kubrick):</b> speak with crew → <b>NLP</b>; see emotions → <b>Facial recognition</b>; navigate ship → <b>Computer Vision</b>; diagnose problems → <b>ML</b>; make life-and-death decisions; display emotions.','HAL في فيلم 2001: يتحدث (معالجة اللغة)، يرى المشاعر (التعرف على الوجه)، يقود السفينة (الرؤية الحاسوبية)، يشخص الأعطال (تعلم الآلة).'],
+['HAL also makes <b>life-and-death decisions</b> and <b>displays emotions</b>. Film release: April 2, 1968 (slide says “from 1969”). Question: <b>in 1969 it was sci-fi – is it still sci-fi?</b>','HAL يتخذ قرارات مصيرية ويُظهر المشاعر. صدر الفيلم في 1968. السؤال: كان خيالاً علمياً عام 1969، فهل ما زال كذلك؟'],
+['<b>Think humanly:</b> mimic cognitive processes (make decisions, solve problems, draw conclusions, process information). <b>Act humanly:</b> replicate and predict human actions, behaviors, movements. <b>Think rationally:</b> replicate decision-making of an ideal rational agent using formal logic &amp; math. <b>Act rationally:</b> rational actions from input and goals; outcomes over formal reasoning; <b>black box</b> internals.','التفكير كالبشر: محاكاة العمليات المعرفية. التصرف كالبشر: تكرار وتوقع أفعال البشر. التفكير عقلانياً: منطق صوري ورياضيات. التصرف عقلانياً: أفعال عقلانية من المدخلات والأهداف، والتركيز على النتائج.']]},
+{id:'hist',t:'7. History &amp; Foundations of AI',a:'تاريخ وأسس الذكاء الاصطناعي',tl:1,p:[
+['<b>Turing Test:</b> defines “acting like a human”. A judge chats in natural language with one human and one machine; if the judge can’t tell which is which, the machine <b>passes</b>.','اختبار تورينج: يتحدث حكم مع إنسان وآلة، وإذا لم يميز بينهما تنجح الآلة.'],
+['<b>Turing Award winners:</b> Minsky (1969) &amp; McCarthy (1971) – foundations (representation, reasoning) · Feigenbaum &amp; Reddy (1994) – <b>expert systems</b> · Judea Pearl (2011) – <b>probabilistic reasoning</b> · Bengio, Hinton &amp; LeCun (2019) – <b>deep learning</b>.','الفائزون بجائزة تورينج: مينسكي وماكارثي (الأسس)، فيجنباوم وريدي (الأنظمة الخبيرة)، بيرل (الاستدلال الاحتمالي)، بنجيو وهينتون ولوكون (التعلم العميق).'],
+['<b>Disciplines:</b> Philosophy (logic, reasoning, mind) · Mathematics (proof, algorithms, probability) · Economics (utility, decision theory; Simon’s <b>satisficing</b>) · Neuroscience (neurons) · Psychology · Cognitive science · Computer engineering · Control theory (maximize objective over time) · Linguistics (grammar, knowledge representation).','التخصصات المساهمة: الفلسفة، الرياضيات، الاقتصاد (المنفعة ونظرية القرار)، علم الأعصاب، علم النفس، العلوم المعرفية، هندسة الحاسوب، نظرية التحكم، اللغويات.'],
+['<b>Key questions:</b> Philosophy – can formal rules draw valid conclusions? how does mind arise from brain? where does knowledge come from? how does knowledge lead to action? · Mathematics – formal rules for valid conclusions? what can be computed? how to reason with uncertainty? · Economics – decisions by preferences? when others don’t go along? when payoff is far in the future?','أسئلة أساسية: الفلسفة (هل تستنتج القواعد الصورية استنتاجات صحيحة؟ من أين تأتي المعرفة؟)، الرياضيات (ما الذي يمكن حسابه؟ كيف نستدل مع عدم اليقين؟)، الاقتصاد (كيف نقرر وفق التفضيلات؟).'],
+['<b>AI evolution steps:</b> &lt;1960 naive algorithms “I repeat” → 1960–2010 machine learning “I imitate” → 2010–2018 deep learning “I learn” → 2018–2022 deep reinforcement learning “I learn to learn” → &gt;2022 distributed agents / swarm deep RL “I contribute, I exchange”.','مراحل التطور: خوارزميات بسيطة (أكرر) ← تعلم الآلة (أقلد) ← التعلم العميق (أتعلم) ← التعلم المعزز العميق (أتعلم كيف أتعلم) ← وكلاء موزعون (أساهم وأتبادل).'],
+['<b>Dartmouth 1956:</b> a group of computer scientists gathered to explore creating machines that could display intelligent behavior. (The Queensland timeline lists “AI” coined in 1955 at a conference.)','دارتموث 1956: اجتمع علماء حاسوب لاستكشاف بناء آلات تُظهر سلوكاً ذكياً. (الخط الزمني الآخر يذكر 1955).']]}
+];
+const T=[['1943','McCulloch &amp; Pitts: Boolean circuit model of the brain.','ماكولوك وبيتس: نموذج دوائر منطقية للدماغ.'],['1950','Turing’s “Computing Machinery and Intelligence”. Early programs: Samuel’s checkers, Newell &amp; Simon’s Logic Theorist, Gelernter’s Geometry Engine.','ورقة تورينج، وبرامج مبكرة مثل لعبة الداما والمنظّر المنطقي.'],['1956','Dartmouth meeting: the term “Artificial Intelligence” adopted.','اجتماع دارتموث: اعتماد مصطلح الذكاء الاصطناعي.'],['1965','Robinson’s complete algorithm for logical reasoning.','خوارزمية روبنسون الكاملة للاستدلال المنطقي.'],['1966–73','AI discovers computational complexity; neural network research almost disappears.','اكتشاف التعقيد الحسابي واختفاء أبحاث الشبكات العصبية تقريباً.'],['1969–79','Early knowledge-based systems.','بدايات الأنظمة القائمة على المعرفة.'],['1980','AI becomes an industry.','الذكاء الاصطناعي يصبح صناعة.'],['1986','Neural networks return to popularity.','عودة الشبكات العصبية للانتشار.'],['1987','AI becomes a science.','الذكاء الاصطناعي يصبح علماً.'],['1995','Emergence of intelligent agents.','ظهور الوكلاء الأذكياء.'],['1642','Pascal builds the first mechanical calculating machine.','باسكال يبني أول آلة حاسبة ميكانيكية.'],['1837','Babbage &amp; Ada Lovelace: first design for a programmable machine.','بابيج وآدا لوفلاس: أول تصميم لآلة قابلة للبرمجة.'],['1955 / ELIZA 1965','ELIZA (1965): natural-language program that handles dialogue on any topic, like today’s chatbots. “AI” coined at a conference (1955 per slide).','إليزا 1965: برنامج لغة طبيعية يشبه روبوتات الدردشة الحالية.'],['1980s','Edward Feigenbaum creates <b>expert systems</b> emulating human experts.','فيجنباوم يبتكر الأنظمة الخبيرة.'],['1997','IBM Deep Blue beats world chess champion Garry Kasparov.','ديب بلو يهزم كاسباروف.'],['2002','iRobot launches Roomba, an autonomous vacuum that avoids obstacles.','روومبا مكنسة ذاتية.'],['2009','Google builds the first self-driving car to handle urban conditions.','جوجل تبني أول سيارة ذاتية القيادة في المدن.'],['2011','IBM Watson defeats champions on Jeopardy! · 2011–14: Siri, Google Now, Cortana use speech recognition.','واتسون يفوز في Jeopardy، وظهور المساعدات الصوتية سيري وكورتانا.'],['2014','Ian Goodfellow invents Generative Adversarial Networks (GAN).','إيان جودفيلو يبتكر الشبكات التوليدية التنافسية.'],['2016','AlphaGo beats Go professional Lee Sedol 4–1.','ألفا جو يهزم لي سيدول 4–1.'],['2018','Most universities have courses in Artificial Intelligence.','معظم الجامعات لديها مساقات ذكاء اصطناعي.']];
+T.sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
+const Q=[
+['m','What does a rational agent try to maximize?',['Speed','Expected utility','Memory size','Human similarity'],1,'Rationality = maximizing expected utility.'],
+['m','Which test defines “acting humanly”?',['Dartmouth Test','Pearl Test','Turing Test','Utility Test'],2,'A judge can’t tell machine from human → passes.'],
+['m','Which year was the term “Artificial Intelligence” adopted at Dartmouth?',['1943','1950','1956','1987'],2,'1956 Dartmouth meeting.'],
+['m','An agent receives percepts through…',['Actuators','Sensors','Utility','Rules'],1,'Sensors in, actuators out.'],
+['m','HAL’s ability to speak with the crew corresponds to…',['Computer Vision','NLP','Facial Recognition','ML'],1,'Speech/language = Natural Language Processing.'],
+['m','Which approach is data-driven?',['Knowledge Engineering','Rule-based systems','Machine Learning','Formal logic only'],2,'ML learns patterns from data.'],
+['m','Who won the 2019 Turing Award for deep learning?',['Minsky & McCarthy','Bengio, Hinton & LeCun','Feigenbaum & Reddy','Judea Pearl'],1,'Bengio, Hinton and LeCun.'],
+['m','Judea Pearl (2011) was honored for…',['Expert systems','Probabilistic reasoning','Deep learning','Logic Theorist'],1,'Reasoning under uncertainty.'],
+['m','Which platform feature uses AI for AR Filters and Lenses?',['WhatsApp','Google','Snapchat','Messenger'],2,'Snapchat filters/lenses are AI-powered.'],
+['m','Herbert Simon’s concept in economics linked to AI is…',['Satisficing','Backpropagation','Encryption','Compression'],0,'Satisficing.'],
+['m','“Acting rationally” is described as…',['Mimicking human thought','Formal logic only','Black-box/engineering approach focused on outcomes','Copying human behavior'],2,'Outcome focus, no formal step-by-step justification.'],
+['m','Which AI application reduces travel time and congestion?',['Chatbots','Navigation & traffic management','Snap Map','Voice messaging'],1,'Improved efficiency in Travel & Navigation.'],
+['m','Which discipline contributes utility and decision theory?',['Linguistics','Economics','Neuroscience','Philosophy'],1,'Economics.'],
+['m','Which is NOT a drone (UAV) application listed?',['Agriculture','Search and rescue','Delivery','Language translation'],3,'Agriculture, rescue, monitoring, delivery.'],
+['t','AI should maximize utility with a fixed objective that is always fully known to the system.',0,'Modern AI works even while uncertain of the objective.'],
+['t','Being rational means maximizing expected utility.',1,'Correct.'],
+['t','Humans are always rational, so formal logic models human thinking perfectly.',0,'Humans are often not rational.'],
+['t','“Data is the new oil” means data fuels AI and innovation.',1,'Correct.'],
+['t','Knowledge engineering relies on data to learn patterns.',0,'That is ML. Knowledge engineering is rule-based.'],
+['t','WhatsApp uses AI to transcribe voice messages into text.',1,'Correct.'],
+['t','Neural network research peaked in 1966–73 and never declined.',0,'It almost disappeared, then returned in 1986.'],
+['t','The Turing Test: if the judge can’t tell the machine from the human, the machine passes.',1,'Correct.'],
+['t','Utility is the resources required; cost is the benefit gained.',0,'Reversed: utility = benefit, cost = resources.'],
+['t','In 1987 AI became a science, and in 1980 it became an industry.',1,'Correct.'],
+['t','Cognitive models aim to replicate how humans make decisions and solve problems.',1,'Correct.'],
+['m','Which system beat Garry Kasparov in 1997?',['Watson','AlphaGo','Deep Blue','ELIZA'],2,'IBM Deep Blue.'],
+['m','AlphaGo defeated which player in 2016 (4–1)?',['Kasparov','Lee Sedol','Goodfellow','Pearl'],1,'Go professional Lee Sedol.'],
+['m','Who invented GANs in 2014?',['Ian Goodfellow','Alan Turing','Hinton','Feigenbaum'],0,'Ian Goodfellow.'],
+['m','The Quick, Draw! dataset contains about…',['5 thousand drawings','50 million drawings','1 billion drawings','500 drawings'],1,'Over 50 million drawings, open-sourced.'],
+['m','In the curriculum pyramid, the foundation (bottom) layer is…',['Creative AI','Machine Learning','AI and Ethics','Computational Thinking'],2,'AI & Ethics → Computational Thinking → ML → Creative AI.'],
+['m','Which step of AI evolution is “I learn to learn”?',['Machine learning','Deep learning','Deep reinforcement learning','Naive algorithms'],2,'2018–2022 deep reinforcement learning.'],
+['m','ELIZA (1965) was…',['A self-driving car','A natural-language chatbot-like program','A chess computer','A robot vacuum'],1,'Handled dialogue on any topic.'],
+['m','Which created expert systems in the 1980s?',['Edward Feigenbaum','Marvin Minsky','Judea Pearl','LeCun'],0,'Feigenbaum (Turing Award 1994 with Reddy).'],
+['t','Roomba (2002) is an autonomous vacuum cleaner that avoids obstacles.',1,'Correct.'],
+['t','Deep learning appeared before machine learning in the AI timeline.',0,'AI ⊃ ML ⊃ DL; DL boomed in the 2010s.'],
+['t','Black-box approach: internal decision processes need not be transparent or analyzed.',1,'Correct for acting rationally.'],
+['t','Google built the first self-driving car for urban conditions in 2009.',1,'Correct.']];
+const m=document.getElementById('m'),nav=document.getElementById('nav');
+const pt=(e,a)=>`<div class="pt">${e}<div class="ar">${a}</div></div>`;
+m.innerHTML=S.map(s=>`<section class="sec" id="${s.id}"><h2><span class="ttl">${s.t}</span><span class="ara">${s.a}</span></h2><div class="body">`+
+(s.grid?`<div class="grid">${s.grid.map(g=>`<div class="tile pt"><h4>${g[0]}</h4><p>${g[1]}</p><div class="ar">${g[2]}</div></div>`).join('')}</div>`:'')+
+(s.p||s.extra||[]).map(x=>pt(x[0],x[1])).join('')+
+(s.tl?`<h3 style="color:var(--g)">Interactive Timeline</h3><div class="tl">${T.map((x,i)=>`<span class="chip" data-i="${i}">${x[0]}</span>`).join('')}</div><div id="tlbox">Tap a year ↑</div>`:'')+
+(s.id=='modern'?'<div class="star">Utility = benefit · Cost = resources · Rational agent = max expected utility at least cost.</div>':'')+
+(s.id=='hist'?'<div class="star">Remember: 1943 → 1950 → 1956 (name “AI”) → 1980 industry → 1986 NN return → 1987 science → 1995 agents.</div>':'')+
+'</div></section>').join('')+`<section class="sec" id="quiz"><h2><span class="ttl">8. Practice Quiz (MCQ + True/False)</span><span class="ara">اختبر نفسك</span></h2><div class="body"><div id="qbar"><i></i></div><div id="qs"></div><div id="res"></div><button onclick="build()">↻ Restart</button></div></section>`;
+S.concat([{id:'quiz',t:'8. Quiz'}]).forEach(s=>{const b=document.createElement('button');b.textContent=s.t.replace(/&amp;/g,'&').replace(/^(\d+)\. /,'$1 · ').slice(0,22);b.onclick=()=>{const e=document.getElementById(s.id);e.classList.remove('shut');e.scrollIntoView({behavior:'smooth'})};nav.appendChild(b)});
+m.addEventListener('click',e=>{const h=e.target.closest('.sec>h2');if(h){h.parentNode.classList.toggle('shut');return}
+const p=e.target.closest('.pt');if(p)p.classList.toggle('open');
+const c=e.target.closest('.chip');if(c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');const x=T[c.dataset.i];document.getElementById('tlbox').innerHTML=`<b style="color:var(--g)">${x[0]}</b> — ${x[1]}<div class="ar" style="display:${document.body.classList.contains('showar')?'block':'none'}">${x[2]}</div>`}});
+document.getElementById('tr').onclick=function(){const on=document.body.classList.toggle('showar');this.textContent='🌐 عربي: '+(on?'ON':'OFF');document.querySelectorAll('#tlbox .ar').forEach(a=>a.style.display=on?'block':'none')};
+let sc,dn;function build(){sc=0;dn=0;document.getElementById('res').textContent='';document.querySelector('#qbar i').style.width=0;
+document.getElementById('qs').innerHTML=Q.map((q,i)=>{const o=q[0]=='m'?q[2]:['True','False'];const ans=q[0]=='m'?q[3]:(q[2]?0:1);return`<div class="q" data-a="${ans}"><span class="tg">${q[0]=='m'?'MULTIPLE CHOICE':'TRUE / FALSE'} · Q${i+1}</span><p>${q[1]}</p>${o.map((t,j)=>`<button class="o" data-j="${j}">${t}</button>`).join('')}<div class="ex">💡 ${q[q.length-1]}</div></div>`}).join('')}
+document.getElementById('qs').addEventListener('click',e=>{const b=e.target.closest('.o'),q=b&&b.closest('.q');if(!b||q.classList.contains('done'))return;q.classList.add('done');const a=+q.dataset.a;
+q.querySelectorAll('.o')[a].classList.add('c');if(+b.dataset.j==a)sc++;else b.classList.add('w');dn++;document.querySelector('#qbar i').style.width=dn/Q.length*100+'%';
+if(dn==Q.length)document.getElementById('res').textContent=`🏆 Score: ${sc}/${Q.length} (${Math.round(sc/Q.length*100)}%)`});
+build();
+addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('prog').style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'});
+m.insertAdjacentHTML('afterend','<footer>Good luck on your exam ✨ · Introduction to Artificial Intelligence</footer>');
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let N=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;N=Array.from({length:Math.min(70,innerWidth/14|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
+rs();addEventListener('resize',rs);
+(function f(){cx.clearRect(0,0,cv.width,cv.height);N.forEach((a,i)=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>cv.width)a.vx*=-1;if(a.y<0||a.y>cv.height)a.vy*=-1;cx.fillStyle='rgba(245,215,110,.8)';cx.beginPath();cx.arc(a.x,a.y,2,0,7);cx.fill();for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(212,175,55,${.25*(1-d/130)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}});requestAnimationFrame(f)})();
+</script></body></html>

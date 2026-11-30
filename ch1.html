@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Study Guide – Chapter 1</title>
+<title>AI Study Guide – Chapter 1 (Mind Maps + Memory Keys)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600&display=swap">
 <style>
 :root{--bg:#07070a;--card:#111116;--tx:#ece6d3;--mut:#9a927c;--g:#d4af37;--g2:#f5d76e;--bd:#2a2515;--ok:#4cc38a;--no:#e5604d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -82,10 +82,27 @@ h3{margin:22px 0 6px;font-size:16px}
 #res{padding:18px;margin:12px 0;border:1px solid var(--g);border-radius:14px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px}
 @media(max-width:600px){.sec>h2 .ara{display:none}.pt{padding-left:34px}}
+
+.mm{padding:4px 0 8px}.mm ul{list-style:none;margin:6px 0 0;padding-left:20px;border-left:2px solid hsl(var(--h,45) 65% 50%/.5)}
+.mm>ul{border:0;padding:0}.mm li{margin:7px 0}
+.mn{display:inline-block;padding:6px 14px;border-radius:18px;border:1px solid hsl(var(--h,45) 70% 55%);background:hsl(var(--h,45) 60% 50%/.12);cursor:pointer;font-size:14px;line-height:1.4;transition:.2s}
+.mn:hover{background:hsl(var(--h,45) 70% 55%/.3)}
+.mn.root{font-size:18px;font-weight:700;color:#000;background:linear-gradient(90deg,var(--g),var(--g2));border:0}
+.mn.has:after{content:' ▾';opacity:.7}li.c>.mn.has:after{content:' ▸'}li.c>ul{display:none}
+.mar{display:none;direction:rtl;font:13px 'Cairo',sans-serif;color:var(--g2);margin-top:3px}.showar .mar{display:block}
+.mtool{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kc{border:1px solid var(--bd);border-radius:14px;padding:14px;background:rgba(255,255,255,.02);cursor:pointer;min-height:130px;transition:.2s}
+.kc:hover{border-color:var(--g);transform:translateY(-3px)}.kc h4{margin:0 0 6px;color:var(--g2)}
+.kc .k{display:none;font-size:14px}.kc.f .k{display:block}.kc.f .h{display:none}
+.kc .key{display:block;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(212,175,55,.14);color:var(--g2);font-weight:700}
+.kc .h{color:var(--mut);font-size:13px}
+#fc{text-align:center}#fcard{min-height:150px;padding:26px 18px;border:1px solid var(--g);border-radius:18px;background:radial-gradient(ellipse at top,rgba(212,175,55,.14),#0b0b10 70%);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+#fcard small{color:var(--mut);font-size:12px;letter-spacing:2px}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="prog"></div>
-<div id="hero"><span class="tag">CHAPTER 1 · EXAM GUIDE</span><h1>🧠 Introduction to Artificial Intelligence</h1><p>Everything from the slides, organized and explained. Tap any point for its Arabic translation, or switch all at once with the gold button.</p><div class="stats"><div><b>8</b><span>Sections</span></div><div><b>20+</b><span>Timeline events</span></div><div><b>39</b><span>Quiz questions</span></div><div><b>EN + عربي</b><span>Bilingual</span></div></div></div>
+<div id="hero"><span class="tag">CHAPTER 1 · EXAM GUIDE</span><h1>🧠 Introduction to Artificial Intelligence</h1><p>Everything from the slides, organized and explained. Tap any point for its Arabic translation, or switch all at once with the gold button.</p><div class="stats"><div><b>11</b><span>Sections</span></div><div><b>20+</b><span>Timeline events</span></div><div><b>39</b><span>Quiz Qs + 18 flashcards</span></div><div><b>EN + عربي</b><span>Bilingual</span></div></div></div>
 <nav id="nav"><button id="tr">🌐 عربي: OFF</button></nav>
 <main id="m"></main>
 <script>
@@ -204,6 +221,42 @@ if(dn==Q.length)document.getElementById('res').textContent=`🏆 Score: ${sc}/${
 build();
 addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('prog').style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'});
 m.insertAdjacentHTML('afterend','<footer>Good luck on your exam ✨ · Introduction to Artificial Intelligence</footer>');
+
+const M=['AI','الذكاء الاصطناعي',[
+['Applications',45,'التطبيقات',[['Customer service','24/7 chatbots · cost efficiency','دعم دائم وتوفير التكلفة'],['Online shopping','recommendations · customer analytics','توصيات وتحليل العملاء'],['Smart cars','autonomous driving','القيادة الذاتية'],['Smart UAVs','agriculture · search&rescue · monitoring · delivery','زراعة، إنقاذ، مراقبة، توصيل'],['Travel & navigation','route optimization · personalization','تحسين المسارات وتخصيص السفر'],['Platforms','Google · Facebook · Snapchat · WhatsApp','جوجل، فيسبوك، سناب، واتساب']]],
+['Modern approach',200,'النهج الحديث',[['Applied universal field','learning · reasoning · perception → chess, driving, diagnosis · 4th Industrial Revolution','مجال تطبيقي شامل'],['Goal','maximize expected UTILITY; objective NOT fixed/known','تعظيم المنفعة والهدف غير ثابت'],['Utility vs Cost','max utility, min cost (trade-off)','أعلى منفعة بأقل تكلفة'],['Rationality','doing the right thing = decisions toward goals','فعل الشيء الصحيح']]],
+['4 Approaches',320,'المناهج الأربعة',[['Think humanly','cognitive models','نماذج معرفية'],['Act humanly','human behavior · Turing Test','سلوك البشر واختبار تورينج'],['Think rationally','formal logic (humans often irrational)','المنطق الصوري'],['Act rationally ★','rational actions · black box · COURSE FOCUS','نهج الصندوق الأسود، تركيز المقرر'],['HAL 9000','NLP · face recog · vision · ML · decisions · emotions','أمثلة خيال علمي']]],
+['Agents',150,'الوكلاء',[['Sensors → Percepts','input from environment','المستشعرات والمدركات'],['Actuators → Actions','output to environment','المشغلات والأفعال'],['Agent function','percept sequence → action','دالة تربط المدركات بالأفعال'],['Types','reactive · real-time planners · decision-theoretic · neural nets/deep learning','أنواع الوكلاء'],['Task environment','decides the agent design','البيئة تحدد التصميم']]],
+['Learning & Data',270,'التعلم والبيانات',[['ML vs Knowledge Eng.','data-driven vs rule-based; ML wins: data+compute+algorithms','بيانات مقابل قواعد'],['AI ⊃ ML ⊃ DL','50s excitement · 80s ML · 2010s deep boom','دمى ماتريوشكا'],['Data = new oil','trains models: images, NLP, recommendation','البيانات نفط جديد'],['Neural networks','brain-inspired · Quick, Draw! 50M drawings','شبكات عصبية'],['Curriculum pyramid','Ethics → Comp. Thinking → ML → Creative AI','هرم المنهج'],['Term projects','Agriculture · Arts · Image recognition','مشاريع الفصل']]],
+['Foundations',20,'الأسس',[['9 disciplines','Philosophy, Math, Economics, Neuroscience, Psychology, Cognitive sci., Computer eng., Control theory, Linguistics','تسعة تخصصات'],['Turing Award','Minsky 69 · McCarthy 71 · Feigenbaum & Reddy 94 · Pearl 2011 · Bengio, Hinton, LeCun 2019','جوائز تورينج'],['Turing Test','judge can’t tell machine from human → passes','اختبار تورينج'],['Satisficing','Herbert Simon (economics)','الاكتفاء']]],
+['History',100,'التاريخ',[['1943–1956','McCulloch-Pitts → Turing paper 1950 → Dartmouth 1956 names AI','البدايات'],['1965–1979','Robinson logic · complexity (NN fade) · knowledge-based systems','المنطق والتعقيد'],['1980–1995','industry 80 · NN return 86 · science 87 · agents 95','الصناعة والعلم والوكلاء'],['Evolution','Repeat → Imitate → Learn → Learn to learn → Exchange','أكرر، أقلد، أتعلم، أتعلم كيف أتعلم، أتبادل'],['Milestones','Deep Blue 97 · Watson 2011 · GAN 2014 · AlphaGo 2016','محطات']]]]];
+const node=(l,d,a,k)=>`<li><span class="mn${k?' has':''}">${l}</span>${d?`<div class="mar">${a}</div>`:''}</li>`;
+const mmHTML=`<div class="mtool"><button id="mx">⤢ Expand all</button><button id="mc">⤡ Collapse all</button></div><div class="mm"><ul><li><span class="mn root">🧠 ${M[0]}</span><div class="mar">${M[1]}</div><ul>${M[2].map(b=>`<li class="c" style="--h:${b[1]}"><span class="mn has"><b>${b[0]}</b></span><div class="mar">${b[2]}</div><ul>${b[3].map(l=>`<li><span class="mn"><b>${l[0]}</b> — ${l[1]}</span><div class="mar">${l[2]}</div></li>`).join('')}</ul></li>`).join('')}</ul></li></ul></div>`;
+const K=[['🔲','Four approaches','2×2 grid','Rows: THINK / ACT · Columns: HUMAN / RATIONAL. Human = imitate, Rational = do the best. Course = Act Rationally.','صف التفكير والتصرف × عمود البشري والعقلاني'],
+['🤖','Agent loop','S-P-A-A','Sensors → Percepts → (function) → Actuators → Actions. «استشعر ← أدرك ← قرّر ← نفّذ»','استشعر، أدرك، قرر، نفذ'],
+['🪆','AI ⊃ ML ⊃ DL','Matryoshka','AI is the big doll; ML inside; Deep Learning is the smallest, born 2010s.','AI أكبر دمية ثم ML ثم DL'],
+['🎓','Disciplines (9)','Please Make Every Neuron Process Cognitive Computer Control Language','Philosophy, Math, Economics, Neuroscience, Psychology, Cognitive sci., Computer eng., Control, Linguistics.','تسعة تخصصات بجملة واحدة'],
+['🏆','Turing Award','F-E-P-D','Foundations (Minsky 69, McCarthy 71) → Experts (Feigenbaum & Reddy 94) → Probability (Pearl 2011) → Deep (Bengio, Hinton, LeCun 2019).','أسس ثم أنظمة خبيرة ثم احتمالات ثم تعلم عميق'],
+['📅','History spine','43-50-56 · 80-86-87-95','1943 brain model · 1950 Turing · 1956 name AI. Then 1980 industry · 1986 NN back · 1987 science · 1995 agents.','سلسلة التواريخ'],
+['📈','Evolution steps','R-I-L-L-E','Repeat(<1960) Imitate(1960–2010) Learn(2010–18) Learn-to-learn(2018–22) Exchange(>2022).','أكرر، أقلد، أتعلم، أتعلم كيف أتعلم، أتبادل'],
+['🚀','HAL','SEND','Speak=NLP · Emotions seen=Face recognition · Navigate=Vision · Diagnose=ML (+ life-death decisions, shows emotions).','HAL: تحدث، مشاعر، ملاحة، تشخيص'],
+['⚖️','Utility & Cost','Max U, Min C','Rational = maximize EXPECTED utility; best choice = most utility for least cost.','أعلى منفعة بأقل تكلفة'],
+['🛍️','Applications','C-O-S-U-T','Customer service, Online shopping, Smart cars, UAVs, Travel. “Cats Often Sleep Under Trees”.','خمسة تطبيقات'],
+['📱','Platforms','G-F-S-W','Google (ranking), Facebook (feed/ads), Snapchat (AR lenses), WhatsApp (encryption/voice). Each = 5 features.','أربع منصات'],
+['💧','Data','New oil','Data trains models; Quick, Draw! = 50 million drawings; internet minute = 5.9M searches, 231M emails.','البيانات نفط جديد'],
+['🧪','Turing Test','Judge guesses','Judge chats with 1 human + 1 machine; can’t tell → machine passes (= acting humanly).','الحكم لا يميز فتنجح الآلة']];
+const F=[['Rational agent maximizes…','Expected utility'],['Test for “acting humanly”?','Turing Test'],['Year AI was named (Dartmouth)?','1956'],['Course focus approach?','Acting rationally (black-box/engineering)'],['Agent input / output devices?','Sensors / Actuators'],['Agent function maps…','Percept sequences → actions'],['ML vs Knowledge Engineering?','Data-driven vs rule-based'],['Deep learning Turing Award 2019?','Bengio, Hinton, LeCun'],['Expert systems award 1994?','Feigenbaum & Reddy'],['Probabilistic reasoning award?','Judea Pearl (2011)'],['Who coined satisficing?','Herbert Simon (Economics)'],['1980 / 1986 / 1987 / 1995?','Industry / NN return / Science / Agents'],['HAL: speaking → ?','NLP'],['Quick, Draw! dataset size?','50 million drawings'],['Curriculum pyramid top?','Creative AI (base: AI & Ethics)'],['Evolution “I learn to learn”?','Deep reinforcement learning 2018–22'],['Deep Blue beat Kasparov?','1997'],['AlphaGo vs Lee Sedol?','4–1 (2016)']];
+const sec=(id,t,a,b)=>`<section class="sec" id="${id}"><h2><span class="ttl">${t}</span><span class="ara">${a}</span></h2><div class="body">${b}</div></section>`;
+m.insertAdjacentHTML('afterbegin',sec('mmap','🗺️ Master Mind Map (tap nodes)','الخريطة الذهنية الشاملة',mmHTML)+sec('keys','🔑 Memory Keys (tap to flip)','مفاتيح الحفظ','<div class="kg">'+K.map(k=>`<div class="kc"><h4>${k[0]} ${k[1]}</h4><div class="h">Tap to reveal the key 👆</div><div class="k"><span class="key">${k[2]}</span>${k[3]}<div class="mar">${k[4]}</div></div></div>`).join('')+'</div>')+sec('cards','🃏 Active-Recall Flashcards','بطاقات المراجعة','<div id="fc"><div id="fcs" style="color:var(--mut);margin-bottom:8px"></div><div id="fcard"></div><div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="fy">✅ Got it</button><button id="fn">🔁 Again</button><button id="fsh">🔀 Shuffle</button></div></div>'));
+document.getElementById('mmap').addEventListener('click',e=>{const n=e.target.closest('.mn');if(n&&n.classList.contains('has')&&!n.classList.contains('root'))n.parentNode.classList.toggle('c');if(e.target.id=='mx')document.querySelectorAll('.mm li.c').forEach(l=>l.classList.remove('c'));if(e.target.id=='mc')document.querySelectorAll('.mm li[style]').forEach(l=>l.classList.add('c'))});
+document.getElementById('keys').addEventListener('click',e=>{const c=e.target.closest('.kc');if(c)c.classList.toggle('f')});
+let fq=F.map((x,i)=>i),fi=0,fm=0,fl=false;const fcd=document.getElementById('fcard');
+function fr(){document.getElementById('fcs').textContent=`Card ${Math.min(fi+1,fq.length)}/${fq.length} · Mastered ${fm}/${F.length}`;if(!fq.length){fcd.innerHTML='🏆 All mastered!';return}const x=F[fq[fi%fq.length]];fcd.innerHTML=fl?`<small>ANSWER</small><b style="color:var(--g2)">${x[1]}</b>`:`<small>QUESTION</small>${x[0]}`}
+fcd.onclick=()=>{fl=!fl;fr()};
+document.getElementById('fy').onclick=()=>{if(!fq.length)return;fq.splice(fi%fq.length,1);fm++;fl=false;fr()};
+document.getElementById('fn').onclick=()=>{fi++;fl=false;fr()};
+document.getElementById('fsh').onclick=()=>{fq.sort(()=>Math.random()-.5);fi=0;fl=false;fr()};fr();
+['cards','keys','mmap'].forEach((id,i)=>{const b=document.createElement('button'),t=['🃏 Cards','🔑 Keys','🗺️ Mind Map'][i];b.textContent=t;b.onclick=()=>{const e=document.getElementById(id);e.classList.remove('shut');e.scrollIntoView({behavior:'smooth'})};document.getElementById('tr').after(b)});
 const cv=document.getElementById('bg'),cx=cv.getContext('2d');let N=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight;N=Array.from({length:Math.min(70,innerWidth/14|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
 rs();addEventListener('resize',rs);

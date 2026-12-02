@@ -181,6 +181,47 @@ body.en .bt,body.ar .bt{display:inline-block}body.en .sa [lang=ar],body.ar .sa [
 .sl{font:600 12px "Chakra Petch",sans-serif;margin-inline-start:12px;padding:2px 10px;border:1px solid var(--or);border-radius:20px;color:#f5d76e;vertical-align:middle;white-space:nowrap}
 .br{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px 14px;margin:16px 0}.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bh h3{margin:12px 0}.br .bi>.bt{display:none!important}.br .mq .bi{margin:6px 0}
 .pc{margin:10px 0;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#000}.pc small{color:var(--or);font-weight:800}.pc pre{margin:6px 0 0;overflow-x:auto;direction:ltr;text-align:left;font:13.5px/1.6 "Chakra Petch",monospace;color:#f5d76e}.lbl{font-size:12.5px;color:var(--mut);direction:ltr;text-align:left}
+
+/* ===== Challenge bar fix ===== */
+.lctl .rb,.lctl .bt{width:auto;height:auto;min-height:38px;padding:6px 18px;border-radius:12px;white-space:normal;line-height:1.4;font-size:15px;flex:0 0 auto}
+.lctl .rb{color:#000;border:0}
+.lctl .rb span{display:inline!important}
+.lctl .bt{display:inline-block;background:rgba(212,175,55,.1);color:#f5d76e;font-size:13px}
+.lctl .bt span{display:inline!important}
+#lab-chs{flex:1 1 220px;min-width:0;display:block;line-height:1.6}
+#lab-chs span{display:block}
+.lcmp .rb{width:auto;max-width:100%;white-space:normal;line-height:1.5}
+.lcmp .rb span{display:inline!important}
+
+/* ===== Overlap fixes ===== */
+html{scroll-padding-top:90px}
+.tick{height:auto;min-height:56px;display:grid}
+.tick span{grid-area:1/1;position:relative;inset:auto;padding:0 8px;line-height:1.4}
+h2 .sl{display:inline-block;margin:6px 0 0;margin-inline-start:0}
+.ew,.nh{paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round}
+#lab-svg .nl{pointer-events:none}
+.lrow{row-gap:10px}
+.lrow label{flex-wrap:wrap}
+.lctl{row-gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{margin:0}
+.c,.bi>div,.q,.mq,.lmsg,.linfo{overflow-wrap:anywhere}
+.bh{row-gap:6px}
+.up{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#score{z-index:6}
+@media(max-width:760px){#lab-step{flex-basis:100%;margin-inline-start:0}.lres{gap:8px 16px}}
+
+/* ===== Table polish ===== */
+.wrap{border:1px solid var(--line);border-radius:12px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.wrap table{margin:0;min-width:520px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.wrap th,.wrap td{border:0;border-bottom:1px solid var(--line);padding:10px 14px;overflow-wrap:anywhere}
+.wrap th{font-weight:700}
+.wrap tr:last-child td{border-bottom:0}
+.wrap tr:nth-child(even) td{background:rgba(212,175,55,.04)}
+.wrap tr:hover td{background:rgba(212,175,55,.09)}
+.wrap td:first-child,.wrap th:first-child{width:26%}
+.wrap table.st{table-layout:auto}
+.wrap table.st td,.wrap table.st th{width:auto}
 </style>
 </head>
 <body>
@@ -253,17 +294,13 @@ bi(ul(["<b>It causes motion:</b> otherwise it never leads to a solution.","<b>It
 S.push(["problem","Problems","صياغة المشكلة",sec("problem","Search Problems and Formulation","مشكلات البحث وصياغتها",
 sh("Formal Definition","التعريف الرسمي")+
 tbl([["Component","المكوّن"],["Meaning","المعنى"]],[
-[["State space","فضاء الحالات"],["Set of all states the environment can be in (all states reachable from the initial state).","مجموعة كل الحالات الممكنة للبيئة (كل الحالات الممكن الوصول إليها من الحالة الابتدائية)."]],
+[["State space","فضاء الحالات"],["Set of all states reachable from the initial state.","كل الحالات الممكن الوصول إليها من الحالة الابتدائية."]],
 [["Initial state","الحالة الابتدائية"],["Where the agent starts, e.g. In(Arad).","نقطة بداية الوكيل، مثل In(Arad)."]],
 [["Goal state(s)","حالة/حالات الهدف"],["One goal or a small set of alternative goal states.","هدف واحد أو مجموعة صغيرة من الأهداف البديلة."]],
-[["ACTIONS(s)","الأفعال"],["Returns the finite set of actions applicable in s.","تعيد المجموعة المنتهية من الأفعال القابلة للتنفيذ في الحالة s."]],
-[["Transition model RESULT(s,a)","نموذج الانتقال"],["The state that results from doing action a in state s (successor function).","الحالة الناتجة عن تنفيذ الفعل a في الحالة s (دالة الخلفاء)."]],
-[["Action cost ACTION-COST(s,a,s′)","تكلفة الفعل"],["Numeric cost of applying a in s to reach s′. It should reflect the agent’s performance measure (miles, time...).","التكلفة العددية لتطبيق a في s للوصول إلى s′. يجب أن تعكس مقياس أداء الوكيل (أميال، زمن...)."]],
-[["Heuristic h(n)","الهيوريستك h(n)","Estimated cost from n to the goal.","التكلفة المقدرة من n إلى الهدف."],
-["Greedy (GBF)","الجشع","f(n) = h(n); not complete, not optimal.","f(n) = h(n)؛ غير مكتمل وغير أمثل."],
-["A*","A*","f(n) = g(n) + h(n); optimal with admissible/consistent h.","f(n) = g(n) + h(n)؛ أمثل مع h مقبول/متسق."],
-["Admissible","مقبول","h never overestimates the true cost to the goal.","h لا يبالغ أبدًا في تقدير التكلفة الحقيقية للهدف."],
-["Goal test","اختبار الهدف"],["Determines whether a given state is a goal state.","يحدد هل الحالة المعطاة هي حالة هدف."]],
+[["ACTIONS(s)","الأفعال"],["Returns the finite set of actions applicable in s.","تعيد المجموعة المنتهية من الأفعال القابلة للتنفيذ في s."]],
+[["RESULT(s,a)","نموذج الانتقال"],["The state that results from doing action a in state s.","الحالة الناتجة عن تنفيذ a في s (دالة الخلفاء)."]],
+[["ACTION-COST(s,a,s′)","تكلفة الفعل"],["Numeric cost of applying a in s to reach s′ (miles, time...).","التكلفة العددية لتطبيق a في s للوصول إلى s′ (أميال، زمن...)."]],
+[["Goal test","اختبار الهدف"],["Determines whether a given state is a goal state.","يحدد هل الحالة المعطاة هي حالة هدف."]],
 [["Path cost","تكلفة المسار"],["Sum of action costs along the path. An <b>optimal solution</b> has the lowest path cost.","مجموع تكاليف الأفعال على المسار. <b>الحل الأمثل</b> هو الأقل تكلفة."]]])+
 sh("Example: Traveling in Romania","مثال: السفر في رومانيا")+
 bi(ul(["<b>States:</b> cities. <b>Successor function:</b> roads, go to an adjacent city with cost = distance.","<b>Start:</b> Arad. <b>Goal test:</b> is state == Bucharest?","Actions(In(Arad)) = {Go(Sibiu), Go(Timisoara), Go(Zerind)}","Result(In(Arad), Go(Zerind)) = In(Zerind)"]),ul(["<b>الحالات:</b> المدن. <b>دالة الخلفاء:</b> الطرق، الانتقال لمدينة مجاورة بتكلفة = المسافة.","<b>البداية:</b> Arad. <b>اختبار الهدف:</b> هل الحالة == Bucharest؟","Actions(In(Arad)) = {Go(Sibiu), Go(Timisoara), Go(Zerind)}","Result(In(Arad), Go(Zerind)) = In(Zerind)"]))+
@@ -313,7 +350,7 @@ sh("Uniform-Cost Search (UCS)","البحث بالتكلفة الموحدة (UCS)
 bi(ul(["Strategy: expand the <b>cheapest</b> node first, the one with the smallest path cost <b>g(n)</b>. Fringe = <b>priority queue</b> by cumulative cost. Stop when the goal is <b>dequeued</b> (not when enqueued).","UCS is BFS extended to weighted graphs (UCS = BFS if all edges cost the same). <b>Complete:</b> yes. <b>Optimal:</b> yes. Time and space: O(b<sup>d</sup>) per the slides (every node in the fringe stays in the queue)."]),ul(["الاستراتيجية: توسيع العقدة <b>الأرخص</b> أولًا أي الأقل تكلفة مسار <b>g(n)</b>. الحافة = <b>طابور أولوية</b> بالتكلفة التراكمية. نتوقف عندما يُسحب الهدف <b>من الطابور</b> (وليس عند إضافته).","UCS هو BFS موسّع للرسوم الموزونة (UCS = BFS إذا تساوت التكاليف). <b>مكتمل:</b> نعم. <b>أمثل:</b> نعم. الزمن والمساحة: O(b<sup>d</sup>) حسب السلايدات (كل عقدة في الحافة تبقى في الطابور)."]))+
 ex("Slide example (edges as I read them: S-A 1, S-G 12, A-B 3, A-C 1, C-D 1, C-G 2, D-G 3, B-D 3). Iter 1: {[SA,1],[SG,12]}. Iter 2: {[SAB,4],[SAC,2],[SG,12]}. Iter 3: {[SAB,4],[SACD,3],[SACG,4],[SG,12]}. Iter 4: [SACDG,6] appears. Iter 5: [SABD,7]. Result: <b>SACG</b>, cost 4. The direct SG (12) was generated first but the cheaper path won.","مثال السلايد (الحواف كما قرأتها: S-A 1، S-G 12، A-B 3، A-C 1، C-D 1، C-G 2، D-G 3، B-D 3). الناتج: <b>SACG</b> بتكلفة 4. المسار المباشر SG (12) وُلد أولًا لكن المسار الأرخص فاز.")+mq("When does UCS perform the goal test?","متى تختبر UCS الهدف؟",["When a node is generated","When a node is dequeued (cheapest in the queue)","Before the search starts"],1,"G is generated early with cost 12, but the cheaper path S→A→C→G (4) is still waiting, so the test happens when a node is popped.","G تتولد مبكراً بتكلفة 12 لكن المسار الأرخص S→A→C→G (4) ما زال ينتظر، لذلك يتم الاختبار عند سحب العقدة.")+mq("Slide 49 graph: what does UCS return?","رسم سلايد 49: ماذا تعيد UCS؟",["S→G (12)","S→A→C→G (4)","S→A→B→D→G (10)","S→A→C→D→G (6)"],1,"Each pop takes the smallest g: S0, A1, C2, D3, then B4 / G4. The goal is popped with cost 4.","كل سحب يأخذ أصغر g: S0 ثم A1 ثم C2 ثم D3 ثم B4 / G4. يُسحب الهدف بتكلفة 4.")+
 sh("Depth-Limited and Iterative Deepening (IDS)","محدود العمق والتعميق التكراري")+tr("dls")+tr("ids")+
-bi(ul(["<b>Depth-limited:</b> DFS that does not expand beyond depth L (avoids DFS’s infinite-depth problem). If the solution is deeper than L: increase L.","<b>Iterative deepening:</b> run depth-limited for L = 0, 1, 2, ... “بتمشي بقالات وبطريقة DFS”: DFS each round with a larger limit.","Only the current path is kept in memory; nodes are regenerated each iteration. A general maximum depth guarantees termination if no solution. <b>Complete:</b> yes. <b>Optimal:</b> if costs are equal. <b>Time:</b> O(b<sup>d</sup>). <b>Space:</b> O(bd)."]),ul(["<b>محدود العمق:</b> DFS لا يوسّع بعد العمق L (يتجنب مشكلة العمق اللانهائي). إذا كان الحل أعمق من L: نزيد L.","<b>التعميق التكراري:</b> تشغيل محدود العمق مع L = 0, 1, 2, ... أي DFS في كل جولة بحد أكبر.","يُحفظ المسار الحالي فقط في الذاكرة وتُعاد توليد العقد في كل تكرار. حد أقصى عام يضمن الانتهاء إن لم يوجد حل. <b>مكتمل:</b> نعم. <b>أمثل:</b> إذا تساوت التكاليف. <b>الزمن:</b> O(b<sup>d</sup>). <b>المساحة:</b> O(bd)."]))+mq("Depth-limited search with limit L fails (cutoff) when…","البحث محدود العمق بحد L يفشل (cutoff) عندما…",["the solution is deeper than L","the branching factor is large","the graph has cycles"],0,"Nodes at depth L are not expanded. If the goal is deeper, increase L: that is Iterative Deepening.","العقد على عمق L لا تُوسَّع. إن كان الهدف أعمق نزيد L: وهذا هو التعميق التكراري.")+mq("IDS on the slide 51–52 tree (goal H under A→B→D): which limit L first finds H?","IDS على شجرة سلايد 51–52 (الهدف H تحت A→B→D): أي L يجد H أولاً؟",["L = 1","L = 2","L = 3","L = 4"],2,"H is at depth 3 (A=0, B=1, D=2, H=3). Rounds L=0,1,2 fail and L=3 succeeds. Only the current path is kept in memory.","H على عمق 3 (A=0, B=1, D=2, H=3). الجولات L=0,1,2 تفشل وL=3 تنجح. يُحفظ المسار الحالي فقط في الذاكرة.")+
+bi(ul(["<b>Depth-limited:</b> DFS that does not expand beyond depth L (avoids DFS’s infinite-depth problem). If the solution is deeper than L: increase L.","<b>Iterative deepening:</b> run depth-limited for L = 0, 1, 2, ... (a fresh DFS each round with a larger limit).","Only the current path is kept in memory; nodes are regenerated each iteration. A general maximum depth guarantees termination if no solution. <b>Complete:</b> yes. <b>Optimal:</b> if costs are equal. <b>Time:</b> O(b<sup>d</sup>). <b>Space:</b> O(bd)."]),ul(["<b>محدود العمق:</b> DFS لا يوسّع بعد العمق L (يتجنب مشكلة العمق اللانهائي). إذا كان الحل أعمق من L: نزيد L.","<b>التعميق التكراري:</b> تشغيل محدود العمق مع L = 0, 1, 2, ... أي DFS في كل جولة بحد أكبر.","يُحفظ المسار الحالي فقط في الذاكرة وتُعاد توليد العقد في كل تكرار. حد أقصى عام يضمن الانتهاء إن لم يوجد حل. <b>مكتمل:</b> نعم. <b>أمثل:</b> إذا تساوت التكاليف. <b>الزمن:</b> O(b<sup>d</sup>). <b>المساحة:</b> O(bd)."]))+mq("Depth-limited search with limit L fails (cutoff) when…","البحث محدود العمق بحد L يفشل (cutoff) عندما…",["the solution is deeper than L","the branching factor is large","the graph has cycles"],0,"Nodes at depth L are not expanded. If the goal is deeper, increase L: that is Iterative Deepening.","العقد على عمق L لا تُوسَّع. إن كان الهدف أعمق نزيد L: وهذا هو التعميق التكراري.")+mq("IDS on the slide 51–52 tree (goal H under A→B→D): which limit L first finds H?","IDS على شجرة سلايد 51–52 (الهدف H تحت A→B→D): أي L يجد H أولاً؟",["L = 1","L = 2","L = 3","L = 4"],2,"H is at depth 3 (A=0, B=1, D=2, H=3). Rounds L=0,1,2 fail and L=3 succeeds. Only the current path is kept in memory.","H على عمق 3 (A=0, B=1, D=2, H=3). الجولات L=0,1,2 تفشل وL=3 تنجح. يُحفظ المسار الحالي فقط في الذاكرة.")+
 sh("Bidirectional Search","البحث ثنائي الاتجاه")+tr("bidi")+
 bi(ul(["Search forward from the start and backward from the goal at the same time; stop when the two frontiers meet.","Needs two frontiers and two tables of reached states, and the ability to reason backwards: if s is a successor of s′ forward, then s′ must be a successor of s backward.","Issues: operators must be reversible; there may be many goal states; check whether a node appears in the other tree; choose the best strategy for each half (BFS or UCS)."]),ul(["بحث للأمام من البداية وللخلف من الهدف في نفس الوقت؛ نتوقف عندما تلتقي الحافتان.","يحتاج حافتين وجدولين للحالات الواصلة والقدرة على الاستدلال للخلف: إذا كانت s خلفًا لـ s′ للأمام فيجب أن تكون s′ خلفًا لـ s للخلف.","المشكلات: العوامل يجب أن تكون عكوسة؛ قد توجد أهداف كثيرة؛ فحص ظهور العقدة في الشجرة الأخرى؛ اختيار الاستراتيجية الأفضل لكل نصف (BFS أو UCS)."]))+mq("Bidirectional search (slides 53–54): time complexity and a key requirement?","البحث ثنائي الاتجاه (سلايد 53–54): التعقيد الزمني وشرط أساسي؟",["O(b^(d/2)); operators must be reversible","O(b^d); needs a heuristic","O(bd); needs a sorted queue"],0,"Two searches of depth d/2 meet in the middle. We must reason backwards and check whether a node appears in the other search tree.","بحثان بعمق d/2 يلتقيان في المنتصف. يجب أن نفكر للخلف ونفحص هل ظهرت العقدة في شجرة البحث الأخرى.")+
 sh("Summary of Blind Algorithms","ملخص الخوارزميات العمياء")+
@@ -534,14 +571,13 @@ var st={g:'t37J',a:'bfs',L:3,i:0,res:null,timer:null,spd:900};
 var tabs=ALGS.map(function(a){return "<button class='lt' data-a='"+a+"'>"+TAB[a]+"</button>"}).join('');
 var og={u:'',i:''};Object.keys(GR).forEach(function(k){og[GR[k].hh?'i':'u']+="<option value='"+k+"'>"+GR[k].n[0]+' / '+GR[k].n[1]+"</option>"});var opts="<optgroup label='Uninformed – slides 35–55'>"+og.u+"</optgroup><optgroup label='Informed – slides 57–79'>"+og.i+"</optgroup>";
 root.innerHTML="<div class='lbar'><div class='lts' id='lab-tabs'>"+tabs+"</div></div>"+
-"<div class='lrow'><label>"+L2('Graph','الرسم')+" <select id='lab-g'>"+opts+"</select></label><label id='lab-Lw'>L = <b id='lab-Lv'>3</b> <input type='range' id='lab-L' min='0' max='7' value='3'></label><label>"+L2('Speed','السرعة')+" <input type='range' id='lab-spd' min='1' max='5' value='3'></label></div>"+
+"<div class='lrow'><label>"+L('Graph','الرسم')+" <select id='lab-g'>"+opts+"</select></label><label id='lab-Lw'>L = <b id='lab-Lv'>3</b> <input type='range' id='lab-L' min='0' max='7' value='3'></label><label>"+L('Speed','السرعة')+" <input type='range' id='lab-spd' min='1' max='5' value='3'></label></div>"+
 "<div class='linfo' id='lab-info'></div>"+
 "<div class='lgrid'><div class='lcard'><svg id='lab-svg' role='img' aria-label='graph'></svg></div>"+
-"<div class='lcard'><h4 id='lab-ot'></h4><div class='chips' id='lab-open'></div><div id='lab-bw' hidden><h4>"+L2('Backward queue','الطابور الخلفي')+"</h4><div class='chips teal' id='lab-openB'></div></div><h4>"+L2('Close (visited)','Close (المزارة)')+"</h4><div class='chips dim' id='lab-closed'></div><div id='lab-bw2' hidden><h4>"+L2('Backward closed','المغلقة خلفيًا')+"</h4><div class='chips dim teal' id='lab-closedB'></div></div></div></div>"+
+"<div class='lcard'><h4 id='lab-ot'></h4><div class='chips' id='lab-open'></div><div id='lab-bw' hidden><h4>"+L('Backward queue','الطابور الخلفي')+"</h4><div class='chips teal' id='lab-openB'></div></div><h4>"+L('Close (visited)','Close (المزارة)')+"</h4><div class='chips dim' id='lab-closed'></div><div id='lab-bw2' hidden><h4>"+L('Backward closed','المغلقة خلفيًا')+"</h4><div class='chips dim teal' id='lab-closedB'></div></div></div></div>"+
 "<div class='lctl'><button id='lab-first' title='Reset'>⏮</button><button id='lab-prev' title='Prev'>◀</button><button id='lab-play' class='main'>▶</button><button id='lab-next' title='Next'>▶|</button><button id='lab-last' title='End'>⏭</button><span id='lab-step'></span></div>"+
 "<div class='lmsg' id='lab-msg'></div><div class='lres' id='lab-res'></div>"+
-"<div class='lcmp'><button class='rb' id='lab-cmpb'>"+L2('📊 Compare all algorithms on this graph','📊 قارن كل الخوارزميات على هذا الرسم')+"</button><div class='wrap' id='lab-cmp'></div></div>";
-function L2(e,a){return L(e,a)}
+"<div class='lcmp'><button class='rb' id='lab-cmpb'>"+L('📊 Compare all algorithms on this graph','📊 قارن كل الخوارزميات على هذا الرسم')+"</button><div class='wrap' id='lab-cmp'></div></div>";
 function esc(s){return s}
 var NS='http://www.w3.org/2000/svg';
 function draw(){var g=GR[st.g],X=getX(st.g),s=$('lab-svg');s.setAttribute('viewBox','0 0 '+g.vb[0]+' '+g.vb[1]);

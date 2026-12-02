@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BFS · DFS · UCS — شرح تفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&family=Chakra+Petch:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7ee;--pn:#fff;--ln:#e3dac0;--gd:#8a6d0b;--gl:#b8941f;--tx:#1d1b14;--mut:#6b6450;--ok:#1a7f37;--bad:#b42318;--bl:#2563eb;--hi:#fdf1c7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0f;--pn:#14141b;--ln:#2d2814;--gd:#f5d76e;--gl:#d4af37;--tx:#ece6d3;--mut:#9a927c;--ok:#4ade80;--bad:#f87171;--bl:#60a5fa;--hi:#2a2410;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0b0b0f;--pn:#14141b;--ln:#2d2814;--gd:#f5d76e;--gl:#d4af37;--tx:#ece6d3;--mut:#9a927c;--ok:#4ade80;--bad:#f87171;--bl:#60a5fa;--hi:#2a2410;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.8 Cairo,Tahoma,sans-serif}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+main{max-width:980px;margin:auto;padding:0 14px 50px}
+.hero{text-align:center;padding:30px 10px 14px}
+h1{font:700 clamp(30px,7vw,54px) "Chakra Petch",sans-serif;color:var(--gd);margin:0;direction:ltr}
+.hero p{color:var(--mut);margin:6px auto;max-width:60ch}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--ln)}
+nav button{white-space:nowrap;border:1px solid var(--ln);background:var(--pn);color:var(--tx);border-radius:20px;padding:5px 16px;font:700 14px Cairo,sans-serif;cursor:pointer}
+nav button.on{background:var(--gl);color:#111;border-color:var(--gl)}
+.panel{display:none}.panel.on{display:block}
+h2{color:var(--gd);margin:20px 0 8px}
+details{background:var(--pn);border:1px solid var(--ln);border-inline-start:4px solid var(--gl);border-radius:12px;margin:12px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:800;padding:10px 0;color:var(--gd)}
+details[open]>summary{border-bottom:1px dashed var(--ln);margin-bottom:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+.c{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:15px}
+.c b{color:var(--gd);display:block;font-family:"Chakra Petch",Cairo,sans-serif;direction:ltr;text-align:start}
+.warn{background:var(--hi);border:1px solid var(--gl);border-radius:10px;padding:8px 14px;margin:10px 0}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--ln);padding:6px 10px;text-align:start;vertical-align:top}th{background:var(--gl);color:#111}
+td.l{direction:ltr;font-family:"Chakra Petch",monospace}
+.sim{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:8px 0}
+.bar,.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.sim button,.sim select,.qz button{border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:10px;padding:5px 12px;font:600 14px Cairo,sans-serif;cursor:pointer}
+.sim button:hover:not(:disabled),.qz button:hover:not(:disabled){border-color:var(--gl)}
+.sim button:disabled{opacity:.4;cursor:default}
+.sim button.on,#nx{background:var(--gl);color:#111;border-color:var(--gl)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2>div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px;min-width:0}
+h4{margin:2px 4px;font:700 13px "Chakra Petch",Cairo,sans-serif;color:var(--gd);direction:ltr;text-align:start}
+svg{width:100%;height:auto;display:block;direction:ltr}
+.e{stroke:var(--gl);stroke-width:2;opacity:.55}.e.p{stroke:var(--ok);stroke-width:5;opacity:1}
+.w{font:700 12px "Chakra Petch",sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px;text-anchor:middle}
+.n circle{fill:var(--pn);stroke:var(--gl);stroke-width:2;transition:.3s}
+.n text{font:700 14px "Chakra Petch",sans-serif;fill:var(--tx);text-anchor:middle;pointer-events:none}
+.n .t2{font-size:10px;fill:var(--mut)}
+.n.f circle{stroke-dasharray:4 3;stroke-width:3.5}.n.x circle,.n.e circle{fill:var(--gl)}.n.x text,.n.e text{fill:#111}
+.n.k circle{opacity:.35}.n.c circle{stroke:var(--bl);stroke-width:5}.n.g circle{stroke:var(--ok);stroke-width:5}
+.pr .n{cursor:pointer}
+.tb{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:10px 0}
+.tb>div{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;min-height:32px}
+.chips span{border:1px solid var(--gl);border-radius:8px;padding:1px 9px;font:600 13px "Chakra Petch",sans-serif;background:var(--pn)}
+.chips span.nx{background:var(--gl);color:#111}
+.msg{background:var(--hi);border-radius:10px;padding:8px 12px;margin:8px 0;min-height:44px}
+.leg{font-size:12.5px;color:var(--mut);margin:2px 4px}
+#cnt{margin-inline-start:auto;color:var(--mut);font-size:13px}
+.qz{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:10px 0}
+.qz p{margin:0 0 6px;font-weight:700}.qz button{display:block;width:100%;text-align:start;margin:5px 0}
+.qz button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.qz button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{display:none;color:var(--mut);font-size:14.5px}.qz.d .fb{display:block}
+#score{position:sticky;bottom:10px;width:max-content;margin:12px auto 0;background:var(--gl);color:#111;font-weight:800;padding:5px 18px;border-radius:20px}
+@media(max-width:700px){.g2,.tb{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Chapter 3 Algorithm Lab (added) ===== */
+:root{--tl:#0f766e;--tlt:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--tl:#5eead4;--tlt:#111}}
+:root[data-theme=dark]{--tl:#5eead4;--tlt:#111}
+#labroot{margin-top:6px}
+#labroot,#labroot *{min-width:0}
+#labroot span[lang=en]{direction:ltr;text-align:left;display:block}#labroot span[lang=ar]{display:block}
+#labroot button span,#labroot label span,#lab-step span{display:inline!important}
+#labroot:not(.m-ar):not(.m-en) label span[lang=ar]:before{content:' / '}
+#labroot.m-ar span[lang=en]{display:none!important}
+#labroot.m-en span[lang=ar]{display:none!important}
+#labroot label{display:inline-flex;align-items:center;gap:6px}
+#labroot .lts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#labroot .lt{padding:6px 16px;border:1px solid var(--ln);border-radius:20px;background:var(--pn);color:var(--tx);font:700 14px "Chakra Petch",sans-serif;cursor:pointer}
+#labroot .lt:hover{border-color:var(--gl)}#labroot .lt.on{background:var(--gl);color:#111;border-color:var(--gl)}
+#labroot .lrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0 12px;font-size:14px;color:var(--mut)}
+#labroot .lrow select{max-width:100%;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:5px 8px;font:inherit}
+#labroot .lrow input[type=range]{accent-color:var(--gl);vertical-align:middle}
+#labroot .linfo{display:grid;grid-template-columns:1.2fr 2fr;gap:14px;background:var(--pn);border:1px solid var(--ln);border-inline-start:4px solid var(--gl);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+#labroot .ih h3{margin:0 0 4px;color:var(--gd);font:700 22px "Chakra Petch",sans-serif;direction:ltr;text-align:start}
+#labroot .ih p{margin:0;font-size:14.5px;color:var(--mut)}
+#labroot .ics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+#labroot .ic{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px 10px}
+#labroot .ic small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+#labroot .ic b{display:block;font-size:13.5px;color:var(--gd);font-weight:600;line-height:1.5}
+#labroot .ic b span{margin:2px 0}
+#labroot .lgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+#labroot .lcard{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px;min-width:0}
+#labroot .lcard h4{margin:6px 0 4px;color:var(--gd);font-size:14px}
+#lab-svg{width:100%;height:auto;display:block;max-height:420px}
+#lab-svg marker path{fill:var(--gl)}
+#lab-svg .ed{stroke:var(--gl);stroke-width:1.8;opacity:.55;transition:.25s}
+#lab-svg .ed.on{stroke-width:3;opacity:1}
+#lab-svg .ed.path{stroke:var(--ok);stroke-width:5;opacity:1}
+#lab-svg .ew{fill:var(--mut);font:11px "Chakra Petch",sans-serif;paint-order:stroke;stroke:var(--pn);stroke-width:3px}
+#lab-svg .nd circle{fill:var(--pn);stroke:var(--gl);stroke-width:2;transition:.3s}
+#lab-svg .nl{fill:var(--tx);font:700 13px "Chakra Petch",sans-serif;text-anchor:middle}
+#lab-svg .nh{fill:var(--gd);font:11px "Chakra Petch",sans-serif;text-anchor:middle}
+#lab-svg .nd.start circle{stroke-width:3.5}
+#lab-svg .nd.goal circle{stroke:var(--ok);stroke-width:3.5}
+#lab-svg .nd.open circle{stroke-width:3.5;stroke-dasharray:4 3}
+#lab-svg .nd.closed circle{fill:var(--gl)}#lab-svg .nd.closed .nl{fill:#111}
+#lab-svg .nd.openB circle{stroke:var(--tl);stroke-width:3.5;stroke-dasharray:4 3}
+#lab-svg .nd.closedB circle{fill:var(--tl);stroke:var(--tl)}#lab-svg .nd.closedB .nl{fill:var(--tlt)}
+#lab-svg .nd.cur circle{fill:var(--hi);stroke:var(--bl);stroke-width:5}
+#lab-svg .nd.path circle{fill:var(--ok);stroke:var(--ok)}#lab-svg .nd.path .nl{fill:#fff}
+#lab-svg .nd.gen circle{animation:labblink .7s 2}
+@keyframes labblink{50%{stroke-width:7}}
+#labroot .lchips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;min-height:36px}
+#labroot .chip{display:inline-block;direction:ltr;border:1px solid var(--gl);border-radius:8px;padding:1px 10px;font:600 14px "Chakra Petch",sans-serif;background:var(--pn)}
+#labroot .chip i{font-style:normal;color:var(--mut);margin-inline-start:6px;font-size:11.5px}
+#labroot .chip.nx{background:var(--gl);color:#111}#labroot .chip.nx i{color:#111}
+#labroot .lchips.dim .chip{color:var(--mut);border-color:var(--ln)}
+#labroot .lchips.teal .chip{border-color:var(--tl);color:var(--tl)}
+#labroot .mut{color:var(--mut)}
+#labroot .lctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+#labroot .lctl button{width:46px;height:42px;border:1px solid var(--gl);border-radius:12px;background:var(--pn);color:var(--gd);font-size:16px;cursor:pointer}
+#labroot .lctl button:hover:not(:disabled){background:var(--gl);color:#111}
+#labroot .lctl button:disabled{opacity:.35;cursor:default}
+#labroot .lctl button.main{width:64px;background:var(--gl);color:#111;font-weight:700}
+#labroot .lctl button.rb,#labroot .lctl button.bt,#labroot .lcmp button.rb{width:auto;padding:0 16px}
+#labroot .rb{background:var(--gl);color:#111;border:0;border-radius:8px;font:800 15px Cairo,sans-serif;cursor:pointer}
+#labroot .lcmp button.rb{height:40px}
+#labroot .bt{font:600 14px Cairo,sans-serif}
+#lab-step{margin-inline-start:auto;color:var(--mut);font:600 14px "Chakra Petch",sans-serif;direction:ltr}
+#labroot .lmsg{min-height:64px;background:var(--hi);border:1px solid var(--gl);border-radius:12px;padding:12px 16px;font-size:16px}
+#labroot .lres{display:none;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding:12px 16px;border:1px solid var(--ln);border-radius:12px;background:var(--pn)}
+#labroot .lres.show{display:flex}
+#labroot .ri small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+#labroot .ri b{display:block;color:var(--gd);direction:ltr;text-align:start;font-weight:600}
+#labroot .ri.ok b,#labroot .ri.bad b{color:inherit}#labroot .ri b span{display:block}
+#labroot .ok{color:var(--ok);font-weight:700}#labroot .bad{color:var(--bad);font-weight:700}
+#labroot .lcmp{margin-top:16px}#labroot .lcmp .wrap{overflow-x:auto;margin-top:10px}
+#labroot .st td,#labroot .st th{direction:ltr;text-align:left;font-family:"Chakra Petch",monospace;font-size:14px}
+#labroot .st td:first-child{color:var(--gd);font-weight:700}
+#labroot .pc{margin:10px 0;padding:10px 16px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}
+#labroot .pc small{color:var(--gd);font-weight:800}
+#labroot .pc pre{margin:6px 0 0;overflow-x:auto;direction:ltr;text-align:left;font:13.5px/1.6 "Chakra Petch",monospace;color:var(--tx)}
+#labroot .lbl{font-size:12.5px;color:var(--mut);direction:ltr;text-align:left}
+@media(max-width:760px){#labroot .lgrid,#labroot .linfo{grid-template-columns:minmax(0,1fr)}#labroot .lrow label:first-child{flex:1 1 100%}#labroot .lrow select{width:100%}#labroot .ics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="hero"><h1>BFS · DFS · UCS</h1><p>شرح تفاعلي مبني على سلايدات الفصل 3 (Uninformed Search): شوف الـ Graph والـ Tree وجدول الـ Frontier يتحركوا خطوة بخطوة، وبعدين حل بنفسك.</p></header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+
+<div class="sim" id="sim">
+ <div class="bar"><span id="pills"></span><select id="gsel"><option value="0">Graph 1 (سلايد 49)</option><option value="1">Graph 2</option></select><button id="chk">🎯 وضع التحدي</button></div>
+ <div class="g2"><div><h4>State Space Graph</h4><svg id="gs" viewBox="0 0 420 250"></svg><p class="leg">أزرق = العقدة الحالية · متقطع = في الـ Frontier · ممتلئ = Explored · أخضر = الهدف/المسار</p></div>
+ <div><h4>Search Tree</h4><svg id="ts"></svg></div></div>
+ <div class="tb"><div><h4 id="fh"></h4><div class="chips" id="fr"></div></div><div><h4>Explored</h4><div class="chips" id="ex"></div></div></div>
+ <div class="msg" id="msg"></div>
+ <div class="ctl"><button id="rs">⏮ من البداية</button><button id="pv">◀ رجوع</button><button id="nx">▶ الخطوة التالية</button><button id="ap">⏯ تشغيل تلقائي</button><span id="cnt"></span></div>
+ <div id="res"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),H=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const GR=[
+{n:{S:[40,125],A:[130,50],B:[270,45],C:[160,195],D:[290,185],G:[385,125]},e:[['S','A',1],['S','G',12],['A','B',3],['A','C',1],['B','D',3],['C','D',1],['C','G',2],['D','G',3]]},
+{n:{S:[40,125],A:[150,55],B:[170,205],C:[285,40],D:[280,125],G:[385,150]},e:[['S','A',2],['S','B',5],['A','C',2],['A','D',4],['B','G',5],['C','G',5],['D','G',2]]}];
+const NM={bfs:'Queue (FIFO)',dfs:'Stack (LIFO)',ucs:'Priority Queue (g)'};
+const RULE={bfs:'نسحب الأقدم في الطابور (FIFO)',dfs:'نسحب آخر عقدة دخلت (LIFO)',ucs:'نسحب الأقل g(n)، وعند التعادل الأقدم'};
+const adj=(g,s)=>g.e.filter(x=>x[0]==s||x[1]==s).map(x=>[x[0]==s?x[1]:x[0],x[2]]).sort((a,b)=>a[0]<b[0]?-1:1);
+function pick(al,F,N){if(al=='bfs')return 0;if(al=='dfs')return F.length-1;let b=0;F.forEach((id,k)=>{if(N[id].c<N[F[b]].c)b=k});return b}
+function run(al,g){
+ const N=[{id:0,s:'S',p:-1,c:0,st:'f'}],F=[0],X=[],S=[];let goal=-1;
+ const snap=(cur,m)=>S.push({cur,m,N:N.map(n=>({...n})),F:[...F],X:[...X],goal});
+ snap(-1,'نبدأ: حطّينا S في '+NM[al]+'. شوف الـ Frontier والـ Explored تحت.');
+ while(F.length){
+  const id=F.splice(pick(al,F,N),1)[0],n=N[id];
+  if(X.includes(n.s)){n.st='k';continue}
+  if(n.s=='G'){n.st='g';goal=id;snap(id,'سحبنا G وهو الهدف ✅ فحص الهدف بيصير عند السحب. نوقف ونرجّع المسار.');break}
+  X.push(n.s);n.st='e';
+  let k=adj(g,n.s).filter(a=>!X.includes(a[0]));if(al=='dfs')k.reverse();
+  k.forEach(a=>{const m={id:N.length,s:a[0],p:id,c:n.c+a[1],st:'f'};N.push(m);F.push(m.id)});
+  const nm=k.map(a=>a[0]);if(al=='dfs')nm.reverse();
+  snap(id,`سحبنا <b>${n.s}</b> (g=${n.c}) ووسّعناه. أضفنا: ${nm.length?nm.join('، '):'لا شي'}`);
+ }
+ return S}
+const pth=(N,id)=>{const r=[];for(;id>=0;id=N[id].p)r.unshift(N[id].s);return r};
+const last=(al,gi)=>{const S=run(al,GR[gi]),s=S[S.length-1];return{s,p:pth(s.N,s.goal),c:s.N[s.goal].c,x:s.X.length}};
+const order=(al,s)=>{let o=s.F.slice();if(al=='dfs')o.reverse();if(al=='ucs')o.sort((a,b)=>s.N[a].c-s.N[b].c||a-b);return o};
+
+let al='bfs',gi=0,S=[],i=0,chal=false,sc=0,tot=0,note='',tm=null;
+function load(){clearInterval(tm);S=run(al,GR[gi]);i=0;note='';render()}
+function tree(s,P){
+ const ch={};s.N.forEach(n=>{(ch[n.p]=ch[n.p]||[]).push(n.id)});
+ let lf=0,mx=0,pos={};
+ (function lay(id,d){const k=ch[id]||[];if(!k.length)pos[id]=[lf++,d];else{k.forEach(c=>lay(c,d+1));pos[id]=[(pos[k[0]][0]+pos[k[k.length-1]][0])/2,d]}mx=Math.max(mx,d)})(0,0);
+ const W=Math.max(lf,4)*46,Hh=(mx+1)*58+8,X=p=>p[0]*46+W/2-(lf-1)*23-(lf<4?0:0),Y=p=>p[1]*58+26;
+ const onP=new Set();for(let id=s.goal;id>=0;id=s.N[id].p)onP.add(id);
+ let h='';
+ s.N.forEach(n=>{if(n.p>=0){const a=pos[n.p],b=pos[n.id];h+=`<line class="e${onP.has(n.id)?' p':''}" x1="${X(a)}" y1="${Y(a)}" x2="${X(b)}" y2="${Y(b)}"/>`}});
+ s.N.forEach(n=>{const p=pos[n.id];h+=`<g class="n ${n.st}${n.id==s.cur?' c':''}"><circle cx="${X(p)}" cy="${Y(p)}" r="16"/><text x="${X(p)}" y="${Y(p)+5}">${n.s}</text><text class="t2" x="${X(p)}" y="${Y(p)+29}">${n.c}</text></g>`});
+ $('#ts').setAttribute('viewBox',`0 0 ${W} ${Hh}`);$('#ts').innerHTML=h}
+function render(){
+ const s=S[i],g=GR[gi],cs=s.cur>=0?s.N[s.cur].s:'',inF=s.F.map(id=>s.N[id].s),P=s.goal>=0?pth(s.N,s.goal):[];
+ let h='';
+ g.e.forEach(([a,b,w])=>{const[x1,y1]=g.n[a],[x2,y2]=g.n[b],on=P.some((v,k)=>k&&((P[k-1]==a&&v==b)||(P[k-1]==b&&v==a)));
+  h+=`<line class="e${on?' p':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><text class="w" x="${(x1+x2)/2}" y="${(y1+y2)/2+4}">${w}</text>`});
+ for(const v in g.n){const[x,y]=g.n[v];h+=`<g class="n${s.X.includes(v)?' x':inF.includes(v)?' f':''}${v==cs?' c':''}${P.includes(v)?' g':''}" data-s="${v}"><circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y+5}">${v}</text></g>`}
+ $('#gs').innerHTML=h;tree(s,P);
+ $('#fh').textContent='Frontier — '+NM[al]+' (التالي يطلع من الأول)';
+ const o=order(al,s);
+ $('#fr').innerHTML=o.map((id,k)=>`<span class="${k==0&&s.goal<0?'nx':''}">${pth(s.N,id).join('→')} : ${s.N[id].c}</span>`).join('')||'<span>فاضي</span>';
+ $('#ex').innerHTML=s.X.map(v=>`<span>${v}</span>`).join('')||'<span>—</span>';
+ const end=i==S.length-1;
+ $('#msg').innerHTML=chal&&!end?(note||'🎯 شو العقدة اللي رح تنسحب وتتوسّع بعد؟ اضغط عليها في الـ Graph.'):(note?note+'<br>':'')+s.m;
+ $('#nx').disabled=chal||end;$('#pv').disabled=i==0;$('#ap').disabled=chal||end;
+ $('#cnt').textContent=`خطوة ${i}/${S.length-1}`+(chal?` · نتيجتك ${sc}/${tot}`:'');
+ $('#res').innerHTML=end?`<div class="warn">✅ المسار: <b dir="ltr">${P.join(' → ')}</b> · التكلفة الكلية = <b>${s.N[s.goal].c}</b> · عقد توسّعت = ${s.X.length}</div>`:''}
+const go=d=>{i=Math.max(0,Math.min(S.length-1,i+d));note='';render()};
+$('#nx').onclick=()=>go(1);$('#pv').onclick=()=>go(-1);$('#rs').onclick=()=>{clearInterval(tm);i=0;sc=tot=0;note='';render()};
+$('#ap').onclick=()=>{clearInterval(tm);tm=setInterval(()=>{if(i>=S.length-1)clearInterval(tm);else go(1)},1000)};
+$('#gsel').onchange=e=>{gi=+e.target.value;load()};
+$('#chk').onclick=()=>{chal=!chal;sc=tot=0;note='';$('#chk').classList.toggle('on',chal);clearInterval(tm);render()};
+$('#gs').onclick=e=>{const n=e.target.closest('.n');if(!n||!chal||i>=S.length-1)return;tot++;const nx=S[i+1];
+ if(nx.N[nx.cur].s==n.dataset.s){sc++;i++;note='✅ صح! '+S[i].m+'<br>وهلأ، شو التالية؟'}else note=`❌ ${n.dataset.s} مش هي. القاعدة: ${RULE[al]}. جرّب مرة ثانية.`;
+ if(i==S.length-1)note='🎉 خلصت التحدي! '+note;render()};
+
+/* ---------- content ---------- */
+const A={
+bfs:{ico:'🌊',t:'BFS — البحث بالعرض',ds:'Queue (FIFO)',
+ idea:'مثل موجة الماي لما ترمي حجر: بتوسّع كل العقد القريبة من البداية (المستوى 1) قبل ما تنتقل للمستوى 2، وهيك. أول عقدة دخلت الطابور هي أول وحدة بتطلع.',
+ st:['حط عقدة البداية S في الطابور.','اسحب أول عقدة من الأمام (FIFO). هذي الـ current.','اختبر: هل هي الهدف؟ إذا نعم وقّف وارجع المسار.','وسّع current: ضيف أولادها (غير الموجودين في Explored) في آخر الطابور.','حط current في Explored وارجع للخطوة 2 لحد ما يفضى الطابور.'],
+ paper:'BFS بيعدّ عدد الحلقات (edges) وبيتجاهل الأوزان. رتّب الأولاد أبجديًا، وضيفهم دايمًا من الآخر.',
+ pit:'BFS بيرجع أقل عدد خطوات، مش أقل تكلفة! جرّب Graph 1: بيطلع S→G بتكلفة 12.',
+ pr:[['Complete','نعم'],['Optimal','فقط إذا كل التكاليف متساوية'],['Time','O(b^s)'],['Space','O(b^s) — بيخزّن آخر طبقة، وهذا عيبه']]},
+dfs:{ico:'🧗',t:'DFS — البحث بالعمق',ds:'Stack (LIFO)',
+ idea:'مثل واحد داخل متاهة: بيمشي في طريق لآخره، ولما يوصل طريق مسدود بيرجع خطوة (backtrack) وبيجرّب فرع ثاني. آخر عقدة دخلت الستاك هي أول وحدة بتطلع.',
+ st:['حط S في الستاك.','اسحب العقدة اللي فوق (LIFO).','اختبر: هل هي الهدف؟ إذا نعم وقّف.','وسّع: ضيف الأولاد فوق الستاك بحيث أول ولد أبجديًا يكون فوق.','حط current في Explored وكرّر. لما ما يكون للعقدة أولاد جدد = طريق مسدود، فبنرجع للي تحتها بالستاك.'],
+ paper:'اكتب الستاك من الأسفل للأعلى، والعقدة اللي بتنسحب هي الأخيرة. كل ما وسّعت عقدة، أولادها بيصيروا فوقها.',
+ pit:'DFS مش مضمون أرخص طريق. في Graph 1 بيلف S→A→B→D→C→G بتكلفة 10 بدل 4. وبدون Explored set ممكن يدور في حلقة لا نهائية.',
+ pr:[['Complete','فقط إذا m محدود أو منعنا التكرار'],['Optimal','لا — بيرجع أول حل من اليسار'],['Time','O(b^m)'],['Space','O(bm) — الأقل مساحة']]},
+ucs:{ico:'💰',t:'UCS — البحث بالتكلفة الموحدة',ds:'Priority Queue (g(n))',
+ idea:'نسخة من BFS للرسوم الموزونة: دايمًا بتوسّع العقدة اللي مجموع تكلفة طريقها g(n) أقل. فلما تسحب الهدف، بيكون أرخص طريق.',
+ st:['حط (S, 0) في الـ Priority Queue.','اسحب العقدة صاحبة أقل g(n) (عند التعادل الأقدم).','اختبر الهدف عند السحب، مش عند التوليد! هذا سر الـ Optimality.','وسّع: لكل ولد g = g(الأب) + تكلفة الحافة، وضيفه للطابور.','حط current في Explored وكرّر.'],
+ paper:'كل مسار اكتبه مع تكلفته [S,A,C : 2] ورتّب الطابور من الأصغر. التكلفة = مجموع الأوزان على الطريق، مش عدد الخطوات.',
+ pit:'لو كل التكاليف متساوية، UCS هو نفسه BFS.',
+ pr:[['Complete','نعم'],['Optimal','نعم'],['Time','O(b^d) حسب التكلفة'],['Space','O(b^d) — كل العقد بالطابور']]}};
+
+const worked=a=>{const S2=run(a,GR[0]);let r='';S2.forEach((s,k)=>{if(!k)return;r+=`<tr><td>${k}</td><td class="l">${s.N[s.cur].s}</td><td class="l">${order(a,s).map(id=>pth(s.N,id).join('')+':'+s.N[id].c).join(' , ')||'—'}</td><td class="l">${s.X.join(',')}</td></tr>`});
+ return `<div class="wrap"><table><tr><th>#</th><th>سحبنا</th><th>Frontier بعد التوسيع (path:g)</th><th>Explored</th></tr>${r}</table></div>`};
+const panel=id=>{const d=H('div','panel');d.id='p-'+id;$('#main').append(d);return d};
+let h=panel('base');
+h.innerHTML=`<h2>🧭 الأساس قبل الخوارزميات</h2>
+<details open><summary>Graph مقابل Tree</summary><p>الـ <b>State Space Graph</b> كل حالة فيه مرة وحدة. أما الـ <b>Search Tree</b> فكل عقدة فيه تمثل <b>مسارًا كاملاً</b> من S، فالحالة نفسها ممكن تتكرر بأكثر من فرع. بنبنيهم عند الحاجة وبأقل قدر ممكن.</p></details>
+<details open><summary>المصطلحات</summary><div class="cards"><div class="c"><b>Frontier / Open</b>عقد انولدت بس لسا ما توسّعت.</div><div class="c"><b>Explored / Closed</b>عقد انسحبت وتوسّعت وانفحصت.</div><div class="c"><b>Expand</b>اسأل العقدة عن أولادها (successors).</div><div class="c"><b>Goal test</b>فحص: هل هذي عقدة الهدف؟</div><div class="c"><b>g(n)</b>تكلفة الطريق من S لحد n.</div></div></details>
+<details open><summary>السر كله: الـ Queueing Function</summary><p>الخوارزميات الثلاث نفس الكود تمامًا، والفرق بس <b>أي عقدة بتطلع من الـ Frontier</b>:</p><div class="wrap"><table><tr><th>الهيكل</th><th>الخوارزمية</th><th>الاستراتيجية</th></tr><tr><td class="l">FIFO Queue</td><td class="l">BFS</td><td>الأقل عمقًا أول</td></tr><tr><td class="l">LIFO Stack</td><td class="l">DFS</td><td>الأعمق أول</td></tr><tr><td class="l">Priority Queue</td><td class="l">UCS</td><td>الأقل g(n) أول</td></tr></table></div></details>
+<details><summary>معايير التقييم</summary><p>Completeness (بيلاقي حل لو موجود؟) · Optimality (بيلاقي أفضل حل؟) · Time · Space. حيث b = branching factor، d/s = عمق أقرب حل، m = أقصى عمق.</p></details>
+<div class="warn">👈 روح لتبويب BFS وابدأ، وكل تبويب فيه محاكي تفاعلي.</div>`;
+for(const a in A){const x=A[a],p=panel(a);
+ p.innerHTML=`<h2>${x.ico} ${x.t}</h2>
+<details open><summary>1) الفكرة</summary><p>${x.idea}</p><p><b>الهيكل:</b> <span dir="ltr">${x.ds}</span></p></details>
+<details><summary>2) الخطوات</summary><ol>${x.st.map(t=>`<li>${t}</li>`).join('')}</ol></details>
+<details open><summary>3) جرّبها: Graph + Tree + Table</summary><div class="slot"></div></details>
+<details><summary>4) كيف تحلها ورقيًا (حل Graph 1)</summary><p>${x.paper}</p>${worked(a)}</details>
+<details><summary>5) الخصائص</summary><div class="cards">${x.pr.map(q=>`<div class="c"><b>${q[0]}</b>${q[1]}</div>`).join('')}</div></details>
+<div class="warn">⚠️ ${x.pit}</div>`}
+h=panel('cmp');
+let rows='';for(const g of[0,1])for(const a in A){const r=last(a,g);rows+=`<tr><td>Graph ${g+1}</td><td class="l">${a.toUpperCase()}</td><td class="l">${r.p.join('→')}</td><td>${r.c}</td><td>${r.x}</td></tr>`}
+h.innerHTML=`<h2>⚖️ المقارنة</h2><details open><summary>الخصائص</summary><div class="wrap"><table><tr><th></th><th>BFS</th><th>DFS</th><th>UCS</th></tr><tr><td>Complete</td><td>نعم</td><td>لا (بدون منع التكرار)</td><td>نعم</td></tr><tr><td>Optimal</td><td>إذا التكاليف متساوية</td><td>لا</td><td>نعم</td></tr><tr><td>Time</td><td class="l">O(b^s)</td><td class="l">O(b^m)</td><td class="l">O(b^d)</td></tr><tr><td>Space</td><td class="l">O(b^s)</td><td class="l">O(bm)</td><td class="l">O(b^d)</td></tr><tr><td>الهيكل</td><td class="l">FIFO</td><td class="l">LIFO</td><td class="l">PQ by g</td></tr></table></div></details>
+<details open><summary>النتائج الفعلية (محسوبة حيًا على الرسمين)</summary><p>نفس الرسم، وكل خوارزمية طلعت مسار مختلف:</p><div class="wrap"><table><tr><th>الرسم</th><th>الخوارزمية</th><th>المسار</th><th>التكلفة</th><th>عقد توسّعت</th></tr>${rows}</table></div></details>
+<div class="warn">💡 فقط UCS طلع الأرخص في كل مرة. BFS أقل خطوات، وDFS أول حل صادفه.</div>`;
+h=panel('pr');
+h.innerHTML=`<h2>🎯 تدرّب</h2><details open><summary>التحدي: توقّع العقدة التالية</summary><p>اختر الخوارزمية والرسم، وبعدين اضغط على العقدة اللي رح تنسحب بعد. المحاكي بيصحّحلك فورًا.</p><div class="slot"></div></details><details open><summary>أسئلة</summary><div id="qs"></div><div id="score">النتيجة: 0 / 0</div></details>`;
+const Q=[
+['أي هيكل بيستخدمه BFS لتخزين الـ Frontier؟',['Stack (LIFO)','Queue (FIFO)','Priority Queue'],1,'BFS بيسحب الأقدم أول، فبيوسّع طبقة طبقة.'],
+['في Graph 1، شو المسار اللي بيرجعه BFS؟',['S→A→C→G','S→G','S→A→B→D→G'],1,'G على عمق 1 من S، فBFS بيلاقيه أول، بتكلفة 12. هو الأقل خطوات بس مش الأرخص.'],
+['في Graph 1، شو أول 3 عقد بتتوسّع في UCS؟',['S, A, C','S, G, A','S, A, B'],0,'S(0) ثم A(1) ثم C(2)، وهذي أقل g(n) في كل مرة.'],
+['أي خوارزمية بتضمن أرخص طريق لما الأوزان مختلفة؟',['DFS','BFS','UCS'],2,'UCS بتسحب دايمًا الأقل g(n)، وبتفحص الهدف عند السحب.'],
+['ليش DFS ممكن ما يوقف في رسم فيه دورات؟',['لأنه بيستخدم Queue','لأنه ممكن يرجع لنفس العقد للأبد إذا ما منعنا التكرار','لأنه بيتجاهل الأوزان'],1,'الحل: Explored set أو حد أقصى للعمق (DLS/IDS).'],
+['متى بيصير UCS مطابق لـ BFS؟',['لما كل التكاليف متساوية','لما الرسم شجرة','أبدًا'],0,'g(n) بيصير يساوي العمق، فترتيب الأولوية هو نفس ترتيب الطبقات.'],
+['أي خوارزمية مساحتها الأقل، O(bm)؟',['BFS','DFS','UCS'],1,'DFS بيخزّن بس المسار الحالي مع إخوة عقده.']];
+let ok=0,dn=0;
+$('#qs').append(...Q.map(([q,o,c,f])=>{const d=H('div','qz');d.innerHTML=`<p>${q}</p>`+o.map((t,k)=>`<button data-k="${k}">${t}</button>`).join('')+`<div class="fb">${f}</div>`;
+ d.onclick=e=>{const b=e.target.closest('button');if(!b||d.classList.contains('d'))return;d.classList.add('d');dn++;const k=+b.dataset.k;if(k==c)ok++;b.classList.add(k==c?'ok':'no');d.querySelectorAll('button')[c].classList.add('ok');d.querySelectorAll('button').forEach(x=>x.disabled=true);$('#score').textContent=`النتيجة: ${ok} / ${dn} من ${Q.length}`};return d}));
+
+/* ---------- tabs ---------- */
+const T=[['base','🧭 الأساس'],['bfs','🌊 BFS'],['dfs','🧗 DFS'],['ucs','💰 UCS'],['cmp','⚖️ مقارنة'],['pr','🎯 تدرّب'],['lab','🧪 المختبر الكامل']];
+function show(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id=='p-'+id));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));
+ const slot=$('#p-'+id+' .slot'),sim=$('#sim');
+ if(slot){slot.append(sim);sim.style.display='';sim.classList.toggle('pr',id=='pr');if(A[id])al=id;chal=id=='pr';sc=tot=0;$('#chk').classList.toggle('on',chal);$('#chk').style.display=id=='pr'?'none':'';$('#pills').style.display=id=='pr'?'':'none';chal=id=='pr'&&true;load()}
+ else{sim.style.display='none';clearInterval(tm)}
+ window.scrollTo({top:0})}
+$('#tabs').append(...T.map(([id,t])=>{const b=H('button','',t);b.dataset.t=id;b.onclick=()=>show(id);return b}));
+$('#pills').innerHTML=['bfs','dfs','ucs'].map(a=>`<button data-a="${a}">${a.toUpperCase()}</button>`).join(' ');
+$('#pills').onclick=e=>{const b=e.target.closest('button');if(!b)return;al=b.dataset.a;sc=tot=0;load();mark()};
+const mark=()=>$('#pills').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.a==al));
+const _l=load;load=function(){_l();mark()};
+show('base');
+</script>
+
+<script>
+(function(){var p=document.createElement('div');p.className='panel';p.id='p-lab';
+p.innerHTML='<h2>🧪 المختبر الكامل (من ملف الفصل 3)</h2><div id="labroot"></div>';
+document.getElementById('main').appendChild(p)})();
+</script>
+<script>
+
+(function(){
+var $=function(s){return document.getElementById(s)};
+function L(e,a){return "<span lang='en'>"+e+"</span><span lang='ar'>"+a+"</span>"}
+var T37={A:[320,25],B:[170,95],C:[470,95],D:[90,165],E:[240,165],F:[400,165],G:[540,165],H:[150,235],I:[310,235],J:[500,235],K:[590,235],L:[100,300],M:[150,300],N:[200,300],O:[280,300],P:[340,300],Q:[590,300]},TE="AB AC BD BE CF CG EH EI GJ GK HL HM HN IO IP KQ".split(" ").map(function(s){return[s[0],s[1],1]});
+var GR={
+t37J:{n:['Slides 37 & 42 – tree, goal J','سلايد 37 و42 – شجرة، الهدف J'],vb:[640,330],dir:1,sort:1,nw:1,start:'A',goal:'J',nodes:T37,edges:TE},
+t37N:{n:['Slides 37 & 42 – tree, goal N','سلايد 37 و42 – شجرة، الهدف N'],vb:[640,330],dir:1,sort:1,nw:1,start:'A',goal:'N',nodes:T37,edges:TE},
+u49:{n:['Slide 49 – UCS graph (S to G)','سلايد 49 – رسم UCS (من S إلى G)'],vb:[560,260],dir:1,sort:1,start:'S',goal:'G',nodes:{S:[40,120],A:[160,60],B:[290,30],C:[290,120],D:[410,70],G:[510,200]},edges:[['S','A',1],['S','G',12],['A','B',3],['A','C',1],['B','D',3],['C','D',1],['C','G',2],['D','G',3]]},
+i51:{n:['Slides 51–52 – IDS tree, goal H','سلايد 51–52 – شجرة IDS، الهدف H'],vb:[560,290],dir:1,sort:1,nw:1,start:'A',goal:'H',nodes:{A:[280,25],B:[170,95],C:[390,95],D:[110,170],E:[230,170],F:[340,170],G:[450,170],H:[75,245],I:[145,245]},edges:"AB AC BD BE CF CG DH DI".split(" ").map(function(s){return[s[0],s[1],1]})}
+,h1:{n:['Slide 76 – UCS vs Greedy vs A*','سلايد 76 – UCS مقابل الجشع مقابل A*'],vb:[480,210],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[40,110,6],a:[150,110,5],b:[150,40,6],c:[270,40,7],d:[310,110,2],e:[230,180,1],G:[430,110,0]},edges:[['S','a',1],['a','b',1],['b','c',1],['a','d',3],['a','e',8],['e','d',1],['d','G',2]]},
+a77:{n:['Slide 77 – when should A* stop?','سلايد 77 – متى تتوقف A*؟'],vb:[420,220],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[50,110,3],A:[190,50,2],B:[190,170,1],G:[350,110,0]},edges:[['S','A',2],['S','B',2],['A','G',2],['B','G',3]]},
+a78:{n:['Slide 78 – inadmissible h (h(A)=6)','سلايد 78 – هيوريستك غير مقبول (h(A)=6)'],vb:[420,220],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[50,110,7],A:[190,50,6],G:[350,110,0]},edges:[['S','A',1],['A','G',3],['S','G',5]]},
+ro:{n:['Romania map (slides 12, 70–73) – Arad to Bucharest, h = straight-line distance','خريطة رومانيا (سلايد 12 و70–73) – من Arad إلى Bucharest، h = المسافة المستقيمة'],vb:[700,430],hh:1,sort:1,start:'Ar',goal:'Bu',leg:'Ar Arad · Bu Bucharest · Cr Craiova · Dr Drobeta · Ef Eforie · Fa Fagaras · Gi Giurgiu · Hi Hirsova · Ia Iasi · Lu Lugoj · Me Mehadia · Ne Neamt · Or Oradea · Pi Pitesti · RV Rimnicu Vilcea · Si Sibiu · Ti Timisoara · Ur Urziceni · Va Vaslui · Ze Zerind',nodes:{Or:[140,25,380],Ze:[70,95,374],Ar:[45,170,366],Ti:[55,255,329],Lu:[130,300,244],Me:[135,350,241],Dr:[140,395,242],Cr:[300,390,160],Si:[230,150,253],RV:[260,235,193],Fa:[395,170,176],Pi:[385,285,100],Bu:[500,320,0],Gi:[500,395,77],Ur:[560,265,80],Hi:[640,315,151],Ef:[650,385,161],Va:[610,190,199],Ia:[600,110,226],Ne:[500,45,234]},edges:[['Ar','Ze',75],['Ar','Si',140],['Ar','Ti',118],['Ze','Or',71],['Or','Si',151],['Ti','Lu',111],['Lu','Me',70],['Me','Dr',75],['Dr','Cr',120],['Cr','RV',146],['Cr','Pi',138],['Si','RV',80],['Si','Fa',99],['RV','Pi',97],['Fa','Bu',211],['Pi','Bu',101],['Bu','Gi',90],['Bu','Ur',85],['Ur','Hi',98],['Hi','Ef',86],['Ur','Va',142],['Va','Ia',92],['Ia','Ne',87]]}
+};
+var ALGS=['bfs','dfs','ucs','dls','ids','bidi','greedy','astar'];
+var TAB={bfs:'BFS',dfs:'DFS',ucs:'UCS',dls:'DLS',ids:'IDS',bidi:'Bidirectional',greedy:'Greedy',astar:'A*'};
+var INFO={
+bfs:{ds:['Queue (FIFO)','طابور (FIFO)'],o:['Open = queue; front is expanded next','Open = طابور؛ العقدة الأولى تُوسَّع تاليًا'],how:['Expand the shallowest node first; children join the END of the queue.','نوسّع العقدة الأقل عمقًا أولًا؛ الأبناء يُضافون إلى نهاية الطابور.'],c:['Yes','نعم'],op:['Only if all costs are equal','فقط إذا تساوت التكاليف'],t:'O(b^d)',s:'O(b^d)'},
+dfs:{ds:['Stack (LIFO)','مكدس (LIFO)'],o:['Open = stack; top (left) is expanded next','Open = مكدس؛ العقدة الأولى (اليسار) تُوسَّع تاليًا'],how:['Dive to the deepest node first; children go to the FRONT of the stack, then backtrack.','ننزل لأعمق عقدة أولًا؛ الأبناء يدخلون مقدمة المكدس ثم نرجع.'],c:['No (infinite depth / cycles)','لا (عمق لانهائي / دورات)'],op:['No','لا'],t:'O(b^m)',s:'O(bm)'},
+ucs:{ds:['Priority queue by g(n)','طابور أولوية حسب g(n)'],o:['Open sorted by path cost g (cheapest first)','Open مرتبة بتكلفة المسار g (الأرخص أولًا)'],how:['Expand the cheapest path so far; stop when the goal is DEQUEUED.','نوسّع أرخص مسار حتى الآن؛ نتوقف عندما يُسحب الهدف من الطابور.'],c:['Yes','نعم'],op:['Yes','نعم'],t:'O(b^d)',s:'O(b^d)'},
+dls:{ds:['Stack with depth limit L','مكدس مع حد عمق L'],o:['Open = stack with depth d of each node','Open = مكدس مع عمق كل عقدة'],how:['DFS that never expands nodes deeper than L. Use the slider to change L.','DFS لا يوسّع عقدًا أعمق من L. غيّر L بالمنزلق.'],c:['No (if the goal is deeper than L)','لا (إذا كان الهدف أعمق من L)'],op:['No','لا'],t:'O(b^L)',s:'O(bL)'},
+ids:{ds:['Repeated depth-limited DFS','DFS محدود العمق متكرر'],o:['Open = stack of the current iteration','Open = مكدس التكرار الحالي'],how:['Run depth-limited DFS with L = 0, 1, 2, … until the goal is found.','نشغّل DFS محدود العمق مع L = 0, 1, 2, … حتى نجد الهدف.'],c:['Yes','نعم'],op:['Yes if costs are equal','نعم إذا تساوت التكاليف'],t:'O(b^d)',s:'O(bd)'},
+bidi:{ds:['Two BFS queues','طابوران BFS'],o:['Forward queue (gold) and backward queue (teal)','الطابور الأمامي (ذهبي) والخلفي (أخضر مزرق)'],how:['Search forward from the start and backward from the goal; stop when the frontiers meet.','نبحث للأمام من البداية وللخلف من الهدف؛ نتوقف عندما تلتقي الحافتان.'],c:['Yes','نعم'],op:['Not guaranteed (first meeting)','غير مضمون (أول التقاء)'],t:'O(b^(d/2))',s:'O(b^(d/2))'},
+greedy:{ds:['Priority queue by h(n)','طابور أولوية حسب h(n)'],o:['Open sorted by h (closest-looking first)','Open مرتبة بـ h (الأقرب ظاهريًا أولًا)'],how:['Expand the node that LOOKS closest to the goal (lowest h). Ignores the cost so far.','نوسّع العقدة التي تبدو الأقرب للهدف (أقل h). يتجاهل التكلفة المنفقة.'],c:['No (can loop / dead-end)','لا (قد يدور أو يصل لطريق مسدود)'],op:['No','لا'],t:'O(b^m)',s:'O(b^m)'},
+astar:{ds:['Priority queue by f = g + h','طابور أولوية حسب f = g + h'],o:['Open sorted by f = g + h (lowest first)','Open مرتبة بـ f = g + h (الأقل أولًا)'],how:['Expand the lowest f = g + h; stop when the goal is DEQUEUED.','نوسّع أقل f = g + h؛ نتوقف عندما يُسحب الهدف من الطابور.'],c:['Yes','نعم'],op:['Yes, with admissible / consistent h','نعم مع h مقبول / متسق'],t:'Exponential',s:'All nodes kept'}
+};
+function ctx(g){var adj={},radj={},lab={},goals=[],k;
+for(k in g.nodes){adj[k]=[];radj[k]=[];lab[k]=g.nodes[k][3]||k;if(lab[k]==g.goal)goals.push(k)}
+g.edges.forEach(function(e){adj[e[0]].push({to:e[1],w:e[2]});radj[e[1]].push({to:e[0],w:e[2]});if(!g.dir){adj[e[1]].push({to:e[0],w:e[2]});radj[e[0]].push({to:e[1],w:e[2]})}});
+if(g.sort){var cm=function(a,b){return a.to<b.to?-1:a.to>b.to?1:0};for(k in adj){adj[k].sort(cm);radj[k].sort(cm)}}
+var X={g:g,adj:adj,radj:radj,lab:lab,goals:goals,S:g.start};
+X.isG=function(k){return lab[k]==g.goal};
+X.h=function(k){return g.nodes[k][2]||0};
+X.n=function(a){return(Array.isArray(a)?a:[a]).map(function(k){return lab[k]}).join(' ')};
+X.w=function(a,b){for(var i=0;i<adj[a].length;i++)if(adj[a][i].to==b)return adj[a][i].w;return 0};
+X.cost=function(p){var c=0;for(var i=0;i<p.length-1;i++)c+=X.w(p[i],p[i+1]);return Math.round(c*10)/10};
+return X}
+function fm(n){return Math.round(n*10)/10}
+function chain(par,x){var p=[x];while(par[x]!=null){x=par[x];p.unshift(x)}return p}
+function fin(X,fr,path,ex,vis){return{fr:fr,path:path,cost:path?X.cost(path):null,ex:ex,vis:vis}}
+function failF(F,en,ar){F({fail:1,cur:null,en:en,ar:ar})}
+function goalMsg(X,x,p){return{en:'Goal '+X.n(x)+' reached! Path: '+X.n(p)+' · cost '+X.cost(p)+'.',ar:'وصلنا للهدف '+X.n(x)+'! المسار: '+X.n(p)+' · التكلفة '+X.cost(p)+'.'}}
+function bfsdfs(X,dfs){var S=X.S,open=[S],closed=[],par={},fr=[],ex=0;par[S]=null;
+var F=function(o){var r={openF:open.map(function(k){return{id:k,v:''}}),closedF:closed.slice()};for(var k in o)r[k]=o[k];fr.push(r)};
+F({en:'Start: put '+X.n(S)+' in Open.',ar:'البداية: نضع '+X.n(S)+' في Open.'});
+while(open.length){var x=open.shift();
+if(X.isG(x)){closed.push(x);var p=chain(par,x),m=goalMsg(X,x,p);F({cur:x,path:p,en:m.en,ar:m.ar});return fin(X,fr,p,ex,closed.length)}
+closed.push(x);ex++;var add=[],sk=[],rl=[];
+X.adj[x].forEach(function(e){var c=e.to;if(closed.indexOf(c)>=0)sk.push(c);else if(open.indexOf(c)>=0){if(dfs){par[c]=x;rl.push(c)}else sk.push(c)}else{par[c]=x;add.push(c)}});
+open=dfs?add.concat(open):open.concat(add);
+F({cur:x,gen:add,
+en:'Expand '+X.n(x)+': '+(add.length?'add '+X.n(add)+(dfs?' to the front of the stack':' to the end of the queue'):'no new children')+(rl.length?' ('+X.n(rl)+' already in Open: now reached through '+X.n(x)+')':'')+(sk.length?' (skipped '+X.n(sk)+': already in Open/Close)':'')+'.',
+ar:'نوسّع '+X.n(x)+': '+(add.length?'نضيف '+X.n(add)+(dfs?' إلى مقدمة المكدس':' إلى نهاية الطابور'):'لا أبناء جدد')+(rl.length?' ('+X.n(rl)+' موجودة في Open: صارت تُبلَغ عبر '+X.n(x)+')':'')+(sk.length?' (تجاهل '+X.n(sk)+': موجودة في Open/Close)':'')+'.'})}
+failF(F,'Open is empty: no solution.','Open فارغة: لا يوجد حل.');return fin(X,fr,null,ex,closed.length)}
+function ucs(X){var S=X.S,open=[{id:S,g:0,from:null,s:0}],closed=[],par={},fr=[],ex=0,seq=1;
+var ps=function(e){return(e.from==null?[]:chain(par,e.from)).concat(e.id).map(function(k){return X.lab[k]}).join('')};
+var srt=function(){open.sort(function(a,b){var pa=ps(a),pb=ps(b);return a.g-b.g||(pa<pb?-1:pa>pb?1:0)})};
+var F=function(o){srt();var r={openF:open.map(function(e){return{id:e.id,v:'g='+fm(e.g)}}),closedF:closed.slice()};for(var k in o)r[k]=o[k];fr.push(r)};
+F({en:'Start: Open = {'+X.n(S)+', g=0}.',ar:'البداية: Open = {'+X.n(S)+'، g=0}.'});
+while(open.length){srt();var x=open.shift();par[x.id]=x.from;
+if(X.isG(x.id)){closed.push(x.id);var p=chain(par,x.id),m=goalMsg(X,x.id,p);F({cur:x.id,path:p,en:'Goal dequeued (cheapest in Open). '+m.en,ar:'سُحب الهدف (الأرخص في Open). '+m.ar});return fin(X,fr,p,ex,closed.length)}
+closed.push(x.id);ex++;var add=[],imp=[];
+X.adj[x.id].forEach(function(e){var c=e.to;if(closed.indexOf(c)>=0)return;var ng=x.g+e.w,o=null;open.forEach(function(q){if(q.id==c)o=q});
+if(!o){open.push({id:c,g:ng,from:x.id,s:seq++});add.push(c)}else if(ng<o.g){o.g=ng;o.from=x.id;imp.push(c)}});
+var ls=function(a){return a.map(function(c){var q=open.filter(function(z){return z.id==c})[0];return X.n(c)+'('+fm(q.g)+')'}).join(' ')};
+F({cur:x.id,gen:add.concat(imp),
+en:'Expand '+X.n(x.id)+' (g='+fm(x.g)+'): '+(add.length?'add '+ls(add):'no new nodes')+(imp.length?'; cheaper path found for '+ls(imp):'')+'.',
+ar:'نوسّع '+X.n(x.id)+' (g='+fm(x.g)+'): '+(add.length?'نضيف '+ls(add):'لا عقد جديدة')+(imp.length?'؛ مسار أرخص لـ '+ls(imp):'')+'.'})}
+failF(F,'Open is empty: no solution.','Open فارغة: لا يوجد حل.');return fin(X,fr,null,ex,closed.length)}
+function inf(X,astar){var S=X.S,fr=[],ex=0,seq=1,closed=[];
+var mk=function(id,g,p){var h=X.h(id);return{id:id,g:g,h:h,k:astar?g+h:h,p:p,s:seq++}};
+var open=[mk(S,0,null)];
+var srt=function(){open.sort(function(a,b){return a.k-b.k||b.s-a.s})};
+var F=function(o){srt();var r={openF:open.map(function(e){return{id:e.id,v:(astar?'f=':'h=')+fm(e.k)}}),closedF:closed.slice()};for(var k in o)r[k]=o[k];fr.push(r)};
+var pth=function(e){var p=[];while(e){p.unshift(e.id);e=e.p}return p};
+F({en:'Start: Open = {'+X.n(S)+'}.',ar:'البداية: Open = {'+X.n(S)+'}.'});
+while(open.length){srt();var x=open.shift();
+if(closed.indexOf(x.id)>=0){F({cur:null,en:'Skip '+X.n(x.id)+': already expanded earlier.',ar:'نتجاهل '+X.n(x.id)+': سبق توسيعها.'});continue}
+if(X.isG(x.id)){closed.push(x.id);var p=pth(x),m=goalMsg(X,x.id,p);F({cur:x.id,path:p,en:'Goal dequeued (lowest '+(astar?'f':'h')+'). '+m.en,ar:'سُحب الهدف (أقل '+(astar?'f':'h')+'). '+m.ar});return fin(X,fr,p,ex,closed.length)}
+closed.push(x.id);ex++;var add=[],sk=[];
+X.adj[x.id].forEach(function(e){var c=e.to;if(closed.indexOf(c)>=0){sk.push(c);return}var n=mk(c,x.g+e.w,x);open.push(n);add.push(X.n(c)+'('+fm(n.k)+')')});
+var kk=astar?'f=g+h='+fm(x.g)+'+'+fm(x.h)+'='+fm(x.k):'h='+fm(x.h);
+F({cur:x.id,gen:X.adj[x.id].map(function(e){return e.to}).filter(function(c){return closed.indexOf(c)<0}),
+en:'Expand '+X.n(x.id)+' ('+kk+'): '+(add.length?'add '+add.join(' '):'no new nodes')+(sk.length?' (skip '+X.n(sk)+': closed)':'')+'.',
+ar:'نوسّع '+X.n(x.id)+' ('+kk+'): '+(add.length?'نضيف '+add.join(' '):'لا عقد جديدة')+(sk.length?' (تجاهل '+X.n(sk)+': مغلقة)':'')+'.'})}
+failF(F,'Open is empty: no solution.','Open فارغة: لا يوجد حل.');return fin(X,fr,null,ex,closed.length)}
+function dlsRun(X,L,fr,hdr,st){var stack=[{id:X.S,d:0,path:[X.S]}],vis=[],cut=false;
+var F=function(o){var r={openF:stack.map(function(e){return{id:e.id,v:'d='+e.d}}),closedF:vis.slice(),seq:1,hdr:hdr};for(var k in o)r[k]=o[k];fr.push(r)};
+F({en:'Limit L = '+L+': start at '+X.n(X.S)+' (depth 0).',ar:'الحد L = '+L+': نبدأ من '+X.n(X.S)+' (عمق 0).'});
+while(stack.length){if(fr.length>900){st.trunc=1;return{path:null,cut:true}}
+var x=stack.shift();vis.push(x.id);st.vis++;
+if(X.isG(x.id)){var m=goalMsg(X,x.id,x.path);F({cur:x.id,path:x.path,en:m.en,ar:m.ar});return{path:x.path}}
+var kids=[];X.adj[x.id].forEach(function(e){if(x.path.indexOf(e.to)<0)kids.push({id:e.to,d:x.d+1,path:x.path.concat(e.to)})});
+if(x.d<L){stack=kids.concat(stack);st.ex++;
+F({cur:x.id,gen:kids.map(function(k){return k.id}),en:'Visit '+X.n(x.id)+' (depth '+x.d+'): '+(kids.length?'push '+X.n(kids.map(function(k){return k.id}))+' on top of the stack':'leaf, nothing to push')+'.',ar:'نزور '+X.n(x.id)+' (عمق '+x.d+'): '+(kids.length?'ندفع '+X.n(kids.map(function(k){return k.id}))+' أعلى المكدس':'ورقة، لا شيء للدفع')+'.'})}
+else{if(kids.length)cut=true;F({cur:x.id,en:'Visit '+X.n(x.id)+' (depth '+x.d+' = L): '+(kids.length?'limit reached, children are NOT expanded':'leaf')+'.',ar:'نزور '+X.n(x.id)+' (عمق '+x.d+' = L): '+(kids.length?'بلغنا الحد فلا نوسّع الأبناء':'ورقة')+'.'})}}
+return{path:null,cut:cut}}
+function dls(X,L){var fr=[],st={ex:0,vis:0},r=dlsRun(X,L,fr,'L = '+L,st);
+if(!r.path)fr.push({openF:[],closedF:fr[fr.length-1].closedF,seq:1,hdr:'L = '+L,fail:1,en:'Stack is empty: no goal within depth '+L+(r.cut?' (try a larger L)':'')+'.',ar:'المكدس فارغ: لا هدف ضمن العمق '+L+(r.cut?' (جرّب L أكبر)':'')+'.'});
+return fin(X,fr,r.path,st.ex,st.vis)}
+function ids(X){var fr=[],st={ex:0,vis:0};
+for(var L=0;L<=40;L++){var r=dlsRun(X,L,fr,'Iteration L = '+L,st);
+if(r.path)return fin(X,fr,r.path,st.ex,st.vis);
+if(st.trunc)break;
+if(!r.cut){fr.push({openF:[],closedF:[],seq:1,hdr:'Iteration L = '+L,fail:1,en:'Whole space searched: no solution.',ar:'استُكشف الفضاء كله: لا حل.'});return fin(X,fr,null,st.ex,st.vis)}
+fr.push({openF:[],closedF:fr[fr.length-1].closedF,seq:1,hdr:'Iteration L = '+L,en:'Goal not found with L = '+L+'. Increase the limit and restart.',ar:'لم نجد الهدف مع L = '+L+'. نزيد الحد ونعيد البدء.'})}
+fr.push({openF:[],closedF:[],seq:1,fail:1,en:'Stopped (too many steps).',ar:'توقفنا (خطوات كثيرة).'});return fin(X,fr,null,st.ex,st.vis)}
+function bidi(X){var fr=[],ex=0,S=X.S,qf=[S],qb=X.goals.slice(),cf=[],cb=[],pf={},pb={};pf[S]=null;qb.forEach(function(k){pb[k]=null});
+var F=function(o){var r={openF:qf.map(function(k){return{id:k,v:''}}),closedF:cf.slice(),openB:qb.map(function(k){return{id:k,v:''}}),closedB:cb.slice(),bi:1};for(var k in o)r[k]=o[k];fr.push(r)};
+F({en:'Start: forward queue = {'+X.n(S)+'}, backward queue = {'+X.n(X.goals)+'}.',ar:'البداية: الطابور الأمامي = {'+X.n(S)+'}، الخلفي = {'+X.n(X.goals)+'}.'});
+var seenF=function(c){return cf.indexOf(c)>=0||qf.indexOf(c)>=0},seenB=function(c){return cb.indexOf(c)>=0||qb.indexOf(c)>=0};
+var done=function(m,dirEn,dirAr){var a=chain(pf,m),b=[],y=m;while(pb[y]!=null){y=pb[y];b.push(y)}var p=a.concat(b);
+F({cur:m,path:p,en:dirEn+' The frontiers meet at '+X.n(m)+'! Path: '+X.n(p)+' · cost '+X.cost(p)+'.',ar:dirAr+' التقت الحافتان عند '+X.n(m)+'! المسار: '+X.n(p)+' · التكلفة '+X.cost(p)+'.'});return fin(X,fr,p,ex,cf.length+cb.length)};
+if(X.isG(S)){return done(S,'','')}
+while(qf.length&&qb.length){
+var x=qf.shift();cf.push(x);ex++;var add=[],meet=null;
+X.adj[x].forEach(function(e){var c=e.to;if(seenF(c))return;pf[c]=x;qf.push(c);add.push(c);if(meet==null&&seenB(c))meet=c});
+if(meet!=null)return done(meet,'Forward: expand '+X.n(x)+'.','أمامي: نوسّع '+X.n(x)+'.');
+F({cur:x,gen:add,en:'Forward: expand '+X.n(x)+(add.length?' → add '+X.n(add):' → nothing new')+'.',ar:'أمامي: نوسّع '+X.n(x)+(add.length?' ← نضيف '+X.n(add):' ← لا جديد')+'.'});
+if(!qf.length)break;
+var y=qb.shift();cb.push(y);ex++;var add2=[],meet2=null;
+X.radj[y].forEach(function(e){var c=e.to;if(seenB(c))return;pb[c]=y;qb.push(c);add2.push(c);if(meet2==null&&seenF(c))meet2=c});
+if(meet2!=null)return done(meet2,'Backward: expand '+X.n(y)+'.','خلفي: نوسّع '+X.n(y)+'.');
+F({cur:y,gen:add2,en:'Backward: expand '+X.n(y)+(add2.length?' → add '+X.n(add2):' → nothing new')+'.',ar:'خلفي: نوسّع '+X.n(y)+(add2.length?' ← نضيف '+X.n(add2):' ← لا جديد')+'.'})}
+failF(F,'A queue is empty: the frontiers never met.','فرغ أحد الطابورين: لم تلتقِ الحافتان.');return fin(X,fr,null,ex,cf.length+cb.length)}
+var CACHE={};function getX(k){return CACHE[k]||(CACHE[k]=ctx(GR[k]))}
+function best(X){var d={},done={},k;for(k in X.g.nodes)d[k]=1e9;d[X.S]=0;
+for(;;){var u=null;for(k in d)if(!done[k]&&(u==null||d[k]<d[u]))u=k;if(u==null||d[u]>=1e9)break;done[u]=1;X.adj[u].forEach(function(e){if(d[u]+e.w<d[e.to])d[e.to]=d[u]+e.w})}
+var b=1e9;X.goals.forEach(function(g){if(d[g]<b)b=d[g]});return Math.round(b*10)/10}
+function run(gk,a,L){var X=getX(gk);var r=({bfs:function(){return bfsdfs(X,0)},dfs:function(){return bfsdfs(X,1)},ucs:function(){return ucs(X)},dls:function(){return dls(X,L)},ids:function(){return ids(X)},bidi:function(){return bidi(X)},greedy:function(){return inf(X,0)},astar:function(){return inf(X,1)}})[a]();r.opt=best(X);return r}
+/* ---------- UI ---------- */
+var root=$('labroot');if(!root)return;
+var st={g:'t37J',a:'bfs',L:3,i:0,res:null,timer:null,spd:900};
+var tabs=ALGS.map(function(a){return "<button class='lt' data-a='"+a+"'>"+TAB[a]+"</button>"}).join('');
+var og={u:'',i:''};Object.keys(GR).forEach(function(k){og[GR[k].hh?'i':'u']+="<option value='"+k+"'>"+GR[k].n[0]+' / '+GR[k].n[1]+"</option>"});var opts="<optgroup label='Uninformed – slides 35–55'>"+og.u+"</optgroup><optgroup label='Informed – slides 57–79'>"+og.i+"</optgroup>";
+root.innerHTML="<div class='lbar'><div class='lts' id='lab-tabs'>"+tabs+"</div></div>"+
+"<div class='lrow'><label>"+L2('Graph','الرسم')+" <select id='lab-g'>"+opts+"</select></label><label id='lab-Lw'>L = <b id='lab-Lv'>3</b> <input type='range' id='lab-L' min='0' max='7' value='3'></label><label>"+L2('Speed','السرعة')+" <input type='range' id='lab-spd' min='1' max='5' value='3'></label></div>"+
+"<div class='linfo' id='lab-info'></div>"+
+"<div class='lgrid'><div class='lcard'><svg id='lab-svg' role='img' aria-label='graph'></svg></div>"+
+"<div class='lcard'><h4 id='lab-ot'></h4><div class='lchips' id='lab-open'></div><div id='lab-bw' hidden><h4>"+L2('Backward queue','الطابور الخلفي')+"</h4><div class='lchips teal' id='lab-openB'></div></div><h4>"+L2('Close (visited)','Close (المزارة)')+"</h4><div class='lchips dim' id='lab-closed'></div><div id='lab-bw2' hidden><h4>"+L2('Backward closed','المغلقة خلفيًا')+"</h4><div class='lchips dim teal' id='lab-closedB'></div></div></div></div>"+
+"<div class='lctl'><button id='lab-first' title='Reset'>⏮</button><button id='lab-prev' title='Prev'>◀</button><button id='lab-play' class='main'>▶</button><button id='lab-next' title='Next'>▶|</button><button id='lab-last' title='End'>⏭</button><span id='lab-step'></span></div>"+
+"<div class='lmsg' id='lab-msg'></div><div class='lres' id='lab-res'></div>"+
+"<div class='lcmp'><button class='rb' id='lab-cmpb'>"+L2('📊 Compare all algorithms on this graph','📊 قارن كل الخوارزميات على هذا الرسم')+"</button><div class='wrap' id='lab-cmp'></div></div>";
+function L2(e,a){return L(e,a)}
+function esc(s){return s}
+var NS='http://www.w3.org/2000/svg';
+function draw(){var g=GR[st.g],X=getX(st.g),s=$('lab-svg');s.setAttribute('viewBox','0 0 '+g.vb[0]+' '+g.vb[1]);
+var h="<defs><marker id='lab-arw' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='7' markerHeight='7' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z'/></marker></defs>";
+g.edges.forEach(function(e){var a=g.nodes[e[0]],b=g.nodes[e[1]],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,x2=b[0],y2=b[1];
+if(g.dir){x2=b[0]-dx/d*18;y2=b[1]-dy/d*18}
+h+="<line class='ed' data-e='"+e[0]+"|"+e[1]+"' x1='"+a[0]+"' y1='"+a[1]+"' x2='"+x2+"' y2='"+y2+"'"+(g.dir?" marker-end='url(#lab-arw)'":'')+"/><text class='ew' x='"+((a[0]+b[0])/2+4)+"' y='"+((a[1]+b[1])/2-5)+"'>"+(g.nw?'':e[2])+"</text>"});
+Object.keys(g.nodes).forEach(function(k){var n=g.nodes[k];h+="<g class='nd"+(X.isG(k)?' goal':'')+(k==g.start?' start':'')+"' data-id='"+k+"'><circle cx='"+n[0]+"' cy='"+n[1]+"' r='16'/><text x='"+n[0]+"' y='"+(n[1]+5)+"' class='nl'>"+X.lab[k]+"</text>"+(g.hh&&n[2]!=null?"<text x='"+n[0]+"' y='"+(n[1]+31)+"' class='nh'>h="+n[2]+"</text>":'')+"</g>"});
+s.innerHTML=h}
+function chips(arr,nx){return arr.map(function(c,i){return "<span class='chip"+(nx&&i==0?' nx':'')+"'>"+getX(st.g).lab[c.id||c]+(c.v?"<i>"+c.v+"</i>":'')+"</span>"}).join('')||"<span class='mut'>∅</span>"}
+function titles(){var I=INFO[st.a];$('lab-ot').innerHTML=st.a=='bidi'?L('Forward queue (gold)','الطابور الأمامي (ذهبي)'):L(I.o[0],I.o[1])}
+function info(){var I=INFO[st.a],row=function(k,e,a,v){return "<div class='ic'><small>"+L(e,a)+"</small><b>"+(Array.isArray(v)?L(v[0],v[1]):v)+"</b></div>"};
+$('lab-info').innerHTML="<div class='ih'><h3>"+TAB[st.a]+"</h3><p>"+L(I.how[0],I.how[1])+"</p></div><div class='ics'>"+row(0,'Data structure','البنية',I.ds)+row(0,'Complete','مكتمل',I.c)+row(0,'Optimal','أمثل',I.op)+row(0,'Time','الزمن',I.t)+row(0,'Space','المساحة',I.s)+"</div>"}
+function setAlg(a){var X=getX(st.g);if((a=='greedy'||a=='astar')&&!GR[st.g].hh){st.g='h1';$('lab-g').value='h1';draw()}
+st.a=a;document.querySelectorAll('#lab-tabs .lt').forEach(function(b){b.classList.toggle('on',b.dataset.a==a)});$('lab-Lw').style.display=a=='dls'?'':'none';info();titles();recompute()}
+function recompute(){stop();st.res=run(st.g,st.a,st.L);st.i=0;show()}
+function ri(e,a,v){return "<div class='ri'><small>"+L(e,a)+"</small><b>"+v+"</b></div>"}
+function show(){var r=st.res,f=r.fr[st.i],g=GR[st.g],X=getX(st.g);
+$('lab-step').innerHTML=(f.hdr?f.hdr+' · ':'')+L('Step','خطوة')+' '+st.i+' / '+(r.fr.length-1);
+var ps={},pe={};if(f.path){f.path.forEach(function(k,i){ps[k]=1;if(i<f.path.length-1){pe[k+'|'+f.path[i+1]]=1;pe[f.path[i+1]+'|'+k]=1}})}
+var cl={};(f.closedF||[]).forEach(function(k){cl[k]=1});var clb={};(f.closedB||[]).forEach(function(k){clb[k]=1});var op={};(f.openF||[]).forEach(function(e){op[e.id]=1});var opb={};(f.openB||[]).forEach(function(e){opb[e.id]=1});var gn={};(f.gen||[]).forEach(function(k){gn[k]=1});
+document.querySelectorAll('#lab-svg .nd').forEach(function(n){var k=n.dataset.id,c='nd'+(X.isG(k)?' goal':'')+(k==g.start?' start':'');
+if(ps[k])c+=' path';else if(f.cur===k)c+=' cur';else if(cl[k])c+=' closed';else if(clb[k])c+=' closedB';else if(op[k])c+=' open';else if(opb[k])c+=' openB';
+if(gn[k])c+=' gen';n.setAttribute('class',c)});
+document.querySelectorAll('#lab-svg .ed').forEach(function(e){var k=e.dataset.e,a=k.split('|'),c='ed';if(pe[k])c+=' path';else if(f.cur&&gn[a[0]==f.cur?a[1]:a[1]==f.cur?a[0]:'']&&(a[0]==f.cur||a[1]==f.cur))c+=' on';e.setAttribute('class',c)});
+$('lab-open').innerHTML=chips(f.openF||[],true);$('lab-closed').innerHTML=chips(f.closedF||[],false);
+$('lab-bw').hidden=$('lab-bw2').hidden=!f.bi;if(f.bi){$('lab-openB').innerHTML=chips(f.openB||[],true);$('lab-closedB').innerHTML=chips(f.closedB||[],false)}
+$('lab-msg').innerHTML=L(f.en,f.ar);
+var res=$('lab-res');if(f.path){var ok=r.cost==r.opt;res.className='lres show';res.innerHTML=ri('Path','المسار',X.n(f.path))+ri('Cost','التكلفة',r.cost)+ri('Expansions','التوسيعات',r.ex)+"<div class='ri "+(ok?'ok':'bad')+"'><small>"+L('Result','النتيجة')+"</small><b>"+(ok?L('✓ Optimal','✓ أمثل'):L('✗ Not optimal (optimal = '+r.opt+')','✗ غير أمثل (الأمثل = '+r.opt+')'))+"</b></div>"}
+else if(f.fail){res.className='lres show';res.innerHTML="<span class='bad'>"+L('No solution found','لم يُوجد حل')+"</span>"}else{res.className='lres';res.innerHTML=''}
+$('lab-prev').disabled=$('lab-first').disabled=st.i==0;$('lab-next').disabled=$('lab-last').disabled=st.i>=r.fr.length-1}
+function stop(){if(st.timer){clearInterval(st.timer);st.timer=null}$('lab-play').textContent='▶'}
+function play(){if(st.timer){stop();return}if(st.i>=st.res.fr.length-1){st.i=0;show()}$('lab-play').textContent='⏸';st.timer=setInterval(function(){if(st.i>=st.res.fr.length-1){stop();return}st.i++;show()},st.spd)}
+function compare(){var X=getX(st.g),rows=ALGS.filter(function(a){return a!='dls'&&((a!='greedy'&&a!='astar')||GR[st.g].hh)}).map(function(a){var r=run(st.g,a,st.L),ok=r.path&&r.cost==r.opt;
+return "<tr><td>"+TAB[a]+"</td><td>"+(r.path?X.n(r.path):'—')+"</td><td>"+(r.path?r.cost:'—')+"</td><td>"+r.ex+"</td><td class='"+(ok?'ok':'bad')+"'>"+(r.path?(ok?'✓':'✗'):'—')+"</td></tr>"}).join('');
+$('lab-cmp').innerHTML="<table class='st'><tr><th>Algorithm</th><th>Path</th><th>Cost</th><th>Expansions</th><th>Optimal ("+getBest()+")</th></tr>"+rows+"</table>";function getBest(){return best(X)}}
+$('lab-tabs').addEventListener('click',function(e){var b=e.target.closest('.lt');if(b)setAlg(b.dataset.a)});
+$('lab-g').onchange=function(){st.g=this.value;if((st.a=='greedy'||st.a=='astar')&&!GR[st.g].hh)st.a='bfs';draw();setAlg(st.a);$('lab-cmp').innerHTML=''};
+$('lab-L').oninput=function(){st.L=+this.value;$('lab-Lv').textContent=st.L;recompute()};
+$('lab-spd').oninput=function(){st.spd=[0,1800,1300,900,500,220][+this.value];if(st.timer){stop();play()}};
+$('lab-play').onclick=play;$('lab-next').onclick=function(){stop();if(st.i<st.res.fr.length-1){st.i++;show()}};$('lab-prev').onclick=function(){stop();if(st.i>0){st.i--;show()}};
+$('lab-first').onclick=function(){stop();st.i=0;show()};$('lab-last').onclick=function(){stop();st.i=st.res.fr.length-1;show()};
+$('lab-cmpb').onclick=compare;
+draw();setAlg('bfs');
+
+var ch={on:0,ok:0,tr:0},cbar=document.createElement('div');cbar.className='lctl';
+cbar.innerHTML="<button class='rb' id='lab-ch'>🎯 "+L('Challenge: predict the next node','تحدّي: توقّع العقدة التالية')+"</button><span id='lab-chs'></span><button class='bt' id='lab-lang'>🌐 "+L('عربي','English')+"</button>";
+$('lab-msg').parentNode.insertBefore(cbar,$('lab-msg'));
+function chUI(){['lab-play','lab-next','lab-last'].forEach(function(i){$(i).style.display=ch.on?'none':''});$('lab-ch').style.opacity=ch.on?.7:1;$('lab-chs').innerHTML=ch.on?" ✔ "+ch.ok+" / "+ch.tr+" · "+L('Click the node that will be expanded NEXT','اضغط على العقدة التي ستُوسَّع بعد ذلك'):''}
+$('lab-ch').onclick=function(){ch.on=!ch.on;ch.ok=ch.tr=0;stop();st.i=0;show();chUI()};
+$('lab-svg').addEventListener('click',function(e){if(!ch.on)return;var n=e.target.closest('.nd');if(!n)return;var fr=st.res.fr,nx=fr[st.i+1];if(!nx)return;ch.tr++;
+if(nx.cur===n.dataset.id){ch.ok++;st.i++;if(fr[st.i+1]&&!fr[st.i+1].cur&&!fr[st.i+1].path)st.i++;show()}
+else{var X=getX(st.g),h=INFO[st.a].how;$('lab-msg').innerHTML=L('✘ Not '+X.lab[n.dataset.id]+'. Remember: '+h[0],'✘ ليست '+X.lab[n.dataset.id]+'. تذكّر: '+h[1])}chUI()});
+
+var CODE={bfs:"frontier ← FIFO queue [root]\nwhile frontier not empty:\n  node ← frontier.pop_front()        # shallowest\n  if goal(node): return path(node)\n  frontier.push_back(children(node)) # new nodes at the END",
+dfs:"frontier ← LIFO stack [root]\nwhile frontier not empty:\n  node ← frontier.pop_front()        # deepest (top)\n  if goal(node): return path(node)\n  frontier.push_front(children(node)) # new nodes on TOP",
+ucs:"frontier ← priority queue by g(n) [root]\nwhile frontier not empty:\n  node ← frontier.pop_min_g()        # cheapest path\n  if goal(node): return path(node)   # test when POPPED\n  for child: g(child) = g(node) + cost(node, child)",
+dls:"DLS(L): DFS, but\n  if depth(node) == L: cutoff         # do not expand\n  else push children on the stack\nreturn failure if the goal is deeper than L",
+ids:"for L = 0, 1, 2, …:\n  result ← DLS(L)                    # restart from the root\n  if result ≠ cutoff: return result",
+bidi:"forward ← queue [start]; backward ← queue [goal]\nrepeat (alternate sides):\n  expand one node from one queue\n  if a new node is in the OTHER search: join the two half-paths",
+greedy:"frontier ← priority queue by h(n) [root]\nwhile frontier not empty:\n  node ← frontier.pop_min_h()        # looks closest to goal\n  if goal(node): return path(node)   # ignores g(n)",
+astar:"frontier ← priority queue by f(n) = g(n) + h(n)\nwhile frontier not empty:\n  node ← frontier.pop_min_f()\n  if goal(node): return path(node)   # stop when DEQUEUED"};
+var pcb=document.createElement('div');pcb.className='pc';pcb.innerHTML="<small>Pseudocode</small><pre id='lab-pc'></pre><div class='lbl' id='lab-leg'></div>";
+$('lab-info').parentNode.insertBefore(pcb,$('lab-info').nextSibling);
+function pcUp(){$('lab-pc').textContent=CODE[st.a];$('lab-leg').textContent=GR[st.g].leg||''}
+var _sa=setAlg;setAlg=function(a){_sa(a);pcUp()};$('lab-g').addEventListener('change',pcUp);pcUp();
+window.labGo=function(a){stop();setAlg(a);var s=$('lab');if(s)s.scrollIntoView({behavior:'smooth'})};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.try');if(b)window.labGo(b.dataset.a)});
+window.__lab={run:run,GR:GR,getX:getX};
+var modes=['','m-ar','m-en'],mi=0;$('lab-lang').onclick=function(){mi=(mi+1)%3;root.className=modes[mi]};
+})();
+
+
+</script>
+</body>
+</html>

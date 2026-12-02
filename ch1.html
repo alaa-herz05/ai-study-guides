@@ -83,12 +83,6 @@ h3{margin:22px 0 6px;font-size:16px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px}
 @media(max-width:600px){.sec>h2 .ara{display:none}.pt{padding-left:34px}}
 
-.mm{padding:4px 0 8px}.mm ul{list-style:none;margin:6px 0 0;padding-left:20px;border-left:2px solid hsl(var(--h,45) 65% 50%/.5)}
-.mm>ul{border:0;padding:0}.mm li{margin:7px 0}
-.mn{display:inline-block;padding:6px 14px;border-radius:18px;border:1px solid hsl(var(--h,45) 70% 55%);background:hsl(var(--h,45) 60% 50%/.12);cursor:pointer;font-size:14px;line-height:1.4;transition:.2s}
-.mn:hover{background:hsl(var(--h,45) 70% 55%/.3)}
-.mn.root{font-size:18px;font-weight:700;color:#000;background:linear-gradient(90deg,var(--g),var(--g2));border:0}
-.mn.has:after{content:' ▾';opacity:.7}li.c>.mn.has:after{content:' ▸'}li.c>ul{display:none}
 .mar{display:none;direction:rtl;font:13px 'Cairo',sans-serif;color:var(--g2);margin-top:3px}.showar .mar{display:block}
 .mtool{display:flex;gap:8px;margin:6px 0 10px;flex-wrap:wrap}
 .kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
@@ -99,6 +93,15 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px}
 .kc .h{color:var(--mut);font-size:13px}
 #fc{text-align:center}#fcard{min-height:150px;padding:26px 18px;border:1px solid var(--g);border-radius:18px;background:radial-gradient(ellipse at top,rgba(212,175,55,.14),#0b0b10 70%);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
 #fcard small{color:var(--mut);font-size:12px;letter-spacing:2px}
+#mmap{overflow:visible}
+#mwrap{border:1px solid var(--bd);border-radius:14px;background:radial-gradient(ellipse at center,rgba(212,175,55,.09),#0b0b10 70%);overflow:hidden}
+#msvg{width:100%;display:block;touch-action:none;cursor:grab;user-select:none}
+#msvg .g{cursor:pointer}#msvg .g:hover rect{filter:brightness(1.4)}
+.mbrain{filter:drop-shadow(0 0 14px rgba(212,175,55,.6));animation:mp 3.5s ease-in-out infinite}
+@keyframes mp{50%{filter:drop-shadow(0 0 28px rgba(245,215,110,.95))}}
+#mpanel{position:sticky;bottom:10px;max-height:32vh;overflow:auto;margin-top:10px;background:rgba(14,14,19,.97);border:1px solid var(--g);border-radius:14px;padding:12px 16px;z-index:4}
+#mpanel h4{margin:0 0 4px;color:var(--g2);font-size:15px}#mpanel .e{margin:0 0 6px;font-size:13.5px}
+#mpanel .a{margin:0;direction:rtl;text-align:right;font:600 15px/1.9 Cairo,sans-serif;color:var(--g2);border-right:3px solid var(--g);padding-right:10px}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="prog"></div>
@@ -221,16 +224,7 @@ build();
 addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('prog').style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'});
 m.insertAdjacentHTML('afterend','<footer>Good luck on your exam ✨ · Introduction to Artificial Intelligence</footer>');
 
-const M=['AI','الذكاء الاصطناعي',[
-['Applications',45,'التطبيقات',[['Customer service','24/7 chatbots · cost efficiency','دعم دائم وتوفير التكلفة'],['Online shopping','recommendations · customer analytics','توصيات وتحليل العملاء'],['Smart cars','autonomous driving','القيادة الذاتية'],['Smart UAVs','agriculture · search&rescue · monitoring · delivery','زراعة، إنقاذ، مراقبة، توصيل'],['Travel & navigation','route optimization · personalization','تحسين المسارات وتخصيص السفر'],['Platforms','Google · Facebook · Snapchat · WhatsApp','جوجل، فيسبوك، سناب، واتساب']]],
-['Modern approach',200,'النهج الحديث',[['Applied universal field','learning · reasoning · perception → chess, driving, diagnosis · 4th Industrial Revolution','مجال تطبيقي شامل'],['Goal','maximize expected UTILITY; objective NOT fixed/known','تعظيم المنفعة والهدف غير ثابت'],['Utility vs Cost','max utility, min cost (trade-off)','أعلى منفعة بأقل تكلفة'],['Rationality','doing the right thing = decisions toward goals','فعل الشيء الصحيح']]],
-['4 Approaches',320,'المناهج الأربعة',[['Think humanly','cognitive models','نماذج معرفية'],['Act humanly','human behavior · Turing Test','سلوك البشر واختبار تورينج'],['Think rationally','formal logic (humans often irrational)','المنطق الصوري'],['Act rationally ★','rational actions · black box · COURSE FOCUS','نهج الصندوق الأسود، تركيز المقرر'],['HAL 9000','NLP · face recog · vision · ML · decisions · emotions','أمثلة خيال علمي']]],
-['Agents',150,'الوكلاء',[['Sensors → Percepts','input from environment','المستشعرات والمدركات'],['Actuators → Actions','output to environment','المشغلات والأفعال'],['Agent function','percept sequence → action','دالة تربط المدركات بالأفعال'],['Types','reactive · real-time planners · decision-theoretic · neural nets/deep learning','أنواع الوكلاء'],['Task environment','decides the agent design','البيئة تحدد التصميم']]],
-['Learning & Data',270,'التعلم والبيانات',[['ML vs Knowledge Eng.','data-driven vs rule-based; ML wins: data+compute+algorithms','بيانات مقابل قواعد'],['AI ⊃ ML ⊃ DL','early excitement · ML flourishes · deep boom','دمى ماتريوشكا'],['Data = new oil','trains models: images, NLP, recommendation','البيانات نفط جديد'],['Neural networks','brain-inspired · Quick, Draw! 50M drawings','شبكات عصبية'],['Curriculum pyramid','Ethics → Comp. Thinking → ML → Creative AI','هرم المنهج'],['Term projects','Agriculture · Arts · Image recognition','مشاريع الفصل']]],
-['Foundations',20,'الأسس',[['9 disciplines','Philosophy, Math, Economics, Neuroscience, Psychology, Cognitive sci., Computer eng., Control theory, Linguistics','تسعة تخصصات'],['Turing Award','Minsky · McCarthy · Feigenbaum & Reddy · Pearl · Bengio, Hinton, LeCun','جوائز تورينج'],['Turing Test','judge can’t tell machine from human → passes','اختبار تورينج'],['Satisficing','Herbert Simon (economics)','الاكتفاء']]],
-['History',100,'التاريخ',[['Beginnings','McCulloch-Pitts → Turing paper → Dartmouth names AI','البدايات'],['Early logic era','Robinson logic · complexity (NN fade) · knowledge-based systems','المنطق والتعقيد'],['Industry to agents','industry · NN return · science · agents','الصناعة والعلم والوكلاء'],['Evolution','Repeat → Imitate → Learn → Learn to learn → Exchange','أكرر، أقلد، أتعلم، أتعلم كيف أتعلم، أتبادل'],['Milestones','Deep Blue · Watson · GAN · AlphaGo','محطات']]]]];
-const node=(l,d,a,k)=>`<li><span class="mn${k?' has':''}">${l}</span>${d?`<div class="mar">${a}</div>`:''}</li>`;
-const mmHTML=`<div class="mtool"><button id="mx">⤢ Expand all</button><button id="mc">⤡ Collapse all</button></div><div class="mm"><ul><li><span class="mn root">🧠 ${M[0]}</span><div class="mar">${M[1]}</div><ul>${M[2].map(b=>`<li class="c" style="--h:${b[1]}"><span class="mn has"><b>${b[0]}</b></span><div class="mar">${b[2]}</div><ul>${b[3].map(l=>`<li><span class="mn"><b>${l[0]}</b> — ${l[1]}</span><div class="mar">${l[2]}</div></li>`).join('')}</ul></li>`).join('')}</ul></li></ul></div>`;
+const mmHTML='<div class="mtool" id="mbar"></div><div id="mwrap"><svg id="msvg" preserveAspectRatio="xMidYMid meet"></svg></div><div id="mpanel"><h4>🧠 Introduction to Artificial Intelligence · مقدمة في الذكاء الاصطناعي</h4><p class="a">اضغط على أي فرع ليفتح خياراته، ثم على أي خيار لقراءة شرحه بالعربي هنا. اسحب الخريطة لتحريكها.</p></div>';
 const K=[['🔲','Four approaches','2×2 grid','Rows: THINK / ACT · Columns: HUMAN / RATIONAL. Human = imitate, Rational = do the best. Course = Act Rationally.','صف التفكير والتصرف × عمود البشري والعقلاني'],
 ['🤖','Agent loop','S-P-A-A','Sensors → Percepts → (function) → Actuators → Actions. «استشعر ← أدرك ← قرّر ← نفّذ»','استشعر، أدرك، قرر، نفذ'],
 ['🪆','AI ⊃ ML ⊃ DL','Matryoshka','AI is the big doll; ML inside; Deep Learning is the smallest and newest.','AI أكبر دمية ثم ML ثم DL'],
@@ -247,7 +241,151 @@ const K=[['🔲','Four approaches','2×2 grid','Rows: THINK / ACT · Columns: HU
 const F=[['Rational agent maximizes…','Expected utility'],['Test for “acting humanly”?','Turing Test'],['Where was AI named?','Dartmouth meeting'],['Course focus approach?','Acting rationally (black-box/engineering)'],['Agent input / output devices?','Sensors / Actuators'],['Agent function maps…','Percept sequences → actions'],['ML vs Knowledge Engineering?','Data-driven vs rule-based'],['Deep learning Turing Award?','Bengio, Hinton, LeCun'],['Expert systems award?','Feigenbaum & Reddy'],['Probabilistic reasoning award?','Judea Pearl'],['Who coined satisficing?','Herbert Simon (Economics)'],['After “AI becomes an industry”?','NN return → Science → Agents'],['HAL: speaking → ?','NLP'],['Quick, Draw! dataset size?','50 million drawings'],['Curriculum pyramid top?','Creative AI (base: AI & Ethics)'],['Evolution “I learn to learn”?','Deep reinforcement learning'],['Who did Deep Blue beat?','Garry Kasparov (chess)'],['AlphaGo vs Lee Sedol?','4–1']];
 const sec=(id,t,a,b)=>`<section class="sec" id="${id}"><h2><span class="ttl">${t}</span><span class="ara">${a}</span></h2><div class="body">${b}</div></section>`;
 m.insertAdjacentHTML('afterbegin',sec('mmap','🗺️ Master Mind Map (tap nodes)','الخريطة الذهنية الشاملة',mmHTML)+sec('keys','🔑 Memory Keys (tap to flip)','مفاتيح الحفظ','<div class="kg">'+K.map(k=>`<div class="kc"><h4>${k[0]} ${k[1]}</h4><div class="h">Tap to reveal the key 👆</div><div class="k"><span class="key">${k[2]}</span>${k[3]}<div class="mar">${k[4]}</div></div></div>`).join('')+'</div>')+sec('cards','🃏 Active-Recall Flashcards','بطاقات المراجعة','<div id="fc"><div id="fcs" style="color:var(--mut);margin-bottom:8px"></div><div id="fcard"></div><div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="fy">✅ Got it</button><button id="fn">🔁 Again</button><button id="fsh">🔀 Shuffle</button></div></div>'));
-document.getElementById('mmap').addEventListener('click',e=>{const n=e.target.closest('.mn');if(n&&n.classList.contains('has')&&!n.classList.contains('root'))n.parentNode.classList.toggle('c');if(e.target.id=='mx')document.querySelectorAll('.mm li.c').forEach(l=>l.classList.remove('c'));if(e.target.id=='mc')document.querySelectorAll('.mm li[style]').forEach(l=>l.classList.add('c'))});
+(function(){
+const D=`1|AI Applications|تطبيقات الذكاء الاصطناعي|How AI is applied in everyday life and across industries.|كيف يُستخدم الذكاء الاصطناعي في الحياة اليومية وعبر الصناعات.|140
+2|General Domains|المجالات العامة|Broad sectors where AI already delivers value.|قطاعات واسعة يقدّم فيها الذكاء الاصطناعي قيمة فعلية.
+3|Customer Service|خدمة العملاء|AI handles routine inquiries so people get fast, consistent help.|يتولى الذكاء الاصطناعي الاستفسارات الروتينية فيحصل الناس على مساعدة سريعة ومتسقة.
+4|Customer support|دعم العملاء|Automated assistance that resolves questions and issues for customers.|مساعدة آلية تحل أسئلة العملاء ومشاكلهم.
+4|24/7 chatbots|روبوتات دردشة على مدار الساعة|Chatbots answer instantly at any hour, improving engagement and satisfaction.|تجيب روبوتات الدردشة فوراً في أي وقت مما يحسّن التفاعل والرضا.
+4|Cost reduction|خفض التكاليف|Automating repetitive inquiries lowers staffing and operating costs.|أتمتة الاستفسارات المتكررة تقلل تكاليف الموظفين والتشغيل.
+3|Online Shopping|التسوق عبر الإنترنت|AI personalizes the shopping experience and sharpens marketing.|يخصص الذكاء الاصطناعي تجربة التسوق ويحسّن التسويق.
+4|Personalized recommendations|توصيات مخصصة|Suggestions built from each user’s behavior and past activity.|اقتراحات مبنية على سلوك كل مستخدم ونشاطه السابق.
+4|Customer analytics|تحليلات العملاء|Analyzing customer data to improve marketing and customer retention.|تحليل بيانات العملاء لتحسين التسويق والاحتفاظ بالعملاء.
+3|Smart Vehicles|المركبات الذكية|AI powers vehicles that sense, decide and move with little human input.|يشغّل الذكاء الاصطناعي مركبات تستشعر وتقرر وتتحرك بأقل تدخل بشري.
+4|Autonomous driving|القيادة الذاتية|Self-driving cars that reshape the automotive industry.|سيارات ذاتية القيادة تعيد تشكيل صناعة السيارات.
+4|Intelligent UAVs/drones for agriculture, rescue, monitoring, delivery|طائرات مسيّرة ذكية للزراعة والإنقاذ والمراقبة والتوصيل|Smart drones, the “AI-Powered Aerial Revolution”: crop monitoring, search and rescue, surveillance and delivery services.|الطائرات المسيّرة الذكية («الثورة الجوية»): مراقبة المحاصيل، البحث والإنقاذ، المراقبة وخدمات التوصيل.
+3|Navigation|الملاحة|AI improves travel efficiency and personalization.|يحسّن الذكاء الاصطناعي كفاءة السفر ويخصصه.
+4|Route optimization|تحسين المسارات|Finding the fastest or best route to cut travel time.|إيجاد أسرع مسار أو أفضله لتقليل وقت الرحلة.
+4|Traffic management|إدارة المرور|Controlling traffic flow to reduce congestion.|التحكم بتدفق المرور لتقليل الازدحام.
+2|Everyday Apps|التطبيقات اليومية|Popular platforms where AI quietly works behind the scenes.|منصات شهيرة يعمل فيها الذكاء الاصطناعي بصمت في الخلفية.
+3|Google Search|بحث جوجل|Machine learning ranks results by relevance and personalizes them.|يرتّب تعلم الآلة النتائج حسب الصلة ويخصصها.
+4|Ranking|الترتيب|An ML relevance algorithm decides which results appear first.|خوارزمية صلة قائمة على تعلم الآلة تحدد النتائج الأولى.
+4|Voice/visual search|البحث الصوتي والمرئي|Search by speaking or by using images and video.|البحث بالكلام أو بالصور والفيديو.
+4|Autocomplete|الإكمال التلقائي|Predicts and suggests your query as you type.|يتنبأ باستعلامك ويقترحه أثناء الكتابة.
+3|Facebook|فيسبوك|AI personalizes content, targets ads and recognizes media.|يخصص الذكاء الاصطناعي المحتوى ويستهدف الإعلانات ويتعرف على الوسائط.
+4|Feed personalization|تخصيص الخلاصة|News Feed content is chosen to match each user’s interests.|يُختار محتوى الخلاصة ليناسب اهتمامات كل مستخدم.
+4|Ad targeting|استهداف الإعلانات|Ads are shown to the people most likely to respond.|تُعرض الإعلانات لمن هم أكثر احتمالاً للتفاعل معها.
+4|Facial recognition|التعرف على الوجوه|Automatic recognition in photos and videos, such as photo tagging.|تعرف تلقائي على الصور والفيديو مثل وسم الصور.
+3|Snapchat|سناب شات|AI drives AR effects and content discovery.|يدعم الذكاء الاصطناعي المؤثرات الواقعية المعززة واكتشاف المحتوى.
+4|AR filters|فلاتر الواقع المعزز|Filters and Lenses that track your face and overlay effects.|فلاتر وعدسات تتتبع وجهك وتضيف مؤثرات.
+4|Snap Map|خريطة سناب|A map showing friends’ locations and nearby content.|خريطة تعرض مواقع الأصدقاء والمحتوى القريب.
+4|Discover|اكتشف|Recommended content, with friend suggestions and dynamic ads.|محتوى مقترح مع اقتراح الأصدقاء والإعلانات الديناميكية.
+3|WhatsApp|واتساب|AI supports privacy, efficiency and business messaging.|يدعم الذكاء الاصطناعي الخصوصية والكفاءة ومراسلات الأعمال.
+4|E2E encryption|التشفير من طرف إلى طرف|Only sender and receiver can read messages.|المرسل والمستقبل فقط يستطيعان قراءة الرسائل.
+4|Media compression|ضغط الوسائط|Images and video are shrunk to send faster with less data.|تُصغّر الصور والفيديو لإرسالها أسرع وبيانات أقل.
+4|Voice transcription|تحويل الصوت إلى نص|Voice messages are converted into written text.|تُحوَّل الرسائل الصوتية إلى نص مكتوب.
+4|Business API|واجهة الأعمال|Businesses use chatbots and tools to talk to customers.|تستخدم الشركات روبوتات وأدوات للتواصل مع العملاء.
+1|Modern Approach & Agents|النهج الحديث والوكلاء|AI as the study of rational agents that maximize utility.|الذكاء الاصطناعي كدراسة للوكلاء العقلانيين الذين يعظّمون المنفعة.|210
+2|Applied Computing|الحوسبة التطبيقية|AI is an applied computing discipline covering learning, reasoning and perception.|الذكاء الاصطناعي تخصص حوسبة تطبيقي يشمل التعلم والاستدلال والإدراك.
+3|4th Industrial Revolution|الثورة الصناعية الرابعة|AI is the engine driving this new industrial era.|الذكاء الاصطناعي هو المحرك لهذا العصر الصناعي الجديد.
+3|Universal intellectual tasks|المهام الفكرية الشاملة|AI is relevant to any intellectual task, so it is a universal field.|يرتبط الذكاء الاصطناعي بأي مهمة فكرية فهو مجال شامل.
+2|Utility & Cost Trade-off|مقايضة المنفعة والتكلفة|Utility is the benefit of a choice; cost is the resources it needs.|المنفعة هي فائدة الخيار والتكلفة هي الموارد التي يحتاجها.
+3|maximize expected utility|تعظيم المنفعة المتوقعة|Being rational means picking actions with the highest expected utility.|أن تكون عقلانياً يعني اختيار الأفعال ذات أعلى منفعة متوقعة.
+3|Minimize cost|تقليل التكلفة|Agents seek the greatest utility for the least cost.|يسعى الوكلاء لأعلى منفعة بأقل تكلفة.
+3|Act under uncertain objectives|التصرف مع أهداف غير مؤكدة|The objective is not fixed or fully known; systems must behave correctly anyway.|الهدف ليس ثابتاً ولا معروفاً بالكامل، ويجب أن يتصرف النظام بشكل صحيح رغم ذلك.
+2|Intelligent Agents|الوكلاء الأذكياء|The unifying theme: agents perceive their environment and act on it.|الموضوع الموحد: وكلاء يدركون بيئتهم ويتصرفون فيها.
+3|Environment → Sensors → Percepts|البيئة ← المستشعرات ← المدركات|Sensors capture the environment; what they capture are percepts.|تلتقط المستشعرات البيئة، وما تلتقطه يسمى المدركات.
+3|Agent Function → Actuators → Actions|دالة الوكيل ← المشغّلات ← الأفعال|The agent function maps percept sequences to actions, carried out by actuators.|تربط دالة الوكيل تسلسل المدركات بالأفعال وتنفذها المشغّلات.
+2|ML vs Knowledge Engineering|تعلم الآلة مقابل هندسة المعرفة|Two ways to build intelligence; the course favors ML (more data, compute, algorithms).|طريقتان لبناء الذكاء، ويركز المقرر على تعلم الآلة لتوفر البيانات والحوسبة والخوارزميات.
+3|Data-driven pattern learning|تعلم الأنماط من البيانات|Machine learning finds patterns in data and predicts.|يكتشف تعلم الآلة الأنماط في البيانات ويتنبأ.
+3|Hand-crafted rules|قواعد مكتوبة يدوياً|Knowledge engineering encodes human expertise as rules.|تحوّل هندسة المعرفة خبرة البشر إلى قواعد.
+2|Creative AI Pyramid|هرم الذكاء الاصطناعي الإبداعي|The curriculum builds from the bottom up to Creative AI.|يُبنى المنهج من القاعدة حتى الذكاء الاصطناعي الإبداعي.
+3|AI & Ethics → Computational Thinking|الأخلاقيات ← التفكير الحاسوبي|The foundation layers: responsible AI, then problem-solving thinking.|طبقات الأساس: الذكاء المسؤول ثم التفكير في حل المشكلات.
+3|Learning → Creative AI|التعلم ← الذكاء الإبداعي|Machine learning leads to the top: Creative AI.|يقود تعلم الآلة إلى القمة: الذكاء الاصطناعي الإبداعي.
+1|Data & Neural Networks|البيانات والشبكات العصبية|Data is the fuel and neural networks are the engine of modern AI.|البيانات هي الوقود والشبكات العصبية هي المحرك للذكاء الاصطناعي الحديث.|28
+2|Data is the New Oil|البيانات هي النفط الجديد|A valuable resource that fuels AI and innovation.|مورد قيّم يغذي الذكاء الاصطناعي والابتكار.
+3|Fuels AI learning, vision, NLP, recommendations|يغذي التعلم والرؤية ومعالجة اللغة والتوصيات|Data trains models for pattern recognition, prediction, image recognition, NLP and recommendation.|تدرّب البيانات النماذج على التعرف على الأنماط والتنبؤ والصور واللغة والتوصية.
+3|Massive internet-minute data|بيانات دقيقة الإنترنت الضخمة|In one minute: 5.9M Google searches, 231M emails, 167M TikTok videos and more.|في دقيقة واحدة: 5.9 مليون بحث، 231 مليون بريد، 167 مليون فيديو تيك توك وغيرها.
+2|Neural Networks|الشبكات العصبية|ML models inspired by the structure of the human brain.|نماذج تعلم آلة مستوحاة من بنية الدماغ البشري.
+3|Mimic human brain structure to recognize data relationships|محاكاة بنية الدماغ للتعرف على العلاقات في البيانات|Connected units learn relationships hidden in the data.|وحدات مترابطة تتعلم العلاقات الخفية في البيانات.
+2|Quick, Draw! Case Study|دراسة حالة Quick, Draw!|A Google neural-network game that guesses your drawing.|لعبة شبكة عصبية من جوجل تخمّن رسمتك.
+3|Google game recognizing doodles|لعبة جوجل التي تتعرف على الرسومات|Players doodle and the AI guesses what it is.|يرسم اللاعب ويخمّن الذكاء الاصطناعي ما هو.
+3|50M+ open-source drawings training models|أكثر من 50 مليون رسمة مفتوحة المصدر لتدريب النماذج|The dataset helps developers train networks, researchers see patterns and artists create.|تساعد المجموعة المطورين على التدريب والباحثين على رؤية الأنماط والفنانين على الإبداع.
+1|Four Types of AI|أنواع الذكاء الاصطناعي الأربعة|Two questions (think or act) × two standards (human or rational).|سؤالان (التفكير أو التصرف) × معياران (بشري أو عقلاني).|290
+2|Thinking Humanly|التفكير كالبشر|Mimic how humans actually think.|محاكاة كيف يفكر البشر فعلاً.
+3|Cognitive models of human reasoning|نماذج معرفية للتفكير البشري|Models of decision-making, problem solving and drawing conclusions.|نماذج لاتخاذ القرار وحل المشكلات واستخلاص النتائج.
+2|Acting Humanly|التصرف كالبشر|Replicate what humans do, not how they think.|تكرار ما يفعله البشر لا كيف يفكرون.
+3|Human behavior simulation|محاكاة السلوك البشري|Replicate and predict human actions and movements.|تكرار أفعال البشر وحركاتهم والتنبؤ بها.
+3|Turing Test|اختبار تورينج|A judge chats with a human and a machine; if they can’t tell which is which, the machine passes.|يتحدث حكم مع إنسان وآلة، وإن لم يميز بينهما تنجح الآلة.
+2|Thinking Rationally|التفكير عقلانياً|How an ideal agent should think. Humans are often not rational.|كيف يجب أن يفكر الوكيل المثالي، والبشر غالباً ليسوا عقلانيين.
+3|Formal logic|المنطق الصوري|Valid rules that guarantee correct conclusions.|قواعد صحيحة تضمن استنتاجات سليمة.
+3|Mathematical reasoning|الاستدلال الرياضي|Using math to model ideal decisions.|استخدام الرياضيات لنمذجة القرارات المثالية.
+2|Acting Rationally ★|التصرف عقلانياً ★|The course focus: take the actions that best achieve goals.|تركيز المقرر: اتخاذ الأفعال التي تحقق الأهداف على أفضل وجه.
+3|Modern engineering focus|تركيز هندسي حديث|Outcomes matter more than formal step-by-step reasoning.|النتائج أهم من الاستدلال الصوري خطوة بخطوة.
+3|Black box approach|نهج الصندوق الأسود|Internal decision processes need not be transparent or analyzed.|لا يلزم أن تكون عمليات القرار الداخلية شفافة أو محللة.
+3|Optimal actions maximizing expected utility|أفعال مثلى تعظّم المنفعة المتوقعة|Choose the action with the highest expected utility.|اختيار الفعل ذي أعلى منفعة متوقعة.
+1|Four Parents|الآباء الأربعة|Curriculum building blocks, as shown on the map.|اللبنات الأساسية للمنهج كما تظهر في الخريطة.|45
+2|AI & Ethics|الذكاء الاصطناعي والأخلاقيات|The foundation: building and using AI responsibly.|الأساس: بناء الذكاء الاصطناعي واستخدامه بمسؤولية.
+3|Data|البيانات|The raw material AI learns from.|المادة الخام التي يتعلم منها الذكاء الاصطناعي.
+4|4th Industrial Revolution|الثورة الصناعية الرابعة|The era in which AI transforms industry.|العصر الذي يغيّر فيه الذكاء الاصطناعي الصناعة.
+4|Universal Intellectual tasks|المهام الفكرية الشاملة|AI applies to any task that needs intelligence.|ينطبق الذكاء الاصطناعي على أي مهمة تحتاج ذكاءً.
+2|Computational Thinking|التفكير الحاسوبي|Breaking problems into steps a computer can solve.|تقسيم المشكلات إلى خطوات يمكن للحاسوب حلها.
+2|Creative AI|الذكاء الاصطناعي الإبداعي|Creative ML partnering with AI, the top of the pyramid.|تعلم آلة إبداعي يشارك الذكاء الاصطناعي، قمة الهرم.
+3|Computational Thinking|التفكير الحاسوبي|The skill that supports building creative AI.|المهارة التي تدعم بناء الذكاء الإبداعي.
+3|Turing Test|اختبار تورينج|The classic test of whether a machine acts like a human.|الاختبار الكلاسيكي لمعرفة هل تتصرف الآلة كالبشر.`;
+const root={c:[]},st=[root];let hh=0;
+D.split('\n').forEach(r=>{const p=r.split('|'),d=+p[0];if(d==1)hh=+p[5];const n={l:p[1],e:p[3],a:p[4],la:p[2],hu:hh,c:[]};st.length=d;st[d-1].c.push(n);st[d]=n});
+const tops=[1,2,3,4,0].map(i=>root.c[i]);
+const RIGHT=[0,1,2],LEFT=[4,3],FS=[0,21,17,15,14],SW=[0,6,4,3,2.2],GAP=12;
+let id=0,Z=1,PX=0,PY=0,AR=false,sel=null;const nodes={};
+const prep=(n,d,s)=>{n.id=id++;n.d=d;n.s=s;n.open=false;nodes[n.id]=n;n.c.forEach(c=>prep(c,d+1,s))};
+RIGHT.forEach(i=>prep(tops[i],1,1));LEFT.forEach(i=>prep(tops[i],1,-1));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const wrap=(t,mx)=>{const L=[];let c='';t.split(' ').forEach(w=>{if(c&&(c+' '+w).length>mx){L.push(c);c=w}else c=c?c+' '+w:w});if(c)L.push(c);return L};
+const vis=(n,f)=>{f(n);if(n.open)n.c.forEach(c=>vis(c,f))};
+const meas=n=>{const fs=FS[n.d];n.ls=wrap(AR?n.la:n.l,n.d==1?16:n.d==2?22:24);n.w=Math.max(...n.ls.map(x=>x.length))*fs*(AR?.5:.58)+(n.c.length?44:30);n.h=n.ls.length*(fs+5)+14};
+const kids=n=>n.open&&n.c.length?n.c.reduce((s,c)=>s+sh(c),0)+(n.c.length-1)*GAP:0;
+const sh=n=>Math.max(n.h,kids(n));
+const place=(n,top)=>{if(n.open&&n.c.length){let t=top+(sh(n)-kids(n))/2;n.c.forEach(c=>{place(c,t);t+=sh(c)+GAP});n.y=(n.c[0].y+n.c[n.c.length-1].y)/2}else n.y=top+sh(n)/2};
+const svg=document.getElementById('msvg'),pan=document.getElementById('mpanel'),bar=document.getElementById('mbar');
+const bc=[[-48,-18,40],[-18,-46,38],[22,-46,38],[50,-16,40],[-58,18,34],[58,20,34],[-30,38,36],[32,40,36],[0,0,56]];
+const brain='<g class="mbrain" transform="scale(1.3)">'+bc.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]+3}" fill="#d4af37"/>`).join('')+bc.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="#14110a"/>`).join('')+
+'<g fill="none" stroke="#f5d76e" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"><path d="M0,-80 C-8,-40 8,-10 0,15 S-8,50 0,80"/><path d="M-82,-8 q14,-18 28,0 t28,0"/><path d="M-70,34 q12,-16 24,0 t24,0"/><path d="M26,-62 q14,-16 28,0"/><path d="M28,50 q14,-16 28,0 t24,0"/></g>'+
+'<g text-anchor="middle" font-weight="700" font-size="17" fill="#f5d76e"><text y="-14">Introduction</text><text y="7">to Artificial</text><text y="28">Intelligence</text></g></g>';
+function draw(){
+ let L='',N='',x0=-140,x1=140,y0=-130,y1=130;
+ [[RIGHT,1],[LEFT,-1]].forEach(([idx,s])=>{
+  const bs=idx.map(i=>tops[i]),mw={};
+  bs.forEach(b=>vis(b,n=>{meas(n);mw[n.d]=Math.max(mw[n.d]||0,n.w)}));
+  const xin={1:190};for(let d=2;d<=4;d++)xin[d]=xin[d-1]+(mw[d-1]||0)+75;
+  const tot=bs.reduce((a,b)=>a+sh(b),0)+(bs.length-1)*30;let t=-tot/2;
+  bs.forEach(b=>{place(b,t);t+=sh(b)+30});
+  const v=(n,p)=>{
+   n.x=s*(xin[n.d]+n.w/2);const col=`hsl(${n.hu} 62% 52%)`;
+   const ax=p?p.x+s*p.w/2:s*118,ay=p?p.y:0,bx=s*xin[n.d],mx=(ax+bx)/2;
+   L+=`<path d="M${ax} ${ay}C${mx} ${ay} ${mx} ${n.y} ${bx} ${n.y}" fill="none" stroke="${col}" stroke-width="${SW[n.d]}" stroke-linecap="round" opacity=".9"/>`;
+   const fs=FS[n.d],top=n.d==1,on=sel===n.id,r=Math.min(n.h/2,16),tx=n.c.length?-s*9:0;
+   x0=Math.min(x0,n.x-n.w/2);x1=Math.max(x1,n.x+n.w/2);y0=Math.min(y0,n.y-n.h/2);y1=Math.max(y1,n.y+n.h/2);
+   N+=`<g class="g" data-id="${n.id}" transform="translate(${n.x} ${n.y})"><rect x="${-n.w/2}" y="${-n.h/2}" width="${n.w}" height="${n.h}" rx="${r}" fill="${top?col:'#0e0d09'}" stroke="${on?'#f5d76e':col}" stroke-width="${on?3.4:1.8}"/>`+(top?'':`<rect x="${-n.w/2}" y="${-n.h/2}" width="${n.w}" height="${n.h}" rx="${r}" fill="${col}" fill-opacity=".15"/>`)+
+   `<text text-anchor="middle" font-size="${fs}" font-weight="${top?700:500}" fill="${top?'#07070a':'#ece6d3'}" font-family="${AR?'Cairo':'Poppins'},system-ui,sans-serif">`+n.ls.map((q,i)=>`<tspan x="${tx}" y="${(i-(n.ls.length-1)/2)*(fs+5)+fs*.35}">${esc(q)}</tspan>`).join('')+'</text>'+
+   (n.c.length?`<circle cx="${s*(n.w/2-17)}" cy="0" r="9.5" fill="#d4af37"/><text x="${s*(n.w/2-17)}" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#07070a">${n.open?'−':'+'}</text>`:'')+'</g>';
+   if(n.open)n.c.forEach(c=>v(c,n));
+  };
+  bs.forEach(b=>v(b,null));
+ });
+ const pd=40;x0-=pd;x1+=pd;y0-=pd;y1+=pd;
+ let W=x1-x0,H=y1-y0;if(W<900){x0-=(900-W)/2;W=900}if(H<620){y0-=(620-H)/2;H=620}
+ svg.style.aspectRatio=W+'/'+H;svg.style.maxHeight='none';
+ svg.setAttribute('viewBox',`${x0+W*(1-Z)/2+PX} ${y0+H*(1-Z)/2+PY} ${W*Z} ${H*Z}`);svg._k=W*Z/svg.clientWidth||1;
+ svg.innerHTML='<circle r="130" fill="none" stroke="#d4af37" stroke-opacity=".15" stroke-width="14"/>'+L+brain+N;
+}
+const B=(x,f)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>f(b);bar.appendChild(b);return b};
+const each=f=>{tops.forEach(b=>vis0(b,f))};const vis0=(n,f)=>{f(n);n.c.forEach(c=>vis0(c,f))};
+B('⤢ Expand all',()=>{each(n=>n.open=true);draw()});
+B('⤡ Collapse',()=>{each(n=>n.open=false);draw()});
+B('عربي / EN',b=>{AR=!AR;b.classList.toggle('on',AR);draw()});
+B('＋',()=>{Z=Math.max(.3,Z*.8);draw()});
+B('－',()=>{Z=Math.min(2,Z/.8);draw()});
+B('⟲ Reset view',()=>{Z=1;PX=0;PY=0;draw()});
+let dg=null,mv=0;
+svg.addEventListener('pointerdown',e=>{dg=[e.clientX,e.clientY];mv=0});
+addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg[0],dy=e.clientY-dg[1];mv+=Math.abs(dx)+Math.abs(dy);dg=[e.clientX,e.clientY];if(mv>6){PX-=dx*svg._k;PY-=dy*svg._k;draw()}});
+addEventListener('pointerup',()=>{dg=null});
+svg.addEventListener('click',e=>{if(mv>6)return;const g=e.target.closest('.g');if(!g)return;const n=nodes[g.dataset.id];
+ if(n.c.length)n.open=!n.open;sel=n.id;
+ pan.innerHTML=`<h4 style="color:hsl(${n.hu} 70% 62%)">${esc(n.l)} · ${esc(n.la)}</h4><p class="e">${esc(n.e)}</p><p class="a">${esc(n.a)}</p>`;draw()});
+draw();addEventListener('resize',draw);
+})();
 document.getElementById('keys').addEventListener('click',e=>{const c=e.target.closest('.kc');if(c)c.classList.toggle('f')});
 let fq=F.map((x,i)=>i),fi=0,fm=0,fl=false;const fcd=document.getElementById('fcard');
 function fr(){document.getElementById('fcs').textContent=`Card ${Math.min(fi+1,fq.length)}/${fq.length} · Mastered ${fm}/${F.length}`;if(!fq.length){fcd.innerHTML='🏆 All mastered!';return}const x=F[fq[fi%fq.length]];fcd.innerHTML=fl?`<small>ANSWER</small><b style="color:var(--g2)">${x[1]}</b>`:`<small>QUESTION</small>${x[0]}`}

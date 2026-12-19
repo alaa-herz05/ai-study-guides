@@ -102,10 +102,23 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px}
 #mpanel{position:sticky;bottom:10px;max-height:32vh;overflow:auto;margin-top:10px;background:rgba(14,14,19,.97);border:1px solid var(--g);border-radius:14px;padding:12px 16px;z-index:4}
 #mpanel h4{margin:0 0 4px;color:var(--g2);font-size:15px}#mpanel .e{margin:0 0 6px;font-size:13.5px}
 #mpanel .a{margin:0;direction:rtl;text-align:right;font:600 15px/1.9 Cairo,sans-serif;color:var(--g2);border-right:3px solid var(--g);padding-right:10px}
+
+#tr{display:none}
+#tr2{background:linear-gradient(90deg,var(--g),var(--g2));color:#000;font-weight:700;margin-top:16px;box-shadow:0 4px 0 #4a3d12,0 8px 14px #0009}
+.sec,.tile,.kc,.q,#fcard,.stats div{box-shadow:0 1px 0 #d4af37,0 5px 0 #4a3d12,0 16px 26px #000b}
+.sec>h2{text-shadow:1px 1px 0 #7a6212,2px 2px 0 #3a300c}
+#hero h1{filter:drop-shadow(1px 1px 0 #7a6212) drop-shadow(3px 4px 0 #3a300c) drop-shadow(0 12px 14px #000)}
+button{box-shadow:0 4px 0 #4a3d12,0 8px 14px #0009;transition:transform .08s,box-shadow .08s,background .2s}
+button:active{transform:translateY(4px);box-shadow:0 0 0 #4a3d12}
+.tile,.kc,#fcard,#hero{transition:transform .15s,box-shadow .2s}
+@media(min-width:1000px){nav{position:fixed;left:0;top:0;bottom:0;width:236px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:8px;overflow-x:hidden;overflow-y:auto;padding:18px 12px;border-bottom:0;border-right:1px solid var(--bd);background:#000f}
+nav button{white-space:normal;text-align:left;border-radius:10px;padding:8px 14px}
+body{padding-left:236px}html{scroll-padding-top:20px}}
+.ft2{display:block;margin-top:10px;color:var(--g);font:700 18px 'Poppins',sans-serif;text-shadow:2px 2px 0 #3a300c}
 </style></head><body>
 <canvas id="bg"></canvas>
 <div id="prog"></div>
-<div id="hero"><span class="tag">CHAPTER 1 · EXAM GUIDE</span><h1>🧠 Introduction to Artificial Intelligence</h1><p>Everything from the slides, organized and explained. Tap any point for its Arabic translation, or switch all at once with the gold button.</p><div class="stats"><div><b>11</b><span>Sections</span></div><div><b>20+</b><span>Timeline events</span></div><div><b>39</b><span>Quiz Qs + 18 flashcards</span></div><div><b>EN + عربي</b><span>Bilingual</span></div></div></div>
+<div id="hero"><span class="tag">CHAPTER 1 · EXAM GUIDE</span><h1>🧠 Introduction to Artificial Intelligence</h1><p>Everything from the slides, organized and explained. Tap any point for its Arabic translation, or switch all at once with the gold button.</p><button id="tr2">🌐 عربي: OFF</button><div class="stats"><div><b>11</b><span>Sections</span></div><div><b>20+</b><span>Timeline events</span></div><div><b>39</b><span>Quiz Qs + 18 flashcards</span></div><div><b>EN + عربي</b><span>Bilingual</span></div></div></div>
 <nav id="nav"><button id="tr">🌐 عربي: OFF</button></nav>
 <main id="m"></main>
 <script>
@@ -222,7 +235,7 @@ q.querySelectorAll('.o')[a].classList.add('c');if(+b.dataset.j==a)sc++;else b.cl
 if(dn==Q.length)document.getElementById('res').textContent=`🏆 Score: ${sc}/${Q.length} (${Math.round(sc/Q.length*100)}%)`});
 build();
 addEventListener('scroll',()=>{const d=document.documentElement;document.getElementById('prog').style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'});
-m.insertAdjacentHTML('afterend','<footer>Good luck on your exam ✨ · Introduction to Artificial Intelligence</footer>');
+m.insertAdjacentHTML('afterend','<footer>Good luck on your exam ✨ · Introduction to Artificial Intelligence<b class="ft2">By Alaa Herz</b></footer>');
 
 const mmHTML='<div class="mtool" id="mbar"></div><div id="mwrap"><svg id="msvg" preserveAspectRatio="xMidYMid meet"></svg></div><div id="mpanel"><h4>🧠 Introduction to Artificial Intelligence · مقدمة في الذكاء الاصطناعي</h4><p class="a">اضغط على أي فرع ليفتح خياراته، ثم على أي خيار لقراءة شرحه بالعربي هنا. اسحب الخريطة لتحريكها.</p></div>';
 const K=[['🔲','Four approaches','2×2 grid','Rows: THINK / ACT · Columns: HUMAN / RATIONAL. Human = imitate, Rational = do the best. Course = Act Rationally.','صف التفكير والتصرف × عمود البشري والعقلاني'],
@@ -398,4 +411,8 @@ const cv=document.getElementById('bg'),cx=cv.getContext('2d');let N=[];
 function rs(){cv.width=innerWidth;cv.height=innerHeight;N=Array.from({length:Math.min(70,innerWidth/14|0)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4}))}
 rs();addEventListener('resize',rs);
 (function f(){cx.clearRect(0,0,cv.width,cv.height);N.forEach((a,i)=>{a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>cv.width)a.vx*=-1;if(a.y<0||a.y>cv.height)a.vy*=-1;cx.fillStyle='rgba(245,215,110,.8)';cx.beginPath();cx.arc(a.x,a.y,2,0,7);cx.fill();for(let j=i+1;j<N.length;j++){const b=N[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){cx.strokeStyle=`rgba(212,175,55,${.25*(1-d/130)})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}});requestAnimationFrame(f)})();
-</script></body></html>
+</script><script>
+document.getElementById("tr2").onclick=function(){var t=document.getElementById("tr");t.click();this.textContent=t.textContent};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".tile,.kc,#hero");document.querySelectorAll("[data-t]").forEach(function(x){if(x!==c){x.style.transform="";x.removeAttribute("data-t")}});if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.dataset.t=1;c.style.transform="perspective(700px) rotateX("+(-y*6)+"deg) rotateY("+(x*8)+"deg) translateZ(6px)"});
+</script>
+</body></html>

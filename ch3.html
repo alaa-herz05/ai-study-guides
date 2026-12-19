@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>دليل دراسة الذكاء الاصطناعي – الفصل 3</title>
+<title>AI Chapter 3 – Solving Problems by Searching: Study Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Cairo:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#000;--panel:#111116;--line:#2a2515;--or:#d4af37;--ord:#b8941f;--tx:#ece6d3;--mut:#9a927c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -223,6 +223,26 @@ h2 .sl{display:inline-block;margin:6px 0 0;margin-inline-start:0}
 .wrap table.st{table-layout:auto}
 .wrap table.st td,.wrap table.st th{width:auto}
 </style>
+<style>
+.c,.lcard,.q,.mq,.bi>div,.ex,.warn{transform-style:preserve-3d;transition:transform .15s,box-shadow .2s;box-shadow:0 1px 0 #d4af37,0 5px 0 #4a3d12,0 16px 26px #000b}
+.c:hover,.lcard:hover{box-shadow:0 1px 0 #f5d76e,0 8px 0 #4a3d12,0 22px 34px #000c}
+button.tx,.rb,.lctl button,.lt,nav a,.tg button{box-shadow:0 4px 0 #4a3d12,0 8px 14px #0009;transition:transform .08s,box-shadow .08s}
+button.tx{background:var(--or);color:#000;border:0;border-radius:8px;padding:5px 12px;margin:3px;font:700 14px "Chakra Petch",sans-serif;cursor:pointer}
+button.tx:active,.rb:active,.lctl button:active,.lt:active{transform:translateY(4px);box-shadow:0 0 0 #4a3d12}
+h2{text-shadow:1px 1px 0 #7a6212,2px 2px 0 #5a4a14,3px 3px 0 #3a300c,4px 8px 14px #000}
+h1{text-shadow:1px 1px 0 #b8941f,2px 2px 0 #7a6212,3px 3px 0 #5a4a14,4px 4px 0 #3a300c,6px 14px 22px #000}
+.hero svg{filter:drop-shadow(0 18px 14px #000);transform-style:preserve-3d}
+@media(prefers-reduced-motion:no-preference){.hero svg{animation:sw 9s ease-in-out infinite alternate}@keyframes sw{from{transform:rotateY(-14deg) rotateX(6deg)}to{transform:rotateY(14deg) rotateX(-4deg)}}}
+.ft{text-align:center;padding:28px 12px 44px;border-top:1px solid var(--line);color:var(--or);font:700 18px "Chakra Petch",sans-serif;text-shadow:2px 2px 0 #3a300c}
+@media(min-width:1000px){nav{position:fixed;left:0;top:0;bottom:0;width:236px;flex-direction:column;align-items:stretch;gap:7px;overflow-x:hidden;overflow-y:auto;padding:18px 12px;border-bottom:0;border-right:1px solid var(--line);background:#000f}
+nav a{white-space:normal;border-radius:10px;padding:7px 14px}
+nav .tg{margin:0 0 6px;order:-1;justify-content:center}
+body{padding-left:236px}html{scroll-padding-top:20px}}
+.okc{color:#4ade80;font-weight:800}.bad{color:#f87171;font-weight:800}
+input.hn{width:70px;background:#000;color:var(--tx);border:1px solid var(--or);border-radius:6px;padding:3px 6px;font:600 14px "Chakra Petch",sans-serif}
+.vd{border:1px solid var(--or);border-radius:10px;padding:10px 16px;margin:12px 0;background:#d4af370d}
+.cq{direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif}
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -256,7 +276,7 @@ function cards(r){return "<div class='grid'>"+r.map(function(c){return "<div cla
 function tbl(h,r){return "<div class='wrap'><table><tr>"+h.map(function(x){return "<th>"+L(x[0],x[1])+"</th>"}).join("")+"</tr>"+r.map(function(row){return "<tr>"+row.map(function(x){return "<td>"+L(x[0],x[1])+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
 function st(h,r){return "<div class='wrap'><table class='st'><tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(row){return "<tr>"+row.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
 function res(v,p,c){return "<div class='res'><span><b>Visited:</b> "+v+"</span><span><b>Path:</b> "+p+"</span><span><b>Cost:</b> "+c+"</span></div>"}
-var SLB={map:"",intro:"Slides 1–5",agent:"Slides 6–9",problem:"Slides 10–19",trees:"Slides 20–34",blind:"Slides 35–56 · MIDTERM",informed:"Slides 57–79",lab:"Interactive"};
+var SLB={map:"",intro:"Slides 1–5",agent:"Slides 6–9",problem:"Slides 10–19",trees:"Slides 20–34",blind:"Slides 35–56 · MIDTERM",informed:"Slides 57–79",ex:"Solved exercises",cons:"Slides 82–85",lab:"Interactive"};
 function sec(id,e,a,h){return "<section id='"+id+"'><h2>"+L(e,a)+(SLB[id]?"<span class='sl'>"+SLB[id]+"</span>":"")+"</h2>"+h+"</section>"}
 function gr(w,h,N,E,hl){hl=hl||[];var s="<svg class='quad' viewBox='0 0 "+w+" "+h+"' role='img' aria-label='graph'>";
 E.forEach(function(e){var a=N[e[0]],b=N[e[1]],i=hl.indexOf(e[0]),j=hl.indexOf(e[1]),on=i>=0&&j>=0&&Math.abs(i-j)==1;
@@ -383,6 +403,63 @@ ex("Iasi to Fagaras: h suggests expanding Neamt first (closest to Fagaras) but i
 sh("A*: Termination, Admissibility, Consistency","A*: الإنهاء والقبول والاتساق")+tr("astar")+
 bi(ul(["<b>When to stop?</b> Only when the goal is <b>dequeued</b>, not when it is enqueued.","<b>Why admissible?</b> Slide example: S-A 1, A-G 3, S-G 5; h(S)=7, h(A)=6, h(G)=0. The true cost A→G is 3 but h(A)=6 overestimates. f(A)=1+6=7 loses to f(G)=5, so A* returns the bad direct goal (5) instead of S-A-G (4). Inadmissible (pessimistic) heuristics trap good plans on the fringe.","<b>Why consistent?</b> Slide example: S-A 1, S-B 1, A-C 1, B-C 2, C-G 3 with h: S2, A4, B1, C1, G0. h(A)−h(C)=3 > cost(A→C)=1, so h is inconsistent: graph search closes C via B first (g=3) and misses the cheaper C via A (g=2), returning cost 6 instead of 5.","UCS expands equally in all directions; A* expands mainly toward the goal while hedging its bets to stay optimal. Heuristic design is key: often use <b>relaxed problems</b>."]),ul(["<b>متى نتوقف؟</b> فقط عندما يُسحب الهدف <b>من الطابور</b> وليس عند إضافته.","<b>لماذا مقبول؟</b> مثال السلايد: S-A 1، A-G 3، S-G 5؛ h(S)=7، h(A)=6، h(G)=0. التكلفة الحقيقية A←G هي 3 لكن h(A)=6 مبالغ فيها. f(A)=1+6=7 تخسر أمام f(G)=5 فيعيد A* الهدف المباشر السيئ (5) بدل S-A-G (4). الهيوريستك غير المقبول (المتشائم) يحبس الخطط الجيدة في الحافة.","<b>لماذا متسق؟</b> مثال السلايد: S-A 1، S-B 1، A-C 1، B-C 2، C-G 3 مع h: S2، A4، B1، C1، G0. h(A)−h(C)=3 > cost(A→C)=1 فالهيوريستك غير متسق: يغلق graph search العقدة C عبر B أولًا (g=3) ويفوّت C الأرخص عبر A (g=2) فيعيد تكلفة 6 بدل 5.","UCS يتوسع بالتساوي في كل الاتجاهات، وA* يتوسع نحو الهدف مع تحوّط للحفاظ على الأمثلية. تصميم الهيوريستك هو المفتاح: غالبًا نستخدم <b>مشكلات مخففة</b>."]))+mq("Slide 78: why does A* return the wrong goal here?","سلايد 78: لماذا تعيد A* الهدف الخطأ هنا؟",["h(A)=6 overestimates the real cost 3, so h is not admissible","A* is never optimal","g(n) was computed wrongly"],0,"f(A)=1+6=7 loses to f(G)=5, so the cheaper path S→A→G (4) stays on the fringe. Estimates must be less than or equal to actual costs.","f(A)=1+6=7 تخسر أمام f(G)=5 فيبقى المسار الأرخص S→A→G (4) في الـ fringe. يجب أن تكون التقديرات أقل من أو تساوي التكاليف الفعلية.")+mq("When should A* terminate? (slide 77)","متى يجب أن تتوقف A*؟ (سلايد 77)",["When the goal is dequeued","When the goal is enqueued","When f stops changing"],0,"Stopping when a goal is enqueued can return a worse path; only a dequeued goal has the lowest f.","التوقف عند إدخال الهدف قد يعيد مساراً أسوأ؛ فقط الهدف المسحوب له أقل f.")
 )]);
+S.push(["cons","Consistency of Heuristics","اتساق الهيوريستك",sec("cons","Admissible and Consistent Heuristics","الهيوريستك المقبول والمتسق",
+L("This is the last big idea of the chapter. A* is only guaranteed to find the cheapest path if its heuristic h(n) is well behaved. Admissibility is needed for A* tree search; consistency is needed for A* graph search (with a closed list).","هذه آخر فكرة كبيرة في الشابتر. A* لا تضمن أرخص مسار إلا إذا كانت h(n) سليمة. المقبولية (Admissibility) مطلوبة لـ A* tree search، والاتساق (Consistency) مطلوب لـ A* graph search (مع قائمة Close).")+
+sh("Slide 82 – The idea: Admissibility","سلايد 82 – الفكرة: المقبولية")+
+bi(ul(["<b>Inadmissible (pessimistic)</b> heuristics break optimality by trapping good plans on the fringe.","<b>Admissible (optimistic)</b> heuristics slow down bad plans but never outweigh true costs.","<b>Admissible:</b> 0 ≤ h(n) ≤ h*(n), where h*(n) is the TRUE cheapest cost from n to the goal.","Slide 78: if the estimate of the good goal is larger than the real cost of the bad goal, A* returns the bad goal."]),ul(["الهيوريستك <b>غير المقبول (متشائم)</b> يكسر الأمثلية لأنه يحبس الخطط الجيدة في الحافة.","الهيوريستك <b>المقبول (متفائل)</b> يبطّئ الخطط السيئة لكنه لا يتجاوز التكلفة الحقيقية.","<b>مقبول:</b> 0 ≤ h(n) ≤ h*(n) حيث h*(n) هي التكلفة الحقيقية الأرخص من n إلى الهدف.","سلايد 78: إذا كان تقدير الهدف الجيد أكبر من التكلفة الحقيقية للهدف السيئ فإن A* ترجع الهدف السيئ."]))+
+sh("Slide 83 – A* graph search gone wrong","سلايد 83 – A* graph search تذهب خطأ")+
+bi(ul(["With a closed list, the first time a node is expanded it is never reopened.","A node can be reached first by an expensive path and expanded; the cheaper path found later is thrown away.","The heuristic can be admissible and still cause this. We need something stronger: consistency."]),ul(["مع قائمة Close لا نعيد فتح العقدة بعد توسيعها أول مرة.","قد نصل لعقدة أولًا بمسار غالٍ ونوسّعها، ثم يُهمل المسار الأرخص الذي يظهر لاحقًا.","قد تكون h مقبولة ويحدث هذا رغم ذلك. نحتاج شرطًا أقوى: الاتساق."]))+
+sh("Slide 84 – Consistency of Heuristics","سلايد 84 – اتساق الهيوريستك")+
+bi(ul(["<b>Admissibility</b> (one node): h(A) ≤ actual cost from A to G.","<b>Consistency</b> (one arc): h(A) − h(C) ≤ cost(A→C), the same as h(A) ≤ cost(A→C) + h(C).","Meaning: going one step can lower the estimate by at most the cost of that step (the triangle inequality).","Consequence 1: f(n) = g(n) + h(n) never decreases along a path.","Consequence 2: A* graph search is optimal.","Consistent ⇒ admissible (with h(goal) = 0), but admissible does NOT imply consistent."]),ul(["<b>المقبولية</b> (عقدة واحدة): h(A) ≤ التكلفة الحقيقية من A إلى G.","<b>الاتساق</b> (قوس واحد): h(A) − h(C) ≤ cost(A→C)، أي h(A) ≤ cost(A→C) + h(C).","المعنى: الخطوة الواحدة تخفّض التقدير بمقدار لا يزيد على تكلفتها (متباينة المثلث).","النتيجة 1: f(n) = g(n) + h(n) لا تتناقص أبدًا على امتداد المسار.","النتيجة 2: A* graph search مثالية.","المتسق ⇒ مقبول (مع h(الهدف) = 0)، لكن المقبول لا يعني أنه متسق."]))+
+ex("Why f never decreases: f(C) = g(A) + c + h(C) ≥ g(A) + h(A) = f(A), because consistency says h(A) ≤ c + h(C).","لماذا f لا تتناقص: f(C) = g(A) + c + h(C) ≥ g(A) + h(A) = f(A) لأن الاتساق يعني h(A) ≤ c + h(C).")+
+sh("How to check it by hand","طريقة الحساب بخط اليد")+
+ul([L("<b>Step 1 – h*:</b> compute the true cost to the goal for every node (work backwards from the goal).","<b>1 – h*:</b> احسب التكلفة الحقيقية إلى الهدف لكل عقدة (من الهدف للخلف)."),
+L("<b>Step 2 – Admissible?</b> check h(n) ≤ h*(n) for every node.","<b>2 – مقبول؟</b> تحقق من h(n) ≤ h*(n) لكل عقدة."),
+L("<b>Step 3 – Consistent?</b> for every arc n→n' compute h(n) − h(n') and compare it with cost(n→n'). One failing arc is enough to say NOT consistent.","<b>3 – متسق؟</b> لكل قوس n→n' احسب h(n) − h(n') وقارنها مع cost(n→n'). يكفي قوس واحد فاشل لنقول غير متسق."),
+L("<b>Step 4 – Run A*:</b> expand the smallest f = g + h; stop when the goal is DEQUEUED (slide 77).","<b>4 – شغّل A*:</b> وسّع الأصغر f = g + h وتوقف عندما تُسحب عقدة الهدف (سلايد 77).")])+
+sh("Interactive checker","المدقق التفاعلي")+
+L("Pick a graph, edit any h value, and watch the admissible and consistent checks update. Then run A* with and without a closed list.","اختر رسمًا وعدّل أي قيمة h وشاهد فحص المقبولية والاتساق يتحدث. ثم شغّل A* مع قائمة Close وبدونها.")+
+"<div id='cons-w'></div>"+
+sh("Practice: is this arc consistent?","تدرّب: هل هذا القوس متسق؟")+"<div id='cons-p'></div>"+
+sh("Slide 85 – Summary","سلايد 85 – الخلاصة")+
+bi(ul(["A* uses backward costs g(n) and estimates of forward costs h(n).","A* is optimal with admissible (tree search) / consistent (graph search) heuristics.","Heuristic design is key: often use relaxed problems."]),ul(["A* تستخدم التكلفة الخلفية g(n) وتقدير التكلفة الأمامية h(n).","A* مثالية مع هيوريستك مقبول (tree search) / متسق (graph search).","تصميم الهيوريستك هو المفتاح: غالبًا نستخدم المسائل المخففة (relaxed problems)."]))+
+sh("Test yourself","اختبر نفسك")+
+mq("Consistency requires, for every arc n→n', that…","الاتساق يتطلب لكل قوس n→n' أن…",["h(n) ≤ cost(n→n') + h(n')","h(n) ≥ h(n')","h(n) = g(n)","h(n') ≤ h(n)"],0,"This is h(n) − h(n') ≤ cost: the estimate can drop by at most the step cost.","أي h(n) − h(n') ≤ التكلفة: التقدير ينخفض بمقدار لا يتجاوز تكلفة الخطوة.")+
+mq("h(A) = 4, h(C) = 1 and cost(A→C) = 1. Is the arc consistent?","h(A)=4 وh(C)=1 وcost(A→C)=1. هل القوس متسق؟",["Yes, 4 ≥ 1","No, 4 − 1 = 3 is bigger than 1","Yes, h(C) is small","Cannot tell"],1,"3 > 1, so the arc breaks consistency (slide 83/84).","3 > 1 فالقوس يكسر الاتساق (سلايد 83/84).")+
+mq("Which statement is true?","أي عبارة صحيحة؟",["Admissible ⇒ consistent","Consistent ⇒ admissible","They are always equal","Neither implies anything"],1,"A consistent heuristic with h(goal) = 0 is admissible, but not the other way round.","الهيوريستك المتسق مع h(الهدف)=0 مقبول، والعكس غير صحيح.")+
+mq("What does consistency guarantee along any path?","ماذا يضمن الاتساق على أي مسار؟",["g(n) decreases","f(n) = g(n) + h(n) never decreases","h(n) increases","The path is the shortest in edges"],1,"This is why a node expanded first is already reached by its cheapest path.","لذلك العقدة التي تُوسَّع أولًا تكون قد وُصلت بأرخص مسار.")+
+mq("Which A* version needs consistency to stay optimal?","أي نسخة A* تحتاج الاتساق لتبقى مثالية؟",["Tree search","Graph search with a closed list","Both only if h = 0","Neither"],1,"Tree search only needs admissibility.","الـ tree search تحتاج المقبولية فقط.")
+)]);
+S.push(["ex","Solved Exercises","تمارين محلولة",sec("ex","Solved Exercises: Method, Table, Answer","تمارين محلولة: الطريقة والجدول والجواب",
+L("Every exercise from the lecture notes is loaded in the Algorithm Lab. Solve it on paper first using the table Iteration | Found | Open | Close, then press a button to watch the lab build the same table step by step and compare.","كل تمارين الملخص محمّلة في المختبر. حلّها أولًا بالجدول Iteration | Found | Open | Close ثم اضغط الزر لتشاهد المختبر يبني نفس الجدول خطوة بخطوة وقارن.")+
+sh("How to solve by hand","طريقة الحل بخط اليد")+
+ul([L("<b>BFS</b>: Open is a FIFO queue. Take the first node (Found), add its new children to the END of Open, add it to Close.","<b>BFS</b>: Open طابور FIFO. نأخذ أول عقدة (Found) ونضيف أبناءها الجدد لنهاية Open ونضعها في Close."),
+L("<b>DFS</b>: Open is a LIFO stack. New children go to the FRONT (left-to-right order kept).","<b>DFS</b>: Open مكدس LIFO. الأبناء الجدد في المقدمة (بترتيب اليسار لليمين)."),
+L("<b>UCS</b>: keep pairs [path, g]. Always expand the smallest g; test the goal when it is popped.","<b>UCS</b>: نحتفظ بأزواج [المسار, g]. نوسّع الأصغر g دائمًا ونختبر الهدف عند سحبه."),
+L("<b>IDS</b>: run DFS with limit L = 0, 1, 2, … restarting from the root until the goal appears.","<b>IDS</b>: نشغّل DFS بحد L = 0,1,2,… من الجذر حتى يظهر الهدف."),
+L("<b>Greedy</b>: f(n) = h(n). <b>A*</b>: f(n) = g(n) + h(n). Report the REAL cost g of the final path, not f.","<b>Greedy</b>: f(n)=h(n). <b>A*</b>: f(n)=g(n)+h(n). نعرض التكلفة الحقيقية g للمسار وليس f.")])+
+sh("Answers from the notes","الأجوبة من الملخص")+
+tbl([["Exercise","التمرين"],["Algorithm","الخوارزمية"],["Path","المسار"],["Cost","التكلفة"]],[
+[["Ex.1","Ex.1"],["BFS","BFS"],["S A C F G","S A C F G"],["9","9"]],
+[["Ex.1","Ex.1"],["DFS","DFS"],["S A C D F G","S A C D F G"],["10","10"]],
+[["Ex.1","Ex.1"],["UCS","UCS"],["S A C J G","S A C J G"],["6","6"]],
+[["Ex.2","Ex.2"],["BFS","BFS"],["S C G","S C G"],["9","9"]],
+[["Ex.2","Ex.2"],["DFS","DFS"],["S A D G","S A D G"],["10","10"]],
+[["Ex.2","Ex.2"],["UCS","UCS"],["S B F G","S B F G"],["7","7"]],
+[["Ex.2","Ex.2"],["IDS","IDS"],["S C G","S C G"],["9","9"]],
+[["Quiz 1","Quiz 1"],["BFS / DFS","BFS / DFS"],["S A Z","S A Z"],["9","9"]],
+[["Greedy example","Greedy example"],["Greedy","Greedy"],["A E G F","A E G F"],["15","15"]],
+[["A→J (10 nodes)","A→J (10 nodes)"],["Greedy","Greedy"],["A F H I J","A F H I J"],["15","15"]],
+[["A→J (10 nodes)","A→J (10 nodes)"],["A*","A*"],["A F G I J","A F G I J"],["10","10"]],
+[["Quiz 2","Quiz 2"],["Greedy","Greedy"],["A D E J K","A D E J K"],["10.4","10.4"]],
+[["Quiz 2","Quiz 2"],["A*","A*"],["A B F I K","A B F I K"],["9.6","9.6"]]])+
+sh("Open in the lab","افتح في المختبر")+
+"<div class='grid'>"+[["ex1","Exercise 1",["bfs","dfs","ucs","ids"]],["ex2","Exercise 2",["bfs","dfs","ucs","ids","bidi"]],["q1","Quiz 1",["bfs","dfs"]],["gb1","Greedy example",["greedy","astar"]],["aj1","A→J line graph",["greedy","astar"]],["aj2","A→J 10 nodes",["greedy","astar"]],["q2","Quiz 2",["greedy","astar"]]].map(function(x){return "<div class='c'><h3>"+x[1]+"</h3>"+x[2].map(function(a){return "<button class='tx' data-g='"+x[0]+"' data-a='"+a+"'>▶ "+({bfs:'BFS',dfs:'DFS',ucs:'UCS',ids:'IDS',bidi:'Bi-Dir',greedy:'Greedy',astar:'A*'})[a]+"</button>"}).join(" ")+"</div>"}).join("")+"</div>"+
+sh("Check yourself","اختبر نفسك")+
+mq("Exercise 2: which path does BFS return from S to G?","تمرين 2: ما المسار الذي يعيده BFS من S إلى G؟",["S A D G","S C G","S B F G","S A E G"],1,"G is first reached from C, the shallowest goal. Cost 9, but UCS finds the cheaper S B F G (7).","G تُبلغ أولًا عبر C (الأقل عمقًا) بتكلفة 9، بينما UCS يجد S B F G بتكلفة 7.")+
+mq("Exercise 1: why does DFS return cost 10 while UCS returns 6?","تمرين 1: لماذا DFS تكلفته 10 و UCS تكلفته 6؟",["DFS looks at costs too","DFS goes deep and ignores edge costs","UCS ignores costs","Both are optimal"],1,"DFS follows the left-most branch; only UCS orders by g(n).","DFS ينزل في الفرع الأيسر ولا يهتم بالتكلفة؛ فقط UCS يرتب حسب g(n).")+
+mq("A→J (10 nodes): why does A* beat Greedy?","A→J (10 عقد): لماذا تتفوق A* على الجشع؟",["A* uses only h(n)","A* adds the real cost g(n) to h(n)","Greedy uses a stack","A* skips the goal test"],1,"Greedy (f=h) cost 15; A* (f=g+h) found cost 10.","الجشع (f=h) تكلفته 15؛ و A* (f=g+h) وجدت 10.")
+)]);
 S.push(["lab","⚡ Algorithm Lab","⚡ مختبر الخوارزميات",sec("lab","Algorithm Lab: Watch Every Algorithm Run","مختبر الخوارزميات: شاهد كل خوارزمية وهي تعمل","<div id='labroot'></div>")]);
 var F=[["State space","فضاء الحالات","All states reachable from the initial state.","كل الحالات الممكن الوصول إليها من الحالة الابتدائية."],
 ["Fringe (Open)","الحافة (Open)","Nodes generated but not yet expanded.","عقد وُلدت ولم تُوسَّع بعد."],
@@ -393,6 +470,30 @@ var F=[["State space","فضاء الحالات","All states reachable from the i
 ["Iterative Deepening","التعميق التكراري","DFS repeated with limit L = 0, 1, 2...; complete; space O(bd).","DFS مكرر بحد L = 0, 1, 2...؛ مكتمل؛ مساحته O(bd)."],
 ["Bidirectional","ثنائي الاتجاه","Search from start and goal until the frontiers meet.","بحث من البداية والهدف حتى تلتقي الحافتان."],
 ["Goal test","اختبار الهدف","Checks whether a state is a goal state.","يتحقق هل الحالة هي حالة هدف."]];
+S.push(["sum","Complete & Optimal","الاكتمال والأمثلية",sec("sum","Complete, Optimal, Time and Space: Summary and How to Decide","الاكتمال والأمثلية والزمن والمساحة: ملخص وطريقة الحكم",
+tbl([["Algorithm","الخوارزمية"],["Complete?","مكتمل؟"],["Optimal?","أمثل؟"],["Time","الزمن"],["Space","المساحة"]],[
+[["BFS","BFS"],["Yes","Yes"],["Only if all step costs are equal","Only if all step costs are equal"],["O(b^d)","O(b^d)"],["O(b^d)","O(b^d)"]],
+[["DFS","DFS"],["No (infinite depth / cycles)","No (infinite depth / cycles)"],["No","No"],["O(b^m)","O(b^m)"],["O(bm)","O(bm)"]],
+[["UCS","UCS"],["Yes (costs > 0)","Yes (costs > 0)"],["Yes","Yes"],["O(b^(1+C*/ε))","O(b^(1+C*/ε))"],["O(b^(1+C*/ε))","O(b^(1+C*/ε))"]],
+[["DLS (limit l)","DLS (limit l)"],["No if l < d","No if l < d"],["No","No"],["O(b^l)","O(b^l)"],["O(bl)","O(bl)"]],
+[["IDS","IDS"],["Yes","Yes"],["Only if all step costs are equal","Only if all step costs are equal"],["O(b^d)","O(b^d)"],["O(bd)","O(bd)"]],
+[["Bidirectional","Bidirectional"],["Yes (BFS both sides)","Yes (BFS both sides)"],["Only if all step costs are equal","Only if all step costs are equal"],["O(b^(d/2))","O(b^(d/2))"],["O(b^(d/2))","O(b^(d/2))"]],
+[["Greedy best-first","Greedy best-first"],["No (can loop)","No (can loop)"],["No","No"],["O(b^m)","O(b^m)"],["O(b^m)","O(b^m)"]],
+[["A*","A*"],["Yes","Yes"],["Yes if h is admissible","Yes if h is admissible"],["Exponential","Exponential"],["O(b^d)","O(b^d)"]]])+
+L("b = branching factor, d = depth of the shallowest goal, m = maximum depth, C* = optimal cost, ε = smallest step cost.","b = معامل التفرع، d = عمق أقرب هدف، m = أقصى عمق، C* = التكلفة المثلى، ε = أصغر تكلفة خطوة.")+
+sh("How to decide Complete","كيف تحكم على الاكتمال")+
+ul([L("Ask: can the algorithm run forever (infinite depth or cycles) or cut off before the goal? If yes, it is NOT complete (DFS, DLS with l &lt; d, Greedy).","اسأل: هل ممكن تدور للأبد (عمق لانهائي أو دورات) أو تتوقف قبل الهدف؟ إذا نعم فهي غير مكتملة (DFS، DLS، الجشع)."),
+L("It is complete if it eventually checks every level (BFS, IDS) or every cost level (UCS, A*), given a finite branching factor.","مكتملة إذا فحصت كل مستوى (BFS، IDS) أو كل مستوى تكلفة (UCS، A*) مع معامل تفرع محدود.")])+
+sh("How to decide Optimal","كيف تحكم على الأمثلية")+
+ul([L("Optimal means the FIRST goal it returns has the least path cost.","الأمثل يعني أن أول هدف تعيده له أقل تكلفة مسار."),
+L("BFS and IDS return the shallowest goal, so they are optimal only when every step costs the same.","BFS وIDS تعيدان أقرب هدف عمقًا، فهما مثاليتان فقط عند تساوي تكلفة الخطوات."),
+L("UCS orders by g(n), so the first goal popped is the cheapest. A* does the same with f = g + h, which needs h to be admissible (never over-estimates).","UCS يرتب حسب g(n) فأول هدف يُسحب هو الأرخص. وA* تفعل ذلك بـ f=g+h بشرط أن h مقبولة (لا تبالغ بالتقدير)."),
+L("DFS and Greedy follow the first promising branch and ignore the real cost, so they are not optimal.","DFS والجشع يتبعان أول فرع واعد ويتجاهلان التكلفة الحقيقية، فهما غير مثاليين.")])+
+sh("How to compute Time and Space","كيف تحسب الزمن والمساحة")+
+ex("Time = number of nodes generated. BFS to depth d: 1 + b + b² + … + b^d = O(b^d). Space: BFS keeps the whole frontier, so also O(b^d). DFS keeps one path plus its siblings: about b·m nodes = O(bm). IDS repeats shallow levels but the last level dominates, so time stays O(b^d) with space O(bd). With b = 10 and d = 5: BFS generates 111,111 nodes, IDS generates 123,456 (only about 11% more) but stores about 50.","الزمن = عدد العقد المولّدة. BFS حتى العمق d: 1 + b + b² + … + b^d = O(b^d). المساحة: BFS يحفظ الحافة كلها O(b^d). DFS يحفظ مسارًا واحدًا مع إخوته: حوالي b·m. IDS يكرر المستويات العليا لكن المستوى الأخير يهيمن فيبقى الزمن O(b^d) والمساحة O(bd). مع b=10 وd=5: BFS يولّد 111,111 عقدة وIDS يولّد 123,456 (أكثر بحوالي 11% فقط) ويخزّن حوالي 50.")+
+mq("Which algorithm is complete, optimal for any positive step costs, and ordered by g(n)?","أي خوارزمية مكتملة وأمثل مع أي تكاليف موجبة ومرتبة حسب g(n)؟",["BFS","DFS","UCS","Greedy"],2,"UCS always pops the cheapest path first.","UCS يسحب دائمًا أرخص مسار أولًا.")+
+mq("Why is DFS space only O(bm)?","لماذا مساحة DFS فقط O(bm)؟",["It stores the whole tree","It stores only the current path and its siblings","It uses a priority queue","It stores only the goal"],1,"Fully explored branches are dropped from memory.","الفروع المستكشفة بالكامل تُحذف من الذاكرة.")
+)]);
 S.push(["cards","Flashcards","بطاقات",sec("cards","Flashcards","بطاقات المراجعة",L("Tap a card to flip it.","اضغط على البطاقة لقلبها.")+"<div class='grid' id='fcs'></div>")]);
 S.push(["quiz","Quiz","اختبار",sec("quiz","Test Yourself","اختبر نفسك","<div id='qs'></div><div id='score'></div><p style='text-align:center'><button class='rb' id='rs'>Retry | إعادة الاختبار</button></p>")]);
 var Q=[["Which queue gives Breadth-First Search?",["FIFO queue","LIFO stack","Priority queue by g(n)","Priority queue by h(n)"],0,"FIFO: new successors go to the end.","FIFO: الأبناء الجدد في النهاية."],
@@ -414,7 +515,7 @@ var Q=[["Which queue gives Breadth-First Search?",["FIFO queue","LIFO stack","Pr
 ["UCS behaves exactly like BFS when…",["all edges have the same cost","the graph is a tree","the goal is at depth 1","L is unlimited"],0,"UCS is an extension of BFS to weighted graphs.","UCS امتداد لـ BFS للرسوم الموزونة."],
 ["Bidirectional search time complexity:",["O(b^d)","O(b^(d/2))","O(bd)","O(b^m)"],1,"Two searches of depth d/2 meet in the middle.","بحثان بعمق d/2 يلتقيان في المنتصف."]];
 var QA=["أي طابور يعطي البحث بالعرض BFS؟","الـ fringe في DFS هو…","UCS توسّع دائماً العقدة ذات أصغر…","أي خوارزمية كاملة ومثالية على الرسوم الموزونة؟","BFS مثالية فقط عندما…","تعقيد الذاكرة لـ DFS:","التعميق التكراري يجمع…","كل عقدة في شجرة البحث تقابل…","كم حالة عالم لعالم المكنسة بمربعين؟","الـ fringe (القائمة المفتوحة) تحوي عقداً…","تستخدم Greedy best-first الدالة f(n) =","تستخدم A* الدالة f(n) =","يجب أن تتوقف A* عندما يكون الهدف…","الهيوريستك المقبول (admissible)…","البحث Greedy best-first هو…","أي مما يلي ليس من مكونات عقدة شجرة البحث الأربعة؟","UCS تتصرف تماماً مثل BFS عندما…","التعقيد الزمني للبحث ثنائي الاتجاه:"];
-document.getElementById("nav").innerHTML="<a class='home' href='index.html'>🏠 "+L("Home","الرئيسية")+"</a>"+S.map(function(s){return "<a href='#"+s[0]+"'>"+L(s[1],s[2])+"</a>"}).join("")+"<div class='tg' role='group' aria-label='Language'><button class='on' data-l=''>AR + EN</button><button data-l='ar'>عربي</button><button data-l='en'>EN</button></div>";
+document.getElementById("nav").innerHTML="<a class='home' href='index.html'>🏠 "+L("Home","الرئيسية")+"</a>"+S.map(function(s){return "<a href='#"+s[0]+"'>"+L(s[1],s[2])+"</a>"}).join("")+"";
 document.getElementById("app").innerHTML=S.map(function(s){return s[3]}).join("");
 
 document.querySelectorAll("#app section").forEach(function(sec){if(sec.id=="lab"||sec.id=="map")return;var kids=Array.prototype.slice.call(sec.children),groups=[],grp=null;kids.shift();
@@ -447,7 +548,14 @@ i51:{n:['Slides 51–52 – IDS tree, goal H','سلايد 51–52 – شجرة I
 ,h1:{n:['Slide 76 – UCS vs Greedy vs A*','سلايد 76 – UCS مقابل الجشع مقابل A*'],vb:[480,210],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[40,110,6],a:[150,110,5],b:[150,40,6],c:[270,40,7],d:[310,110,2],e:[230,180,1],G:[430,110,0]},edges:[['S','a',1],['a','b',1],['b','c',1],['a','d',3],['a','e',8],['e','d',1],['d','G',2]]},
 a77:{n:['Slide 77 – when should A* stop?','سلايد 77 – متى تتوقف A*؟'],vb:[420,220],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[50,110,3],A:[190,50,2],B:[190,170,1],G:[350,110,0]},edges:[['S','A',2],['S','B',2],['A','G',2],['B','G',3]]},
 a78:{n:['Slide 78 – inadmissible h (h(A)=6)','سلايد 78 – هيوريستك غير مقبول (h(A)=6)'],vb:[420,220],dir:1,hh:1,start:'S',goal:'G',nodes:{S:[50,110,7],A:[190,50,6],G:[350,110,0]},edges:[['S','A',1],['A','G',3],['S','G',5]]},
-ro:{n:['Romania map (slides 12, 70–73) – Arad to Bucharest, h = straight-line distance','خريطة رومانيا (سلايد 12 و70–73) – من Arad إلى Bucharest، h = المسافة المستقيمة'],vb:[700,430],hh:1,sort:1,start:'Ar',goal:'Bu',leg:'Ar Arad · Bu Bucharest · Cr Craiova · Dr Drobeta · Ef Eforie · Fa Fagaras · Gi Giurgiu · Hi Hirsova · Ia Iasi · Lu Lugoj · Me Mehadia · Ne Neamt · Or Oradea · Pi Pitesti · RV Rimnicu Vilcea · Si Sibiu · Ti Timisoara · Ur Urziceni · Va Vaslui · Ze Zerind',nodes:{Or:[140,25,380],Ze:[70,95,374],Ar:[45,170,366],Ti:[55,255,329],Lu:[130,300,244],Me:[135,350,241],Dr:[140,395,242],Cr:[300,390,160],Si:[230,150,253],RV:[260,235,193],Fa:[395,170,176],Pi:[385,285,100],Bu:[500,320,0],Gi:[500,395,77],Ur:[560,265,80],Hi:[640,315,151],Ef:[650,385,161],Va:[610,190,199],Ia:[600,110,226],Ne:[500,45,234]},edges:[['Ar','Ze',75],['Ar','Si',140],['Ar','Ti',118],['Ze','Or',71],['Or','Si',151],['Ti','Lu',111],['Lu','Me',70],['Me','Dr',75],['Dr','Cr',120],['Cr','RV',146],['Cr','Pi',138],['Si','RV',80],['Si','Fa',99],['RV','Pi',97],['Fa','Bu',211],['Pi','Bu',101],['Bu','Gi',90],['Bu','Ur',85],['Ur','Hi',98],['Hi','Ef',86],['Ur','Va',142],['Va','Ia',92],['Ia','Ne',87]]}
+ro:{n:['Romania map (slides 12, 70–73) – Arad to Bucharest, h = straight-line distance','خريطة رومانيا (سلايد 12 و70–73) – من Arad إلى Bucharest، h = المسافة المستقيمة'],vb:[700,430],hh:1,sort:1,start:'Ar',goal:'Bu',leg:'Ar Arad · Bu Bucharest · Cr Craiova · Dr Drobeta · Ef Eforie · Fa Fagaras · Gi Giurgiu · Hi Hirsova · Ia Iasi · Lu Lugoj · Me Mehadia · Ne Neamt · Or Oradea · Pi Pitesti · RV Rimnicu Vilcea · Si Sibiu · Ti Timisoara · Ur Urziceni · Va Vaslui · Ze Zerind',nodes:{Or:[140,25,380],Ze:[70,95,374],Ar:[45,170,366],Ti:[55,255,329],Lu:[130,300,244],Me:[135,350,241],Dr:[140,395,242],Cr:[300,390,160],Si:[230,150,253],RV:[260,235,193],Fa:[395,170,176],Pi:[385,285,100],Bu:[500,320,0],Gi:[500,395,77],Ur:[560,265,80],Hi:[640,315,151],Ef:[650,385,161],Va:[610,190,199],Ia:[600,110,226],Ne:[500,45,234]},edges:[['Ar','Ze',75],['Ar','Si',140],['Ar','Ti',118],['Ze','Or',71],['Or','Si',151],['Ti','Lu',111],['Lu','Me',70],['Me','Dr',75],['Dr','Cr',120],['Cr','RV',146],['Cr','Pi',138],['Si','RV',80],['Si','Fa',99],['RV','Pi',97],['Fa','Bu',211],['Pi','Bu',101],['Bu','Gi',90],['Bu','Ur',85],['Ur','Hi',98],['Hi','Ef',86],['Ur','Va',142],['Va','Ia',92],['Ia','Ne',87]]},
+ex1:{n:['Exercise 1 – graph S to G (notes)','تمرين 1 – رسم من S إلى G (من الملخص)'],vb:[560,260],sort:1,start:'S',goal:'G',nodes:{S:[40,130],A:[150,50],B:[150,210],C:[290,50],D:[290,210],J:[400,50],F:[400,210],G:[510,130]},edges:[['S','A',1],['S','B',2],['A','C',3],['B','C',2],['B','D',1],['C','D',3],['C','F',4],['C','J',1],['D','F',2],['J','G',1],['F','G',1]]},
+ex2:{n:['Exercise 2 – tree S to G (notes)','تمرين 2 – شجرة من S إلى G (من الملخص)'],vb:[640,330],dir:1,start:'S',goal:'G',nodes:{S:[320,25],A:[150,95],B:[320,95],C:[490,95],D:[80,170],E:[200,170],F:[320,170],G:[450,170],H:[570,170],K:[40,250],R:[360,250]},edges:[['S','A',5],['S','B',4],['S','C',3],['A','D',3],['A','E',1],['B','F',1],['C','G',6],['C','H',3],['D','K',2],['D','G',2],['E','G',3],['F','R',5],['F','G',2]]},
+q1:{n:['Quiz 1 – tree S to Z (notes)','كويز 1 – شجرة من S إلى Z (من الملخص)'],vb:[640,330],dir:1,start:'S',goal:'Z',nodes:{S:[320,25],A:[90,95],B:[230,95],C:[370,95],D:[520,95],E:[30,190],Z:[120,190],F:[230,190],G:[330,190],H:[410,190],I:[500,190],J:[590,190],K:[60,270],L:[170,270],M:[470,270],N:[590,270]},edges:[['S','A',5],['S','B',1],['S','C',4],['S','D',3],['A','Z',4],['A','E',3],['B','F',2],['C','G',4],['C','H',3],['D','I',3],['D','J',4],['F','Z',2],['I','M',3],['I','Z',1],['J','N',3],['Z','K',5],['Z','L',2]]},
+gb1:{n:['Greedy example A to F (notes)','مثال الجشع من A إلى F (من الملخص)'],vb:[520,250],hh:1,start:'A',goal:'F',nodes:{A:[50,210,28],B:[60,50,30],C:[160,130,56],D:[260,50,60],E:[260,210,44],G:[400,130,36],F:[480,60,0]},edges:[['A','B',4],['A','C',3],['A','E',7],['B','D',5],['B','C',6],['C','D',11],['C','E',8],['D','E',2],['D','G',10],['D','F',2],['E','G',5],['G','F',3]]},
+aj1:{n:['Greedy vs A*: A to J, line graph (notes)','الجشع مقابل A*: من A إلى J (من الملخص)'],vb:[560,260],hh:1,start:'A',goal:'J',nodes:{A:[40,60,null],C:[190,60,8],E:[340,60,4],F:[490,60,8],B:[40,200,9],D:[190,200,4],J:[490,200,0]},edges:[['A','C',3],['C','E',4],['E','F',6],['F','J',8],['A','B',4],['B','D',6],['D','J',4]]},
+aj2:{n:['Greedy vs A*: A to J, 10 nodes (notes)','الجشع مقابل A*: من A إلى J – 10 عقد (من الملخص)'],vb:[560,330],hh:1,start:'A',goal:'J',nodes:{A:[250,30,10],F:[420,30,6],G:[330,90,5],H:[510,110,3],B:[60,130,8],D:[200,130,7],I:[400,170,1],C:[130,210,5],E:[270,260,3],J:[400,300,0]},edges:[['A','F',3],['A','B',6],['B','D',2],['B','C',3],['C','D',1],['D','E',8],['C','E',5],['E','I',5],['E','J',5],['F','G',1],['F','H',7],['G','I',3],['H','I',2],['I','J',3]]},
+q2:{n:['Quiz 2 – A to K, straight-line h (notes)','كويز 2 – من A إلى K (من الملخص)'],vb:[560,370],hh:1,start:'A',goal:'K',nodes:{A:[250,30,8.0],B:[90,80,7.3],C:[420,80,7.6],D:[250,110,6.0],E:[360,190,5.4],F:[140,210,4.1],G:[300,215,4.1],H:[60,300,2.8],I:[230,290,2.0],J:[450,290,2.2],K:[260,350,0]},edges:[['A','B',2.2],['A','C',3.2],['A','D',2.0],['B','F',3.2],['C','E',2.2],['D','E',2.2],['E','G',1.4],['E','J',4.0],['F','H',2.2],['F','I',2.2],['G','I',2.2],['H','K',2.8],['I','K',2.0],['J','K',2.2]]}
 };
 var ALGS=['bfs','dfs','ucs','dls','ids','bidi','greedy','astar'];
 var TAB={bfs:'BFS',dfs:'DFS',ucs:'UCS',dls:'DLS',ids:'IDS',bidi:'Bidirectional',greedy:'Greedy',astar:'A*'};
@@ -666,7 +774,7 @@ count("n-s",secs.length);count("n-f",F.length);count("n-q",Q.length);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.04});
 secs.forEach(function(s){s.classList.add("rv");io.observe(s)});
 var links={};document.querySelectorAll("nav a[href^='#']").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
-var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove("active")});var a=links[e.target.id];if(a){a.classList.add("active");var n=document.getElementById("nav");n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2-(document.dir=="rtl"?0:0),behavior:"smooth"})}}})},{rootMargin:"-30% 0px -60% 0px"});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove("active")});var a=links[e.target.id];if(a){a.classList.add("active");var n=document.getElementById("nav");if(matchMedia("(min-width:1000px)").matches)n.scrollTo({top:a.offsetTop-n.clientHeight/2+a.clientHeight/2,behavior:"smooth"});else n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2-(document.dir=="rtl"?0:0),behavior:"smooth"})}}})},{rootMargin:"-30% 0px -60% 0px"});
 secs.forEach(function(s){spy.observe(s)});
 document.addEventListener("mousemove",function(e){var c=e.target.closest&&e.target.closest(".c");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
 var cv=document.getElementById("bg"),cx=cv.getContext("2d"),N=[],P=[],M={x:-999,y:-999},W,H;
@@ -683,5 +791,61 @@ requestAnimationFrame(f)}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f();
 })();
 </script>
+<script>
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".tx");if(!b)return;var g=document.getElementById("lab-g");g.value=b.dataset.g;g.dispatchEvent(new Event("change"));window.labGo(b.dataset.a)});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".c,.lcard");document.querySelectorAll(".c[data-t],.lcard[data-t]").forEach(function(x){if(x!==c){x.style.transform="";x.removeAttribute("data-t")}});if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.dataset.t=1;c.style.transform="perspective(700px) rotateX("+(-y*7)+"deg) rotateY("+(x*9)+"deg) translateZ(6px)"});
+</script>
+<script>
+(function(){
+var root=document.getElementById("cons-w");if(!root)return;
+var D={
+s83:{n:"Slide 83 – A* graph search gone wrong",dir:1,S:"S",G:"G",w:440,h:230,P:{S:[50,115],A:[190,40],B:[190,190],C:[310,115],G:[410,115]},h:{S:2,A:4,B:1,C:1,G:0},E:[["S","A",1],["S","B",1],["A","C",1],["B","C",2],["C","G",3]]},
+s78:{n:"Slide 78 – inadmissible h(A) = 6",dir:1,S:"S",G:"G",w:420,h:220,P:{S:[50,110],A:[200,45],G:[370,110]},h:{S:7,A:6,G:0},E:[["S","A",1],["A","G",3],["S","G",5]]},
+s76:{n:"Slide 76 – UCS vs Greedy vs A*",dir:1,S:"S",G:"G",w:480,h:220,P:{S:[40,110],a:[150,110],b:[150,40],c:[270,40],d:[310,110],e:[230,180],G:[430,110]},h:{S:6,a:5,b:6,c:7,d:2,e:1,G:0},E:[["S","a",1],["a","b",1],["b","c",1],["a","d",3],["a","e",8],["e","d",1],["d","G",2]]},
+q2:{n:"Quiz 2 – straight-line distances (undirected)",dir:0,S:"A",G:"K",w:560,h:370,P:{A:[250,30],B:[90,80],C:[420,80],D:[250,110],E:[360,190],F:[140,210],G:[300,215],H:[60,300],I:[230,290],J:[450,290],K:[260,350]},h:{A:8,B:7.3,C:7.6,D:6,E:5.4,F:4.1,G:4.1,H:2.8,I:2,J:2.2,K:0},E:[["A","B",2.2],["A","C",3.2],["A","D",2],["B","F",3.2],["C","E",2.2],["D","E",2.2],["E","G",1.4],["E","J",4],["F","H",2.2],["F","I",2.2],["G","I",2.2],["H","K",2.8],["I","K",2],["J","K",2.2]]}};
+var key="s83",H={},$=function(i){return document.getElementById(i)},fm=function(x){return Math.round(x*100)/100};
+function adj(g,rev){var a={};for(var k in g.P)a[k]=[];g.E.forEach(function(e){var u=e[0],v=e[1],c=e[2];if(rev){a[v].push([u,c]);if(!g.dir)a[u].push([v,c])}else{a[u].push([v,c]);if(!g.dir)a[v].push([u,c])}});return a}
+function hstar(g){var a=adj(g,1),d={},dn={},k;for(k in g.P)d[k]=1e9;d[g.G]=0;for(;;){var u=null;for(k in d)if(!dn[k]&&(u===null||d[k]<d[u]))u=k;if(u===null||d[u]>=1e9)break;dn[u]=1;a[u].forEach(function(e){if(d[u]+e[1]<d[e[0]])d[e[0]]=fm(d[u]+e[1])})}return d}
+function arcs(g){var r=[];g.E.forEach(function(e){r.push([e[0],e[1],e[2]]);if(!g.dir)r.push([e[1],e[0],e[2]])});return r}
+function astar(g,tree){var a=adj(g,0),op=[{k:g.S,g:0,p:g.S}],cl={},rows=[],it=0,res=null;
+while(op.length&&it<40){op.sort(function(x,y){return x.g+H[x.k]-y.g-H[y.k]});var n=op.shift();it++;var f=fm(n.g+H[n.k]);
+if(!tree&&cl[n.k]){rows.push([it,n.p,n.g,H[n.k],f,"✗ already closed: ignored|✗ مغلقة مسبقًا: تُهمل"]);continue}
+cl[n.k]=1;if(n.k===g.G){rows.push([it,n.p,n.g,H[n.k],f,"✔ goal dequeued: stop|✔ سُحب الهدف: نتوقف"]);res=n;break}
+a[n.k].forEach(function(e){if(tree||!cl[e[0]])op.push({k:e[0],g:fm(n.g+e[1]),p:n.p+e[0]})});
+rows.push([it,n.p,n.g,H[n.k],f,op.map(function(x){return x.p+":"+fm(x.g+H[x.k])}).join(", ")])}
+return{rows:rows,res:res}}
+function ok(b){return b?"<span class='okc'>✔</span>":"<span class='bad'>✘</span>"}
+function draw(){var g=D[key],N={};for(var k in g.P)N[k]=[g.P[k][0],g.P[k][1],"h="+H[k]];$("cons-svg").innerHTML=gr(g.w,g.h,N,g.E.map(function(e){return[e[0],e[1],e[2]]}),[])}
+function check(){var g=D[key],hs=hstar(g),ad=true,co=true,k;
+for(k in g.P){var o=H[k]<=hs[k]+1e-9||hs[k]>=1e9;ad=ad&&o;$("ad-"+k).innerHTML=ok(o)}
+var rows=arcs(g).map(function(a,i){var d=fm(H[a[0]]-H[a[1]]),o=d<=a[2]+1e-9;co=co&&o;return "<tr><td>"+a[0]+" → "+a[1]+"</td><td>"+a[2]+"</td><td>"+H[a[0]]+" − "+H[a[1]]+" = "+d+"</td><td>"+ok(o)+" "+(o?"≤":">")+" "+a[2]+"</td></tr>"}).join("");
+$("cons-arcs").innerHTML=rows;
+var oc=hs[g.S];
+$("cons-vd").innerHTML=L("Admissible: ","مقبول: ")+ok(ad)+" &nbsp; "+L("Consistent: ","متسق: ")+ok(co)+" &nbsp; "+L("Optimal cost S→G = ","التكلفة المثلى = ")+oc+"<br>"+
+(co?L("Every arc passes, so A* graph search is optimal here.","كل الأقواس تنجح فـ A* graph search مثالية هنا."):ad?L("Admissible but NOT consistent: A* tree search is still optimal, but A* graph search can fail.","مقبول لكن غير متسق: A* tree search تبقى مثالية، أما A* graph search فقد تفشل."):L("NOT admissible: even A* tree search can return a non-optimal path.","غير مقبول: حتى A* tree search قد ترجع مسارًا غير أمثل."));
+draw();$("cons-tr").innerHTML=""}
+function build(){var g=D[key],hs=hstar(g),opts=Object.keys(D).map(function(k){return "<option value='"+k+"'"+(k==key?" selected":"")+">"+D[k].n+"</option>"}).join("");
+H={};for(var k in g.h)H[k]=g.h[k];
+root.innerHTML="<div class='lrow'><label>"+L("Graph","الرسم")+" <select id='cons-g'>"+opts+"</select></label></div>"+
+"<div class='lcard'><div id='cons-svg'></div></div>"+
+"<p class='cq'>"+(g.dir?L("Arcs are directed from the first node to the second.","الأقواس موجهة من العقدة الأولى إلى الثانية."):L("Arcs can be used in both directions.","الأقواس تُستخدم بالاتجاهين."))+"</p>"+
+"<div class='wrap'><table><tr><th>"+L("Node","العقدة")+"</th><th>h(n)</th><th>h*(n)</th><th>h ≤ h* ?</th></tr>"+Object.keys(g.P).map(function(k){return "<tr><td>"+k+"</td><td><input class='hn' type='number' step='0.1' min='0' data-k='"+k+"' value='"+H[k]+"'></td><td>"+(hs[k]>=1e9?"∞":hs[k])+"</td><td id='ad-"+k+"'></td></tr>"}).join("")+"</table></div>"+
+"<div class='wrap'><table><tr><th>"+L("Arc","القوس")+"</th><th>cost</th><th>h(n) − h(n')</th><th>"+L("≤ cost ?","≤ التكلفة ؟")+"</th></tr><tbody id='cons-arcs'></tbody></table></div>"+
+"<div class='vd' id='cons-vd'></div>"+
+"<p><button class='tx' id='cons-g1'>▶ "+L("A* graph search (closed list)","A* graph search (مع Close)")+"</button><button class='tx' id='cons-t1'>▶ "+L("A* tree search (no closed list)","A* tree search (بدون Close)")+"</button></p><div id='cons-tr'></div>";
+$("cons-g").onchange=function(){key=this.value;build()};
+root.querySelectorAll(".hn").forEach(function(i){i.oninput=function(){var v=parseFloat(i.value);H[i.dataset.k]=isNaN(v)?0:v;check()}});
+$("cons-g1").onclick=function(){run(0)};$("cons-t1").onclick=function(){run(1)};check()}
+function run(tree){var g=D[key],r=astar(g,tree),hs=hstar(g),oc=hs[g.S];
+var t="<div class='wrap'><table><tr><th>#</th><th>"+L("Popped path","المسار المسحوب")+"</th><th>g</th><th>h</th><th>f=g+h</th><th>"+L("Open after / note","Open بعدها / ملاحظة")+"</th></tr>"+r.rows.map(function(x){var n=x[5],q=n.indexOf("|")>0?L(n.split("|")[0],n.split("|")[1]):n;return "<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td><td>"+x[3]+"</td><td>"+x[4]+"</td><td class='cq'>"+q+"</td></tr>"}).join("")+"</table></div>";
+var m;if(!r.res)m=L("No goal found within 40 expansions.","لم يُوجد الهدف خلال 40 توسيعة.");else{var c=r.res.g,good=Math.abs(c-oc)<1e-9;m=L("Result: ","النتيجة: ")+r.res.p+" , cost "+c+" &nbsp; "+(good?"<span class='okc'>"+L("optimal","أمثل")+"</span>":"<span class='bad'>"+L("NOT optimal; the best cost is "+oc,"غير أمثل؛ أفضل تكلفة "+oc)+"</span>")}
+$("cons-tr").innerHTML=t+"<div class='vd'>"+m+"</div>"}
+build();
+var P=$("cons-p");if(P){var q;function np(){var c=1+Math.floor(Math.random()*4),a=Math.floor(Math.random()*9),b=Math.floor(Math.random()*9),yes=a-b<=c;q=yes;
+P.innerHTML="<div class='q'><p>"+L("Arc n→n' costs "+c+", h(n) = "+a+", h(n') = "+b+". Is the arc consistent?","القوس n→n' تكلفته "+c+"، وh(n) = "+a+"، وh(n') = "+b+". هل هو متسق؟")+"</p><button class='pb' data-v='1'>"+L("Consistent","متسق")+"</button><button class='pb' data-v='0'>"+L("Not consistent","غير متسق")+"</button><div class='cq' id='pf' style='margin-top:8px'></div><p><button class='tx' id='pn'>"+L("New arc","قوس جديد")+"</button></p></div>";
+var d=a-b;P.querySelectorAll(".pb").forEach(function(x){x.onclick=function(){var r=(x.dataset.v=="1")==yes;$("pf").innerHTML=(r?"<span class='okc'>✔ ":"<span class='bad'>✘ ")+"</span>h(n) − h(n') = "+a+" − "+b+" = "+d+(yes?" ≤ ":" > ")+c;P.querySelectorAll(".pb").forEach(function(y){y.disabled=true})}});$("pn").onclick=np}np()}
+})();
+</script>
+<footer class="ft">By Alaa Herz</footer>
 </body>
 </html>

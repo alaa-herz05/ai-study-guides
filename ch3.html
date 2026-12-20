@@ -245,6 +245,25 @@ input.hn{width:70px;background:#000;color:var(--tx);border:1px solid var(--or);b
 .lctl button.rb{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;font-weight:800;border:0;text-shadow:none;opacity:1}
 .lctl button.rb:hover:not(:disabled){background:linear-gradient(90deg,#f5d76e,#fff0a8);color:#000}
 .lctl button.rb:disabled{opacity:.75}
+
+.agent{position:relative;height:350px;margin:0 auto 6px;perspective:1100px;display:flex;justify-content:center}
+.astage{position:relative;width:330px;height:300px;margin-top:8px;transform-style:preserve-3d;animation:asw 8s ease-in-out infinite alternate}
+.bob{position:absolute;inset:0;transform-style:preserve-3d;animation:bob 3.2s ease-in-out infinite}
+.hero .al{position:absolute;inset:0;width:100%;height:100%;max-width:none;animation:none;filter:none;transform-style:flat}
+.hero .a0{transform:translateZ(0);filter:drop-shadow(0 18px 14px #000)}.hero .a1{transform:translateZ(30px)}.hero .a2{transform:translateZ(62px);filter:drop-shadow(0 0 8px #d4af37)}
+.pu{animation:pu 1.8s ease-in-out infinite}
+.orb{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;animation:ob 20s linear infinite}
+.orb span{position:absolute;left:0;top:0;transform:rotateY(var(--a)) translateZ(var(--r,300px));transform-style:preserve-3d}
+.orb i{position:absolute;left:-30px;top:-14px;width:60px;text-align:center;font:700 14px "Chakra Petch",sans-serif;font-style:normal;color:#000;background:linear-gradient(90deg,#d4af37,#f5d76e);border-radius:14px;padding:2px 0;box-shadow:0 4px 0 #4a3d12,0 0 14px #d4af3788;backface-visibility:hidden}
+.pad{position:absolute;bottom:0;left:50%;width:300px;height:70px;transform:translateX(-50%);transform-style:preserve-3d}
+.pad i{position:absolute;left:50%;top:50%;border:2px solid #d4af37;border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);box-shadow:0 0 16px #d4af3799,inset 0 0 16px #d4af3755}
+.pad i:nth-child(1){width:290px;height:290px}.pad i:nth-child(2){width:210px;height:210px;border-color:#b8941f}.pad i:nth-child(3){width:130px;height:130px;background:radial-gradient(#f5d76e88,#d4af3711 70%);border-color:#f5d76e}
+@keyframes asw{from{transform:rotateY(-18deg)}to{transform:rotateY(18deg)}}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes pu{50%{opacity:.45}}
+@keyframes ob{to{transform:rotateY(360deg)}}@keyframes fc{from{transform:rotateY(calc(var(--a)*-1))}to{transform:rotateY(calc(var(--a)*-1 - 360deg))}}
+.hero{overflow:hidden}
+@media(max-width:700px){.agent{height:300px;transform:scale(.8);margin-bottom:-30px;--r:170px}}
+@media(prefers-reduced-motion:reduce){.astage,.bob,.orb,.pu{animation:none!important}.astage{transform:rotateY(-10deg)}}
 </style>
 </head>
 <body>
@@ -253,11 +272,30 @@ input.hn{width:70px;background:#000;color:var(--tx);border:1px solid var(--or);b
 <nav id="nav"></nav>
 <main>
 <header class="hero">
-<svg viewBox="0 0 560 150" role="img" aria-label="Search tree">
-<g stroke="#b8941f" stroke-width="1.4"><path d="M280 20L160 70M280 20L400 70M160 70L90 125M160 70L230 125M400 70L330 125M400 70L470 125"/></g>
-<g fill="#d4af37"><circle cx="280" cy="20" r="11"/><circle cx="160" cy="70" r="9"/><circle class="pl" cx="400" cy="70" r="9"/><circle cx="90" cy="125" r="8"/><circle cx="230" cy="125" r="8"/><circle class="pl" cx="330" cy="125" r="8"/><circle cx="470" cy="125" r="11"/></g>
-<text x="305" y="25" font-size="12">S</text><text x="495" y="130" font-size="12">G</text>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d76e"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#7a6212"/></linearGradient><linearGradient id="gm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe89a"/><stop offset="1" stop-color="#a8861c"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#f5d76e"/><stop offset="1" stop-color="#b8941f"/></linearGradient></defs></svg><div class="agent" aria-hidden="true"><div class="orb"><span style="--a:0deg"><i>BFS</i></span><span style="--a:60deg"><i>DFS</i></span><span style="--a:120deg"><i>UCS</i></span><span style="--a:180deg"><i>IDS</i></span><span style="--a:240deg"><i>Greedy</i></span><span style="--a:300deg"><i>A*</i></span></div><div class="astage"><div class="bob"><svg class="al a0" viewBox="0 0 400 360" aria-hidden="true"><g stroke="#3a300c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="160" y="290" width="80" height="22" rx="8" fill="url(#gm2)"/><rect x="168" y="316" width="64" height="24" rx="8" fill="url(#gm2)"/>
+<path d="M114 222 L98 270 L70 220" fill="none" stroke-width="30"/><path d="M114 222 L98 270 L70 220" fill="none" stroke="url(#gm2)" stroke-width="22"/>
+<path d="M286 222 L302 270 L332 220" fill="none" stroke-width="30"/><path d="M286 222 L302 270 L332 220" fill="none" stroke="url(#gm2)" stroke-width="22"/>
+<path d="M138 168 Q200 148 262 168 L272 268 Q200 298 128 268 Z" fill="url(#gm)"/>
+<path d="M150 236 Q200 262 250 236 L246 262 Q200 282 154 262 Z" fill="#b8941f"/>
+<rect x="184" y="138" width="32" height="32" fill="#8a7020"/><path d="M166 160 Q200 146 234 160 L228 174 Q200 164 172 174 Z" fill="url(#gm2)"/>
+<path d="M96 190 Q112 150 150 168 L146 236 Q112 244 94 222 Z" fill="url(#gm2)"/><path d="M304 190 Q288 150 250 168 L254 236 Q288 244 306 222 Z" fill="url(#gm2)"/>
+<circle cx="70" cy="218" r="15" fill="url(#gm2)"/><circle cx="332" cy="218" r="15" fill="url(#gm2)"/>
+<circle cx="200" cy="215" r="24" fill="#3a300c" stroke="#f5d76e"/><path d="M184 218 H196 V206 H208 V222 H218" fill="none" stroke="#f5d76e" stroke-width="2"/></g>
+<g fill="#fff0aa"><circle cx="184" cy="218" r="2.6"/><circle cx="218" cy="222" r="2.6"/><circle cx="208" cy="206" r="2.6"/></g></svg><svg class="al a1" viewBox="0 0 400 360" aria-hidden="true"><g stroke="#3a300c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="M188 62 L184 26 M200 60 L206 20" fill="none" stroke="#f5d76e" stroke-width="3"/>
+<path d="M148 112 C146 54 254 54 252 112 L252 128 Q200 148 148 128 Z" fill="url(#gm)"/>
+<path d="M130 104 h22 v34 h-22 q-6 -17 0 -34z" fill="url(#gm2)"/>
+<path d="M164 130 Q200 146 240 130 L236 146 Q200 158 168 146 Z" fill="url(#gm2)"/>
+<ellipse cx="224" cy="108" rx="24" ry="28" fill="#fff6c8"/></g>
+<circle cx="231" cy="110" r="11" fill="#d4af37" stroke="#3a300c" stroke-width="2"/><circle cx="231" cy="110" r="4" fill="#fff"/>
+<path d="M164 88 Q200 64 236 84" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+<circle class="pu" cx="206" cy="18" r="5" fill="#fff0aa"/></svg><svg class="al a2" viewBox="0 0 400 360" aria-hidden="true">
+<g class="pu" stroke="#fff0aa" stroke-width="2" stroke-linecap="round"><path d="M8 126 H48 M28 104 V148 M14 108 L42 144 M42 108 L14 144"/></g>
+<g stroke="#3a300c" stroke-width="2.5" stroke-linejoin="round"><polygon points="62,118 92,144 82,188 42,188 32,144" fill="url(#gg)"/><path d="M62 118 L62 188 M32 144 L82 188 M92 144 L42 188" fill="none" stroke-width="1.5" stroke="#8a7020"/></g>
+<g stroke="#d4af37" stroke-width="2"><path d="M346 120 L322 152 M346 120 L370 152 M322 152 L308 184 M322 152 L336 184 M370 152 L358 184 M370 152 L384 184"/></g>
+<g fill="#d4af37" stroke="#3a300c" stroke-width="2"><circle cx="346" cy="120" r="8"/><circle cx="322" cy="152" r="6.5"/><circle cx="370" cy="152" r="6.5"/><circle cx="308" cy="184" r="5.5"/><circle cx="336" cy="184" r="5.5"/><circle cx="358" cy="184" r="5.5"/><circle class="pu" cx="384" cy="184" r="7" fill="#fff0aa"/></g>
+<text x="341" y="124" font-size="10" font-weight="700" fill="#3a300c">S</text><text x="380" y="188" font-size="10" font-weight="700" fill="#3a300c">G</text></svg></div></div><div class="pad"><i></i><i></i><i></i></div></div>
 <h1>Solving Problems by Searching</h1>
 <div class="tick" aria-hidden="true"><span class="on">Initial State · Actions · Goal Test</span><span>BFS · DFS · UCS · DLS · IDS · Bi-Dir</span><span>Heuristics · Best-First · A*</span><span>Search like an agent</span></div>
 <p><b>دليل الدراسة الشامل: الفصل الثالث</b><br><span lang="en">Slides-only study guide: Foundations, Uninformed Search (midterm scope, up to slide 56) and Informed Search, with an interactive algorithm lab and quizzes.</span><span lang="ar">دليل مبني على السلايدات فقط: الأساسيات، والبحث الأعمى (مادة الميدتيرم حتى سلايد 56)، والبحث المستنير، مع مختبر خوارزميات تفاعلي وأسئلة.</span></p>

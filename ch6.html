@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Chapter 6 – Machine Learning: Study Guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#000;--panel:#111116;--line:#2a2515;--or:#d4af37;--ord:#b8941f;--tx:#ece6d3;--mut:#9a927c;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.8 Cairo,Tahoma,sans-serif}
+h1,h2,h3{font-family:"Chakra Petch",Cairo,sans-serif;line-height:1.3;margin:0 0 .5em}
+h1{font-size:clamp(34px,7vw,64px)}h2{font-size:clamp(24px,4vw,34px);color:var(--or)}h3{font-size:20px}
+main{max-width:1000px;margin:auto;padding:0 18px 60px}
+section{padding:38px 0 10px;border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:#000e;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;gap:8px;overflow-x:auto;align-items:center}
+nav a,.tg button{white-space:nowrap;color:var(--tx);text-decoration:none;font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:20px;background:none;cursor:pointer;font-family:inherit}
+nav a:hover,.tg button.on{background:var(--or);color:#000;border-color:var(--or)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.tg{margin-inline-start:auto;display:flex;gap:6px}
+.hero{padding:50px 0 30px;text-align:center}
+.hero p{color:var(--mut);max-width:60ch;margin:8px auto}
+.hero svg{width:100%;max-width:560px;height:auto}
+.bi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.bi>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.bi [lang=en]{direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif;font-weight:500;font-size:15.5px;line-height:1.7}
+.bi [lang=ar]{border-inline-start:3px solid var(--or)}
+body.en .bi{grid-template-columns:1fr}body.en [lang=ar].x,body.en .bi>[lang=ar]{display:none}
+body.ar .bi{grid-template-columns:1fr}body.ar .bi>[lang=en]{display:none}
+.bi p{margin:0 0 .5em}.bi ul{margin:0;padding-inline-start:20px}
+b,.k{color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.6}
+.c i{font-style:normal;font-size:28px;display:block}.c h3{font-size:16px;margin:2px 0;color:var(--or)}
+.c small{display:block;color:var(--mut);direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif}
+.ex{border:1px dashed var(--or);border-radius:10px;padding:10px 16px;margin:14px 0;background:#d4af370d}
+.ex:before{content:"مثال / Example";color:var(--or);font-weight:800;display:block}
+.warn{border:1px solid var(--ord);border-radius:10px;padding:10px 16px;margin:14px 0;background:#b8941f1a}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+.wrap{overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}th{background:var(--ord);color:#000}td:first-child{color:var(--or);font-weight:600}
+svg text{font-family:"Chakra Petch",Cairo,sans-serif;fill:var(--tx)}
+.quad{width:100%;max-width:640px;display:block;margin:10px auto}
+.tl{list-style:none;padding:0;margin:14px 0;border-inline-start:2px solid var(--ord)}
+.tl li{padding:2px 18px 10px;position:relative}.tl li:before{content:"";position:absolute;inset-inline-start:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.tl b{font-family:"Chakra Petch",sans-serif;direction:ltr;unicode-bidi:isolate}
+.fc{perspective:900px;min-height:130px;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:center}
+.fc>span{display:flex;align-items:center;justify-content:center;min-height:130px;padding:12px;border-radius:10px;border:1px solid var(--or);background:var(--panel);transition:transform .4s,background .3s}
+.fc.f>span{background:var(--ord);color:#000;transform:rotateY(180deg)}.fc.f>span>em{transform:rotateY(180deg)}
+.fc em{font-style:normal;font-size:15px;line-height:1.6}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.q p{margin:0 0 8px;direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif}
+.q button{display:block;width:100%;direction:ltr;text-align:left;margin:6px 0;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#000;color:var(--tx);font:500 15px "Chakra Petch",sans-serif;cursor:pointer}
+.q button:hover:not(:disabled){border-color:var(--or)}
+.q button.ok{background:#1f6b2e;border-color:#4ade80;color:#fff}.q button.no{background:#7a1a12;border-color:#f87171;color:#fff}
+.q .fb{display:none;color:var(--mut);margin-top:8px;font-size:15px}.q.d .fb{display:block}
+#score{position:sticky;bottom:10px;margin:18px auto 0;width:max-content;background:var(--or);color:#000;font-weight:800;padding:6px 20px;border-radius:20px}
+.rb{background:var(--or);color:#000;border:0;border-radius:8px;padding:8px 20px;font:800 16px Cairo;cursor:pointer}
+@media(max-width:700px){.bi{grid-template-columns:1fr}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.pl{animation:p 2.4s infinite}@keyframes p{50%{opacity:.25}}}
+
+body.en [lang=ar]{display:none}body.ar [lang=en]{display:none}
+.c span,td span,th span,.ex span,.warn span,h2 span,h3 span,li>span,.hero p span{display:block}
+.c span[lang=en],td span[lang=en]{direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif;font-size:14px;color:var(--mut)}
+.c h3 span[lang=en],h2 span[lang=en],h3 span[lang=en]{color:var(--or);font-family:"Chakra Petch",sans-serif;direction:ltr}
+.c h3 span[lang=en]{font-size:15px}h2 span[lang=en]{font-size:.7em;color:var(--mut)}
+.c ul,td ul{margin:4px 0;padding-inline-start:18px}.c span[lang=en] ul{padding-inline-start:0;padding-left:18px}
+td span[lang=en]{margin-bottom:4px}.tl li span[lang=en]{direction:ltr;text-align:left;font-size:14px;color:var(--mut)}
+.hero p span[lang=en]{direction:ltr;color:var(--mut)}
+nav a span{display:inline}nav a span+span:before{content:" | "}body.en nav a span+span:before,body.ar nav a span+span:before{content:""}
+.fc em span{display:block}
+nav a.home{background:var(--or);color:#000;border-color:var(--or);font-weight:700}
+
+.st td,.st th{direction:ltr;text-align:left;font-family:'Chakra Petch',monospace;font-size:14px}
+.st td:first-child{color:var(--or)}
+.res{display:flex;gap:10px;flex-wrap:wrap;direction:ltr;margin:10px 0}
+.res span{border:1px solid var(--or);border-radius:8px;padding:2px 12px;background:#d4af3714;font-family:'Chakra Petch',sans-serif;font-size:14px}
+u{text-decoration-color:var(--or);text-underline-offset:3px}
+
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,#d4af37,#f5d76e)}
+h1{background:linear-gradient(90deg,#d4af37,#f5d76e,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+.hero{max-width:900px;margin:26px auto 10px;padding:34px 22px;border:1px solid #d4af37;border-radius:20px;background:radial-gradient(ellipse at top,rgba(212,175,55,.18),rgba(10,10,14,.9) 70%);box-shadow:0 0 40px rgba(212,175,55,.15)}
+.hero svg circle{filter:drop-shadow(0 0 6px #d4af37)}
+
+nav{background:rgba(7,7,10,.88)}
+section{border:1px solid var(--line);border-inline-start:4px solid var(--or);border-radius:18px;background:rgba(14,14,19,.93);padding:26px 22px 14px;margin:26px 0;box-shadow:0 0 24px rgba(212,175,55,.05)}
+h2{background:linear-gradient(90deg,#d4af37,#f5d76e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 span[lang=en]{-webkit-text-fill-color:var(--mut)}
+.bi>div,.c,.q{transition:.2s}.bi>div:hover,.c:hover{border-color:rgba(212,175,55,.6);background:#16161c}
+.c:hover{transform:translateY(-3px)}
+.fc>span{box-shadow:0 0 14px rgba(212,175,55,.12)}.fc:hover>span{box-shadow:0 0 22px rgba(212,175,55,.35)}
+.fc.f>span{background:linear-gradient(135deg,#d4af37,#f5d76e)}
+#score{background:linear-gradient(90deg,#d4af37,#f5d76e);box-shadow:0 0 20px rgba(212,175,55,.4)}
+.rb{background:linear-gradient(90deg,#d4af37,#f5d76e)}
+
+body{overflow-x:hidden}
+#bg{width:100%;height:100%}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(245,215,110,.12) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s infinite}
+h1{background-size:200% 100%;animation:flow 5s linear infinite;direction:ltr}
+.tick{height:34px;position:relative;font:700 19px "Chakra Petch",sans-serif;color:#f5d76e;direction:ltr;margin:0 0 8px}
+.tick span{position:absolute;inset:0;opacity:0;transform:translateY(12px);transition:.5s;display:block;text-align:center}
+.tick span.on{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 4px;max-width:560px}
+.stats div{text-align:center;background:rgba(17,17,22,.88);border:1px solid var(--line);border-radius:16px;padding:10px 6px;transition:.25s}
+.stats div:hover{border-color:var(--or);transform:translateY(-3px)}
+.stats b{display:block;font:700 clamp(24px,5vw,34px) "Chakra Petch",sans-serif;color:#f5d76e;line-height:1.2;direction:ltr}
+.stats small{color:var(--mut);font-size:13.5px}
+.stats small span{display:block}
+section.rv{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s}
+section.rv.show{opacity:1;translate:0 0}
+nav a{transition:.2s}
+nav a.active{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;border-color:var(--or);font-weight:700}
+.c{--mx:50%;--my:50%;position:relative;overflow:hidden}
+.c:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(200px circle at var(--mx) var(--my),rgba(212,175,55,.2),transparent 60%);opacity:0;transition:.25s}
+.c:hover:before{opacity:1}
+.q.d{animation:pop .4s}
+.up{position:fixed;bottom:18px;inset-inline-start:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--or);background:rgba(17,17,22,.9);color:#f5d76e;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.up.on{opacity:1;pointer-events:auto}.up:hover{background:var(--or);color:#000}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes sheen{60%,100%{transform:translateX(120%)}}
+@keyframes pop{50%{transform:scale(1.015)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}section.rv{opacity:1;translate:0 0}}
+
+/* ===== Algorithm Lab ===== */
+nav a[href='#lab']{border-color:var(--or);color:#f5d76e;font-weight:700}
+.try{margin:0 0 14px;padding:4px 16px;border:1px solid var(--or);border-radius:20px;background:rgba(212,175,55,.1);color:#f5d76e;font:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.try span{display:inline!important}.try:hover{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000}
+#labroot{margin-top:6px}
+#labroot span[lang=en]{direction:ltr;text-align:left;display:block}#labroot span[lang=ar]{display:block}
+#labroot button span,#labroot label span{display:inline!important}
+body:not(.ar):not(.en) #labroot label span[lang=ar]:before{content:' / '}
+#labroot label{display:inline-flex;align-items:center;gap:6px}
+.ic b{display:block;line-height:1.5}.ic small{line-height:1.4}.ic b span{margin:2px 0}
+.lts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lt{padding:6px 16px;border:1px solid var(--line);border-radius:20px;background:#111116;color:var(--tx);font:700 14px "Chakra Petch",sans-serif;cursor:pointer;transition:.2s}
+.lt:hover{border-color:var(--or)}.lt.on{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;border-color:var(--or);box-shadow:0 0 14px rgba(212,175,55,.35)}
+.lrow{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0 12px;font-size:14px;color:var(--mut)}
+.lrow select{max-width:100%;background:#111116;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:5px 8px;font:inherit}
+.lrow input[type=range]{accent-color:#d4af37;vertical-align:middle}
+.linfo{display:grid;grid-template-columns:1.2fr 2fr;gap:14px;background:#111116;border:1px solid var(--line);border-inline-start:4px solid var(--or);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ih h3{margin:0 0 4px;color:#f5d76e;font:700 22px "Chakra Petch",sans-serif;direction:ltr;text-align:start}.ih p{margin:0;font-size:14.5px;color:var(--mut)}
+.ics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.ic{background:#0b0b10;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.ic small{display:block;color:var(--mut);font-size:12px}.ic b{font-size:13.5px;color:#f5d76e;font-weight:600}
+.lgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.lcard{background:#111116;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.lcard h4{margin:6px 0 4px;color:var(--or);font-size:14px}
+#lab-svg{width:100%;height:auto;display:block;max-height:420px}
+.ed{stroke:#6b5a22;stroke-width:1.8;transition:.25s}.ed.on{stroke:#d4af37;stroke-width:3}.ed.path{stroke:#f5d76e;stroke-width:5;filter:drop-shadow(0 0 4px #f5d76e)}
+.ew{fill:#9a927c;font-size:11px;font-family:"Chakra Petch",sans-serif}
+.nd circle{fill:#0b0b10;stroke:#d4af37;stroke-width:1.6;transition:.3s}
+.nl{fill:#ece6d3;font:700 13px "Chakra Petch",sans-serif;text-anchor:middle}.nh{fill:#f5d76e;font:11px "Chakra Petch",sans-serif;text-anchor:middle}
+.nd.start circle{stroke-width:3}.nd.goal circle{stroke:#4ade80;stroke-width:3}
+.nd.open circle{stroke:#f5d76e;stroke-width:3.5;stroke-dasharray:4 3}
+.nd.closed circle{fill:#6b5a22}.nd.openB circle{stroke:#5eead4;stroke-width:3.5;stroke-dasharray:4 3}.nd.closedB circle{fill:#134e4a}
+.nd.cur circle{fill:#f5d76e;filter:drop-shadow(0 0 9px #f5d76e)}.nd.cur .nl,.nd.path .nl{fill:#000}
+.nd.path circle{fill:#d4af37;filter:drop-shadow(0 0 6px #f5d76e)}
+.nd.gen circle{animation:blink .7s 2}
+@keyframes blink{50%{stroke-width:7;stroke:#fff}}
+.chips{min-height:36px;direction:ltr}.chip{display:inline-block;direction:ltr;border:1px solid var(--line);border-radius:8px;padding:0 10px;margin:3px;font:600 14px "Chakra Petch",sans-serif;background:#0b0b10}
+.chip i{font-style:normal;color:var(--mut);margin-inline-start:6px;font-size:11.5px}.chip.nx{border-color:#f5d76e;background:rgba(212,175,55,.18);color:#f5d76e}
+.chips.dim .chip{color:var(--mut)}.chips.teal .chip{border-color:#134e4a;color:#5eead4}.mut{color:var(--mut)}
+.lctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.lctl button{width:46px;height:42px;border:1px solid var(--or);border-radius:12px;background:#111116;color:#f5d76e;font-size:16px;cursor:pointer;transition:.2s}
+.lctl button:hover:not(:disabled){background:var(--or);color:#000}.lctl button:disabled{opacity:.35;cursor:default}
+.lctl button.main{width:64px;background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;font-weight:700}
+#lab-step{margin-inline-start:auto;color:var(--mut);font:600 14px "Chakra Petch",sans-serif;direction:ltr}
+.lmsg{min-height:64px;background:rgba(212,175,55,.08);border:1px solid var(--or);border-radius:12px;padding:12px 16px;font-size:16px}
+.lres{display:none;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#111116}
+.lres.show{display:flex}.ri small{display:block;color:var(--mut);font-size:12px;line-height:1.4}.ri b{display:block;color:#f5d76e;direction:ltr;text-align:start;font-weight:600}.ri.ok b,.ri.bad b{color:inherit}.ri b span{display:block}.lres span{direction:ltr}.ok{color:#4ade80;font-weight:700}.bad{color:#f87171;font-weight:700}
+.lcmp{margin-top:16px}.lcmp .wrap{overflow-x:auto;margin-top:10px}
+@media(max-width:760px){.lgrid,.linfo{grid-template-columns:minmax(0,1fr)}.lrow label{max-width:100%;min-width:0;flex-wrap:wrap}.lrow label:first-child{flex:1 1 100%}.lrow select{min-width:0;width:100%}.lt{padding:5px 12px}.ics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#labroot,#labroot *{min-width:0}
+.lcard,.linfo,.lmsg,.lres{max-width:100%}.lres.show{flex-wrap:wrap}
+.bt{display:none;margin:6px 0 0;padding:3px 14px;border:1px solid var(--or);border-radius:20px;background:rgba(212,175,55,.1);color:#f5d76e;font:inherit;font-size:13px;cursor:pointer}.bt:hover{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000}
+body.en .bt,body.ar .bt{display:inline-block}body.en .sa [lang=ar],body.ar .sa [lang=en]{display:revert!important}
+.mq{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0}.mq:before{content:"✍️ Check yourself | اختبر نفسك";color:var(--or);font-weight:800;display:block}
+.mq .mo{display:block;width:100%;direction:ltr;text-align:left;margin:6px 0;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#000;color:var(--tx);font:500 15px "Chakra Petch",sans-serif;cursor:pointer}.mq .mo:hover:not(:disabled){border-color:var(--or)}
+.mo.ok{background:#1f6b2e!important;border-color:#4ade80!important;color:#fff}.mo.no{background:#7a1a12!important;border-color:#f87171!important;color:#fff}.mq .mf{display:none}.mq.d .mf{display:block}
+.sl{font:600 12px "Chakra Petch",sans-serif;margin-inline-start:12px;padding:2px 10px;border:1px solid var(--or);border-radius:20px;color:#f5d76e;vertical-align:middle;white-space:nowrap}
+.br{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 20px 14px;margin:16px 0}.bh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bh h3{margin:12px 0}.br .bi>.bt{display:none!important}.br .mq .bi{margin:6px 0}
+.pc{margin:10px 0;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#000}.pc small{color:var(--or);font-weight:800}.pc pre{margin:6px 0 0;overflow-x:auto;direction:ltr;text-align:left;font:13.5px/1.6 "Chakra Petch",monospace;color:#f5d76e}.lbl{font-size:12.5px;color:var(--mut);direction:ltr;text-align:left}
+
+/* ===== Challenge bar fix ===== */
+.lctl .rb,.lctl .bt{width:auto;height:auto;min-height:38px;padding:6px 18px;border-radius:12px;white-space:normal;line-height:1.4;font-size:15px;flex:0 0 auto}
+.lctl .rb{color:#000;border:0}
+.lctl .rb span{display:inline!important}
+.lctl .bt{display:inline-block;background:rgba(212,175,55,.1);color:#f5d76e;font-size:13px}
+.lctl .bt span{display:inline!important}
+#lab-chs{flex:1 1 220px;min-width:0;display:block;line-height:1.6}
+#lab-chs span{display:block}
+.lcmp .rb{width:auto;max-width:100%;white-space:normal;line-height:1.5}
+.lcmp .rb span{display:inline!important}
+
+/* ===== Overlap fixes ===== */
+html{scroll-padding-top:90px}
+.tick{height:auto;min-height:56px;display:grid}
+.tick span{grid-area:1/1;position:relative;inset:auto;padding:0 8px;line-height:1.4}
+h2 .sl{display:inline-block;margin:6px 0 0;margin-inline-start:0}
+.ew,.nh{paint-order:stroke;stroke:#0b0b10;stroke-width:4px;stroke-linejoin:round}
+#lab-svg .nl{pointer-events:none}
+.lrow{row-gap:10px}
+.lrow label{flex-wrap:wrap}
+.lctl{row-gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{margin:0}
+.c,.bi>div,.q,.mq,.lmsg,.linfo{overflow-wrap:anywhere}
+.bh{row-gap:6px}
+.up{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+#score{z-index:6}
+@media(max-width:760px){#lab-step{flex-basis:100%;margin-inline-start:0}.lres{gap:8px 16px}}
+
+/* ===== Table polish ===== */
+.wrap{border:1px solid var(--line);border-radius:12px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.wrap table{margin:0;min-width:520px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.wrap th,.wrap td{border:0;border-bottom:1px solid var(--line);padding:10px 14px;overflow-wrap:anywhere}
+.wrap th{font-weight:700}
+.wrap tr:last-child td{border-bottom:0}
+.wrap tr:nth-child(even) td{background:rgba(212,175,55,.04)}
+.wrap tr:hover td{background:rgba(212,175,55,.09)}
+.wrap td:first-child,.wrap th:first-child{width:26%}
+.wrap table.st{table-layout:auto}
+.wrap table.st td,.wrap table.st th{width:auto}
+</style>
+<style>
+.c,.lcard,.q,.mq,.bi>div,.ex,.warn{transform-style:preserve-3d;transition:transform .15s,box-shadow .2s;box-shadow:0 1px 0 #d4af37,0 5px 0 #4a3d12,0 16px 26px #000b}
+.c:hover,.lcard:hover{box-shadow:0 1px 0 #f5d76e,0 8px 0 #4a3d12,0 22px 34px #000c}
+button.tx,.rb,.lctl button,.lt,nav a,.tg button{box-shadow:0 4px 0 #4a3d12,0 8px 14px #0009;transition:transform .08s,box-shadow .08s}
+button.tx{background:var(--or);color:#000;border:0;border-radius:8px;padding:5px 12px;margin:3px;font:700 14px "Chakra Petch",sans-serif;cursor:pointer}
+button.tx:active,.rb:active,.lctl button:active,.lt:active{transform:translateY(4px);box-shadow:0 0 0 #4a3d12}
+h2{text-shadow:1px 1px 0 #7a6212,2px 2px 0 #5a4a14,3px 3px 0 #3a300c,4px 8px 14px #000}
+h1{text-shadow:1px 1px 0 #b8941f,2px 2px 0 #7a6212,3px 3px 0 #5a4a14,4px 4px 0 #3a300c,6px 14px 22px #000}
+.hero svg{filter:drop-shadow(0 18px 14px #000);transform-style:preserve-3d}
+@media(prefers-reduced-motion:no-preference){.hero svg{animation:sw 9s ease-in-out infinite alternate}@keyframes sw{from{transform:rotateY(-14deg) rotateX(6deg)}to{transform:rotateY(14deg) rotateX(-4deg)}}}
+.ft{text-align:center;padding:28px 12px 44px;border-top:1px solid var(--line);color:var(--or);font:700 18px "Chakra Petch",sans-serif;text-shadow:2px 2px 0 #3a300c}
+@media(min-width:1000px){nav{position:fixed;left:0;top:0;bottom:0;width:236px;flex-direction:column;align-items:stretch;gap:7px;overflow-x:hidden;overflow-y:auto;padding:18px 12px;border-bottom:0;border-right:1px solid var(--line);background:#000f}
+nav a{white-space:normal;border-radius:10px;padding:7px 14px}
+nav .tg{margin:0 0 6px;order:-1;justify-content:center}
+body{padding-left:236px}html{scroll-padding-top:20px}}
+.okc{color:#4ade80;font-weight:800}.bad{color:#f87171;font-weight:800}
+input.hn{width:70px;background:#000;color:var(--tx);border:1px solid var(--or);border-radius:6px;padding:3px 6px;font:600 14px "Chakra Petch",sans-serif}
+.vd{border:1px solid var(--or);border-radius:10px;padding:10px 16px;margin:12px 0;background:#d4af370d}
+.cq{direction:ltr;text-align:left;font-family:"Chakra Petch",sans-serif}
+.lctl button.rb{background:linear-gradient(90deg,#d4af37,#f5d76e);color:#000;font-weight:800;border:0;text-shadow:none;opacity:1}
+.lctl button.rb:hover:not(:disabled){background:linear-gradient(90deg,#f5d76e,#fff0a8);color:#000}
+.lctl button.rb:disabled{opacity:.75}
+
+.holo{position:relative;height:310px;margin:4px auto 0;perspective:900px;display:flex;justify-content:center}
+.holo:before{content:"";position:absolute;bottom:26px;left:50%;width:210px;height:250px;transform:translateX(-50%);background:linear-gradient(to top,rgba(212,175,55,.3),transparent);clip-path:polygon(18% 100%,82% 100%,100% 0,0 0)}
+.hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.h0{transform:translateZ(-45px) scale(1.05);opacity:.3;filter:blur(1.5px)}
+.h1{filter:drop-shadow(0 0 7px #d4af37)}
+.h2{transform:translateZ(45px) scale(.97);opacity:.6}
+.sb{animation:sc 3.4s linear infinite}
+.hstage{position:relative;width:230px;height:276px;transform-style:preserve-3d;animation:hsw 8s ease-in-out infinite alternate,fl 6s infinite}
+.proj{position:absolute;bottom:0;left:50%;width:260px;height:64px;transform:translateX(-50%);transform-style:preserve-3d}
+.proj i{position:absolute;left:50%;top:50%;border:2px solid rgba(212,175,55,.75);border-radius:50%;transform:translate(-50%,-50%) rotateX(72deg);box-shadow:0 0 14px rgba(212,175,55,.6),inset 0 0 14px rgba(212,175,55,.35)}
+.proj i:nth-child(1){width:250px;height:250px}.proj i:nth-child(2){width:180px;height:180px;border-style:dashed;animation:rg 9s linear infinite}.proj i:nth-child(3){width:110px;height:110px;background:radial-gradient(rgba(245,215,110,.45),transparent 70%)}
+.holo b{position:absolute;bottom:40px;width:4px;height:4px;border-radius:50%;background:#f5d76e;box-shadow:0 0 8px #f5d76e;opacity:0;animation:up 4s linear infinite}
+.holo b:nth-of-type(1){left:34%}.holo b:nth-of-type(2){left:42%;animation-delay:.7s}.holo b:nth-of-type(3){left:50%;animation-delay:1.5s}.holo b:nth-of-type(4){left:58%;animation-delay:2.2s}.holo b:nth-of-type(5){left:65%;animation-delay:3s}.holo b:nth-of-type(6){left:46%;animation-delay:3.5s}
+@keyframes hsw{from{transform:rotateY(-26deg) rotateX(3deg)}to{transform:rotateY(26deg) rotateX(-2deg)}}
+@keyframes fl{0%,90%,100%{opacity:1}92%{opacity:.72}95%{opacity:.95}97%{opacity:.8}}
+@keyframes sc{from{transform:translateY(-40px)}to{transform:translateY(380px)}}
+@keyframes rg{to{transform:translate(-50%,-50%) rotateX(72deg) rotate(360deg)}}
+@keyframes up{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-230px)}}
+@media(max-width:560px){.holo{height:270px;transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.hstage,.sb,.proj i,.holo b{animation:none!important}.hstage{transform:rotateY(-12deg)}}
+
+#map span[lang=en]{display:block;direction:ltr;text-align:left;margin-bottom:10px}#map span[lang=ar]{direction:rtl;text-align:right;margin-bottom:10px}
+
+.two .wrap,#knn-w .wrap,#pr-w .wrap,#nb1 .wrap,#nb2 .wrap{direction:ltr}.two{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))!important}
+
+.dtl td,.dtl th{padding:6px 10px;line-height:1.5;white-space:nowrap}.sv{overflow:hidden}
+
+.sv{direction:ltr}.br ol{direction:ltr;text-align:left;padding-left:26px}
+
+.br>span[lang=en],.br li>span[lang=en],.ex span[lang=en],.warn span[lang=en]{display:block;direction:ltr;text-align:left}
+.br>span[lang=ar],.br li>span[lang=ar],.ex span[lang=ar],.warn span[lang=ar]{direction:rtl;text-align:right}
+.br.sa>span[lang=en],.br.sa li>span[lang=en],.br.sa .ex span[lang=en],.br.sa .warn span[lang=en]{display:none}
+nav .gl{white-space:nowrap;cursor:pointer;color:#000;background:linear-gradient(90deg,var(--or),#f5d76e);border:0;border-radius:20px;padding:6px 14px;font:700 14px 'Chakra Petch',sans-serif;box-shadow:0 4px 0 #4a3d12,0 8px 14px #0009}
+nav .gl:active{transform:translateY(4px);box-shadow:none}
+
+.mt{direction:ltr;text-align:center;font:italic 500 19px/2.2 "Times New Roman",serif;background:rgba(212,175,55,.06);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;overflow-x:auto}
+.mt b,.mt .nb{font-style:normal;font-family:"Chakra Petch",sans-serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.85em;line-height:1.35}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0;direction:ltr}
+.ctl label{font-size:14px;color:var(--mut)}
+.ctl select,.ctl input{background:#000;color:var(--tx);border:1px solid var(--or);border-radius:8px;padding:5px 8px;font:600 14px "Chakra Petch",sans-serif;width:auto}
+.ctl input{width:86px}
+.dtl{direction:ltr}.dtl td,.dtl th{font-size:13.5px;text-align:center}
+tr.hl td{background:#10b9811f}tr.hl td:first-child{box-shadow:inset 3px 0 #10b981}
+.okc{color:#10b981;font-weight:800}.bad{color:#f43f5e;font-weight:800}
+.vd{border:1px solid var(--or);border-radius:10px;padding:10px 16px;margin:12px 0;background:rgba(212,175,55,.06);direction:ltr}
+.sv{width:100%;max-width:560px;display:block;margin:auto;background:#111116;border:1px solid var(--line);border-radius:14px}
+.pill{display:inline-block;border:1px solid var(--or);border-radius:16px;padding:2px 14px;margin:3px;cursor:pointer;background:none;color:var(--tx);font:600 14px "Chakra Petch",sans-serif;box-shadow:0 4px 0 #4a3d12}
+.pill.on{background:var(--or);color:#000}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;margin:10px 0}
+.flow span{background:#111116;border:1px solid var(--or);border-radius:12px;padding:6px 14px;box-shadow:0 4px 0 #4a3d12,0 10px 16px #0008;font:600 14px "Chakra Petch",sans-serif}
+.flow i{font-style:normal;color:var(--or)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+pre.pc{direction:ltr;text-align:left;background:#000;border:1px solid var(--line);border-radius:12px;padding:12px;font:13.5px/1.6 monospace;white-space:pre-wrap;color:#f5d76e}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav id="nav"></nav>
+<main>
+<header class="hero">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5d76e" stop-opacity=".34"/><stop offset="1" stop-color="#d4af37" stop-opacity=".05"/></linearGradient><pattern id="ln" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000"/></pattern></defs></svg><div class="holo" aria-hidden="true"><div class="hstage"><svg class="hl h0" viewBox="0 0 300 360" aria-hidden="true"><clipPath id="ch0"><path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z"/></clipPath>
+<g fill="none" stroke="#f5d76e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M96 322 L78 360 M210 338 L228 360 M58 354 Q150 322 244 354 M70 338 Q150 308 230 338" stroke-opacity=".75"/>
+<path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z" fill="url(#hg)" stroke-width="2"/>
+<g clip-path="url(#ch0)" stroke-width=".8" stroke-opacity=".3"><path d="M30 80 Q170 56 310 80"/><path d="M30 120 Q170 96 310 120"/><path d="M30 160 Q170 136 310 160"/><path d="M30 200 Q170 176 310 200"/><path d="M30 240 Q170 216 310 240"/><path d="M30 280 Q170 256 310 280"/><path d="M30 320 Q170 296 310 320"/><path d="M70 20 Q90 180 62 350"/><path d="M105 20 Q125 180 97 350"/><path d="M140 20 Q160 180 132 350"/><path d="M175 20 Q195 180 167 350"/><path d="M210 20 Q230 180 202 350"/><path d="M245 20 Q265 180 237 350"/><path d="M280 20 Q300 180 272 350"/></g>
+<path d="M150 44 C128 90 124 140 134 190 M236 64 C214 110 210 150 214 176 M190 236 C220 244 250 252 270 262 M268 274 L246 276 M120 300 C150 318 180 322 212 316" stroke-opacity=".7"/>
+<path d="M214 150 L268 138 L284 150 L284 170 L214 176 Z" fill="rgba(212,175,55,.22)" stroke-width="1.8"/><path d="M222 158 L276 148" stroke-opacity=".6"/>
+<circle cx="142" cy="196" r="52" fill="rgba(212,175,55,.16)" stroke-width="2"/><circle cx="142" cy="196" r="38" stroke-dasharray="7 5"/><circle cx="142" cy="196" r="27" stroke-width="2.4"/><circle cx="142" cy="196" r="13"/><circle cx="142" cy="196" r="6.5" fill="#fff0aa" stroke="none"/>
+<circle cx="262" cy="194" r="7"/><circle cx="262" cy="194" r="2.5" fill="#fff0aa" stroke="none"/>
+<circle cx="112" cy="66" r="2.4" fill="#f5d76e"/><circle cx="262" cy="82" r="2.4" fill="#f5d76e"/><circle cx="281" cy="176" r="2.4" fill="#f5d76e"/><circle cx="296" cy="232" r="2.4" fill="#f5d76e"/><circle cx="268" cy="300" r="2.4" fill="#f5d76e"/><circle cx="212" cy="338" r="2.4" fill="#f5d76e"/><circle cx="48" cy="222" r="2.4" fill="#f5d76e"/><circle cx="92" cy="318" r="2.4" fill="#f5d76e"/><circle cx="160" cy="36" r="2.4" fill="#f5d76e"/><circle cx="190" cy="236" r="2.4" fill="#f5d76e"/></g></svg><svg class="hl h1" viewBox="0 0 300 360" aria-hidden="true"><clipPath id="ch1"><path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z"/></clipPath>
+<g fill="none" stroke="#f5d76e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M96 322 L78 360 M210 338 L228 360 M58 354 Q150 322 244 354 M70 338 Q150 308 230 338" stroke-opacity=".75"/>
+<path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z" fill="url(#hg)" stroke-width="2"/>
+<g clip-path="url(#ch1)" stroke-width=".8" stroke-opacity=".3"><path d="M30 80 Q170 56 310 80"/><path d="M30 120 Q170 96 310 120"/><path d="M30 160 Q170 136 310 160"/><path d="M30 200 Q170 176 310 200"/><path d="M30 240 Q170 216 310 240"/><path d="M30 280 Q170 256 310 280"/><path d="M30 320 Q170 296 310 320"/><path d="M70 20 Q90 180 62 350"/><path d="M105 20 Q125 180 97 350"/><path d="M140 20 Q160 180 132 350"/><path d="M175 20 Q195 180 167 350"/><path d="M210 20 Q230 180 202 350"/><path d="M245 20 Q265 180 237 350"/><path d="M280 20 Q300 180 272 350"/></g>
+<path d="M150 44 C128 90 124 140 134 190 M236 64 C214 110 210 150 214 176 M190 236 C220 244 250 252 270 262 M268 274 L246 276 M120 300 C150 318 180 322 212 316" stroke-opacity=".7"/>
+<path d="M214 150 L268 138 L284 150 L284 170 L214 176 Z" fill="rgba(212,175,55,.22)" stroke-width="1.8"/><path d="M222 158 L276 148" stroke-opacity=".6"/>
+<circle cx="142" cy="196" r="52" fill="rgba(212,175,55,.16)" stroke-width="2"/><circle cx="142" cy="196" r="38" stroke-dasharray="7 5"/><circle cx="142" cy="196" r="27" stroke-width="2.4"/><circle cx="142" cy="196" r="13"/><circle cx="142" cy="196" r="6.5" fill="#fff0aa" stroke="none"/>
+<circle cx="262" cy="194" r="7"/><circle cx="262" cy="194" r="2.5" fill="#fff0aa" stroke="none"/>
+<circle cx="112" cy="66" r="2.4" fill="#f5d76e"/><circle cx="262" cy="82" r="2.4" fill="#f5d76e"/><circle cx="281" cy="176" r="2.4" fill="#f5d76e"/><circle cx="296" cy="232" r="2.4" fill="#f5d76e"/><circle cx="268" cy="300" r="2.4" fill="#f5d76e"/><circle cx="212" cy="338" r="2.4" fill="#f5d76e"/><circle cx="48" cy="222" r="2.4" fill="#f5d76e"/><circle cx="92" cy="318" r="2.4" fill="#f5d76e"/><circle cx="160" cy="36" r="2.4" fill="#f5d76e"/><circle cx="190" cy="236" r="2.4" fill="#f5d76e"/></g></svg><svg class="hl h2" viewBox="0 0 300 360" aria-hidden="true"><clipPath id="cfront"><path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z"/></clipPath>
+<g fill="none" stroke="#f5d76e" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M96 322 L78 360 M210 338 L228 360 M58 354 Q150 322 244 354 M70 338 Q150 308 230 338" stroke-opacity=".75"/>
+<path d="M92 318 C70 292 52 262 48 222 C42 160 62 100 112 66 C160 34 232 36 262 82 C278 106 284 142 281 176 L286 190 C290 204 292 216 296 232 C298 240 292 246 284 247 C286 256 284 266 280 272 C282 282 276 292 268 300 C262 318 236 332 212 338 Z" fill="url(#hg)" stroke-width="2"/>
+<g clip-path="url(#cfront)" stroke-width=".8" stroke-opacity=".3"><path d="M30 80 Q170 56 310 80"/><path d="M30 120 Q170 96 310 120"/><path d="M30 160 Q170 136 310 160"/><path d="M30 200 Q170 176 310 200"/><path d="M30 240 Q170 216 310 240"/><path d="M30 280 Q170 256 310 280"/><path d="M30 320 Q170 296 310 320"/><path d="M70 20 Q90 180 62 350"/><path d="M105 20 Q125 180 97 350"/><path d="M140 20 Q160 180 132 350"/><path d="M175 20 Q195 180 167 350"/><path d="M210 20 Q230 180 202 350"/><path d="M245 20 Q265 180 237 350"/><path d="M280 20 Q300 180 272 350"/></g>
+<path d="M150 44 C128 90 124 140 134 190 M236 64 C214 110 210 150 214 176 M190 236 C220 244 250 252 270 262 M268 274 L246 276 M120 300 C150 318 180 322 212 316" stroke-opacity=".7"/>
+<path d="M214 150 L268 138 L284 150 L284 170 L214 176 Z" fill="rgba(212,175,55,.22)" stroke-width="1.8"/><path d="M222 158 L276 148" stroke-opacity=".6"/>
+<circle cx="142" cy="196" r="52" fill="rgba(212,175,55,.16)" stroke-width="2"/><circle cx="142" cy="196" r="38" stroke-dasharray="7 5"/><circle cx="142" cy="196" r="27" stroke-width="2.4"/><circle cx="142" cy="196" r="13"/><circle cx="142" cy="196" r="6.5" fill="#fff0aa" stroke="none"/>
+<circle cx="262" cy="194" r="7"/><circle cx="262" cy="194" r="2.5" fill="#fff0aa" stroke="none"/>
+<circle cx="112" cy="66" r="2.4" fill="#f5d76e"/><circle cx="262" cy="82" r="2.4" fill="#f5d76e"/><circle cx="281" cy="176" r="2.4" fill="#f5d76e"/><circle cx="296" cy="232" r="2.4" fill="#f5d76e"/><circle cx="268" cy="300" r="2.4" fill="#f5d76e"/><circle cx="212" cy="338" r="2.4" fill="#f5d76e"/><circle cx="48" cy="222" r="2.4" fill="#f5d76e"/><circle cx="92" cy="318" r="2.4" fill="#f5d76e"/><circle cx="160" cy="36" r="2.4" fill="#f5d76e"/><circle cx="190" cy="236" r="2.4" fill="#f5d76e"/></g><g clip-path="url(#cfront)"><rect class="sb" x="0" y="0" width="300" height="38" fill="rgba(255,240,170,.35)"/><rect width="300" height="360" fill="url(#ln)" opacity=".5"/></g></svg></div><div class="proj"><i></i><i></i><i></i></div><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<h1>Machine Learning</h1>
+<div class="flow" style="justify-content:center"><span>Data</span><i>→</i><span>Model</span><i>→</i><span>Learn</span><i>→</i><span>Generalize</span></div>
+<div class="tick" aria-hidden="true"><span class="on">Data · Model · Learning</span><span>Supervised · Unsupervised · RL</span><span>K-Nearest Neighbor · Naïve Bayes</span><span>Generalize to unseen data</span></div>
+<p><b>Chapter 6 Study Guide</b><br><span lang="en">Learn the ideas behind machine learning, then solve KNN and Naïve Bayes problems step by step in interactive labs.</span><span lang="ar">افهم أفكار تعلّم الآلة ثم حلّ مسائل KNN و Naïve Bayes خطوة بخطوة في مختبرات تفاعلية.</span></p>
+<div class="stats"><div><b id="n-s">0</b><small><span lang="ar">قسم</span><span lang="en">Sections</span></small></div><div><b id="n-f">0</b><small><span lang="ar">بطاقة</span><span lang="en">Flashcards</span></small></div><div><b id="n-q">0</b><small><span lang="ar">سؤال</span><span lang="en">Quiz questions</span></small></div></div>
+</header>
+<div id="app"></div>
+</main>
+<script>
+function L(e,a){return "<span lang='en'>"+e+"</span><span lang='ar'>"+a+"</span>"}
+function bi(e,a){return "<div class='bi'><div lang='en'>"+e+"</div><div lang='ar'>"+a+"</div><button class='bt' onclick=\"this.parentNode.classList.toggle('sa')\">🌐 "+L("عربي","English")+"</button></div>"}
+function ul(x){return "<ul>"+x.map(function(i){return "<li>"+i+"</li>"}).join("")+"</ul>"}
+function tr(a){return "<button class='try' data-a='"+a+"'>▶ "+L("Try it live","جرّبها مباشرة")+"</button>"}
+function mq(qe,qa,o,a,fe,fa){return "<div class='mq'>"+bi("<b>"+qe+"</b>","<b>"+qa+"</b>")+o.map(function(t,j){return "<button class='mo' data-j='"+j+"' data-a='"+a+"'>"+t+"</button>"}).join("")+"<div class='mf'>"+bi(fe,fa)+"</div></div>"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".mo");if(!b)return;var q=b.parentNode;if(q.classList.contains("d"))return;q.classList.add("d");q.querySelectorAll(".mo").forEach(function(x){x.disabled=true;if(x.dataset.j==b.dataset.a)x.classList.add("ok")});if(b.dataset.j!=b.dataset.a)b.classList.add("no")});
+function sh(e,a){return "<h3>"+L(e,a)+"</h3>"}
+function ex(e,a){return "<div class='ex'>"+L(e,a)+"</div>"}
+function wn(e,a){return "<div class='warn'>⚠️ "+L(e,a)+"</div>"}
+function cards(r){return "<div class='grid'>"+r.map(function(c){return "<div class='c'><i>"+c[0]+"</i><h3>"+L(c[1],c[2])+"</h3>"+L(c[3]||"",c[4]||"")+"</div>"}).join("")+"</div>"}
+function tbl(h,r){return "<div class='wrap'><table><tr>"+h.map(function(x){return "<th>"+L(x[0],x[1])+"</th>"}).join("")+"</tr>"+r.map(function(row){return "<tr>"+row.map(function(x){return "<td>"+L(x[0],x[1])+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function st(h,r){return "<div class='wrap'><table class='st'><tr>"+h.map(function(x){return "<th>"+x+"</th>"}).join("")+"</tr>"+r.map(function(row){return "<tr>"+row.map(function(x){return "<td>"+x+"</td>"}).join("")+"</tr>"}).join("")+"</table></div>"}
+function res(v,p,c){return "<div class='res'><span><b>Visited:</b> "+v+"</span><span><b>Path:</b> "+p+"</span><span><b>Cost:</b> "+c+"</span></div>"}
+var SLB={map:"",intro:"Slides 3–8",types:"Slides 9–13",prml:"Slides 14–20",sup:"Slides 21–27",knn:"Slides 28–34",nb:"Slides 35–44"};
+function sec(id,e,a,h){return "<section id='"+id+"'><h2>"+L(e,a)+(SLB[id]?"<span class='sl'>"+SLB[id]+"</span>":"")+"</h2>"+h+"</section>"}
+function gr(w,h,N,E,hl){hl=hl||[];var s="<svg class='quad' viewBox='0 0 "+w+" "+h+"' role='img' aria-label='graph'>";
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]],i=hl.indexOf(e[0]),j=hl.indexOf(e[1]),on=i>=0&&j>=0&&Math.abs(i-j)==1;
+s+="<line x1='"+a[0]+"' y1='"+a[1]+"' x2='"+b[0]+"' y2='"+b[1]+"' stroke='"+(on?"#d4af37":"#6b5a22")+"' stroke-width='"+(on?4:1.6)+"'/>";
+if(e[2]!==undefined)s+="<text x='"+((a[0]+b[0])/2+4)+"' y='"+((a[1]+b[1])/2-5)+"' font-size='12' text-anchor='middle' style='fill:#f5d76e'>"+e[2]+"</text>"});
+for(var k in N){var n=N[k],on=hl.indexOf(k)>=0;
+s+="<circle cx='"+n[0]+"' cy='"+n[1]+"' r='15' fill='"+(on?"#b8941f":"#111116")+"' stroke='#d4af37' stroke-width='1.5'/><text x='"+n[0]+"' y='"+(n[1]+5)+"' font-size='14' font-weight='700' text-anchor='middle' style='fill:"+(on?"#000":"#ece6d3")+"'>"+(n[3]||k)+"</text>";
+if(n[2])s+="<text x='"+n[0]+"' y='"+(n[1]+31)+"' font-size='11' text-anchor='middle' style='fill:#9a927c'>"+n[2]+"</text>"}
+return s+"</svg>"}
+function fr(n,d){return "<span class='fr'><span>"+n+"</span><span>"+d+"</span></span>"}
+function mt(h){return "<div class='mt'>"+h+"</div>"}
+function pl(a){return a.map(function(x){return "<span>"+x+"</span>"}).join("<i>→</i>")}
+var S=[];
+S.push(["map","Roadmap","الخريطة",sec("map","Study Roadmap","خريطة الدراسة",
+L("Follow the slide order. Every topic has a 🌐 button to read its Arabic explanation, and the two labs let you solve KNN and Naïve Bayes problems interactively.","اتبع ترتيب السلايدات. كل موضوع فيه زر 🌐 لقراءة الشرح العربي، والمختبران يتيحان لك حل مسائل KNN وNaïve Bayes تفاعلياً.")+
+L("Slide 2 outline: Introduction · Pattern Recognition vs. Machine Learning · Supervised Learning (KNN and Naïve Bayes).","مخطط سلايد 2: المقدمة · التعرف على الأنماط مقابل تعلّم الآلة · التعلم الخاضع للإشراف (KNN وNaïve Bayes).")+cards([["🧠","1 · Introduction","1 · المقدمة","Learning, data, knowledge, the three pillars, the workflow, applications.","التعلم، البيانات، المعرفة، الركائز الثلاث، سير العمل، التطبيقات."],
+["🧩","2 · Types of ML","2 · أنواع التعلم","Supervised, unsupervised, semi-supervised, reinforcement.","الخاضع للإشراف، غير الخاضع، شبه الخاضع، والتعزيزي."],
+["🔍","3 · Pattern Recognition vs ML","3 · التعرف على الأنماط مقابل ML","What a pattern is, vector verifier, comparison table.","ما هو النمط، مدقق المتجهات، جدول المقارنة."],
+["🎯","4 · Supervised Foundations","4 · أساسيات التعلم الخاضع","Classification vs regression, Y = f(X), parametric vs non-parametric.","التصنيف والانحدار، Y = f(X)، المعلمي وغير المعلمي."],
+["📍","5 · KNN Lab","5 · مختبر KNN","Interactive diabetes solver with a scatter plot and distance table.","محلّل السكري التفاعلي مع رسم النقاط وجدول المسافات."],
+["🎲","6 · Naïve Bayes Lab","6 · مختبر Naïve Bayes","Bayes theorem, the A/B/C table, Play Tennis and a decision tree challenge.","نظرية بايز، جدول A/B/C، لعب التنس وتحدي شجرة القرار."]]))]);
+S.push(["intro","Intro","مقدمة",sec("intro","Introduction to Machine Learning","مقدمة في تعلّم الآلة",
+sh("Learning, Data, Knowledge, Information","التعلّم والبيانات والمعرفة والمعلومات")+
+cards([["📘","Learning","التعلّم","Picking up new skills and understanding things. We cannot see learning directly; we infer it from behavior.","اكتساب مهارات جديدة وفهم الأشياء. لا نرى التعلم مباشرة بل نستنتجه من السلوك."],
+["🗂️","Data (Experience)","البيانات (الخبرة)","What we learn from past information, gathered by going through things again and again.","ما نتعلمه من المعلومات السابقة، ونجمعه بتكرار التجربة."],
+["💡","Knowledge","المعرفة","What we know from our experiences: the things we have learned and understand.","ما نعرفه من خبراتنا: الأشياء التي تعلمناها وفهمناها."],
+["ℹ️","Information","المعلومات","Part of what we know: behaviors, values and attitudes that we have learned.","جزء مما نعرفه: السلوكيات والقيم والاتجاهات التي تعلمناها."]])+
+sh("What is Machine Learning?","ما هو تعلّم الآلة؟")+
+ex("“What we lack in knowledge, we make up for in data.”","«ما ينقصنا من المعرفة نعوّضه بالبيانات.»")+
+L("Spam filter example: we can easily collect many email messages that we already know to be spam, and we want the computer to learn what makes a message spam. In other words, the machine extracts the algorithm for this task automatically.","مثال فلتر السبام: نجمع بسهولة رسائل بريد نعرف أنها سبام، ونريد أن يتعلم الحاسوب ما الذي يجعل الرسالة سبام. أي أن الآلة تستخرج الخوارزمية لهذه المهمة تلقائياً.")+
+ex("Machine Learning = designing algorithms that automatically extract valuable information from data.","تعلّم الآلة = تصميم خوارزميات تستخرج المعلومات القيّمة من البيانات تلقائياً.")+
+sh("Three Pillars","الركائز الثلاث")+
+cards([["🧱","Data","البيانات","Images, signals, tables, text files, matrices, vectors.","صور، إشارات، جداول، ملفات نصية، مصفوفات، متجهات."],
+["🏗️","Model","النموذج","Artificial neural network, support vector machine, K-nearest neighbor.","شبكة عصبية اصطناعية، آلة المتجهات الداعمة، أقرب الجيران."],
+["⚙️","Learning","التعلّم","Curve fitting, optimizing parameters, likelihood, similarities.","ملاءمة المنحنى، تحسين المعاملات، الاحتمالية، التشابه."]])+
+L("Goal: design general-purpose methods to extract valuable patterns from data. Models are designed for the process that generates the data. Learning means automatically finding patterns and structure by optimizing the model parameters.","الهدف: تصميم طرق عامة لاستخراج الأنماط القيّمة من البيانات. تُصمَّم النماذج لتمثّل العملية التي تولّد البيانات. والتعلم هو إيجاد الأنماط والبنية تلقائياً بتحسين معاملات النموذج.")+
+sh("The ML Workflow","سير عمل تعلّم الآلة")+
+"<div class='flow'>"+pl(["Given Data","Model (e.g. NN) uses the data","Optimizing Parameters","to Learn","In order to Generalize Unseen Data"])+"</div>"+
+sh("Applications","التطبيقات")+
+ul([L("Personalization: systems that adapt to each user (personalized news or mail filter).","التخصيص: أنظمة تتكيف مع كل مستخدم (أخبار أو فلتر بريد مخصص)."),L("Data mining: discover new knowledge in large databases, e.g. market basket analysis (chocolate and coffee).","التنقيب في البيانات: اكتشاف معرفة جديدة في قواعد بيانات ضخمة مثل تحليل سلة التسوق (شوكولاتة وقهوة)."),L("Mimic humans and replace tasks that need intelligence, e.g. recognizing handwritten characters (OCR).","محاكاة الإنسان واستبدال مهام تحتاج ذكاء مثل التعرف على الحروف المكتوبة بخط اليد (OCR).")])+
+sh("Check yourself","اختبر نفسك")+
+mq("Which pillar is about optimizing parameters?","أي ركيزة تتعلق بتحسين المعاملات؟",["Data","Model","Learning","Application"],2,"Learning = finding patterns by optimizing the model parameters.","التعلم = إيجاد الأنماط بتحسين معاملات النموذج.")
+)]);
+S.push(["types","Types","الأنواع",sec("types","Types of Machine Learning Systems","أنواع أنظمة تعلّم الآلة",
+cards([["🏷️","1. Supervised","1. الخاضع للإشراف","Labeled training data; predicts labels for unseen points. Applications: classification, regression, ranking.","بيانات تدريب معنونة؛ يتنبأ بالتسميات للنقاط الجديدة. التطبيقات: التصنيف والانحدار والترتيب."],
+["🫧","2. Unsupervised","2. غير الخاضع","Unlabeled training data. Applications: clustering and dimensionality reduction.","بيانات غير معنونة. التطبيقات: العنقدة وتقليل الأبعاد."],
+["🔀","3. Semi-supervised","3. شبه الخاضع","Both labeled and unlabeled data. Unlabeled data is easy to get, labels are expensive.","بيانات معنونة وغير معنونة. البيانات غير المعنونة متاحة بسهولة والتسميات مكلفة."],
+["🎮","4. Reinforcement","4. التعزيزي","Finds the best actions to maximize rewards or minimize punishments, by trial and error, with no pre-existing optimal outputs.","يجد أفضل الإجراءات لتعظيم المكافآت أو تقليل العقوبات بالتجربة والخطأ دون أمثلة مسبقة."]])+
+sh("Semi-supervised: pseudo-labeling flow","شبه الخاضع: تدفق التسميات الزائفة")+
+"<div class='flow'>"+pl(["Train on few labels","Predict unlabeled data","Keep confident guesses as pseudo-labels","Retrain on all"])+"</div>"+
+L("Illustration added for clarity: it is one common way to use unlabeled data, not a slide quote.","توضيح مضاف للفهم: طريقة شائعة لاستخدام البيانات غير المعنونة وليس اقتباساً من السلايد.")+
+sh("Check yourself","اختبر نفسك")+
+mq("A robot learns to play a game from rewards and punishments. Which type is it?","روبوت يتعلم لعبة من المكافآت والعقوبات. أي نوع هذا؟",["Supervised","Unsupervised","Semi-supervised","Reinforcement"],3,"Trial and error with rewards = reinforcement learning.","التجربة والخطأ مع المكافآت = التعلم التعزيزي.")
+)]);
+S.push(["prml","Pattern Recognition","التعرف على الأنماط",sec("prml","Pattern Recognition vs Machine Learning","التعرف على الأنماط مقابل تعلّم الآلة",
+sh("What is a Pattern?","ما هو النمط؟")+
+ul([L("<b>Linguistically:</b> a repeated decorative design; colors, shapes or actions that repeat.","<b>لغوياً:</b> تصميم زخرفي متكرر؛ ألوان أو أشكال أو أفعال تتكرر."),L("<b>Mathematically:</b> a series that repeats by a rule. Example 1, 3, 5, 7, … rule: start at 1 and add 2, or the odd numbers.","<b>رياضياً:</b> سلسلة تتكرر وفق قاعدة. مثال 1، 3، 5، 7، … القاعدة: ابدأ من 1 وأضف 2 أو الأعداد الفردية."),L("<b>In AI:</b> repeated regularities in data, a range of feature values repeated among similar instances.","<b>في الذكاء الاصطناعي:</b> انتظامات متكررة في البيانات، نطاق قيم ميزات يتكرر بين الحالات المتشابهة.")])+
+ex("Pattern Recognition = automatic discovery of regularities in data using algorithms, then using them to take intelligent actions such as detection, prediction, recognition, discrimination or expectation.","التعرف على الأنماط = الاكتشاف التلقائي للانتظامات في البيانات بالخوارزميات ثم استخدامها لاتخاذ إجراءات ذكية كالكشف والتنبؤ والتمييز.")+
+sh("Pattern in vectors: interactive verifier","النمط في المتجهات: مدقق تفاعلي")+
+L("Each element must follow <b>element = 2x + 1</b>. Solve x = (element − 1) / 2 and check that x is a whole number.","كل عنصر يجب أن يحقق <b>العنصر = 2x + 1</b>. احسب x = (العنصر − 1) / 2 وتحقق أنه عدد صحيح.")+
+mt("<b class='nb'>element = 2x + 1</b> &nbsp;⇒&nbsp; <i>x</i> = "+fr("element − 1","2"))+
+"<div id='pr-w'></div>"+
+sh("Signals and images","الإشارات والصور")+"<div id='sig'></div>"+
+L("<b>Signals:</b> repeating waveforms are patterns over time. <b>Face recognition:</b> white dots mark discriminative facial landmarks; regions around them have different color intensity from neighbors, and the structure of these landmarks is a pattern shared by all human faces.","<b>الإشارات:</b> الموجات المتكررة أنماط عبر الزمن. <b>التعرف على الوجوه:</b> النقاط البيضاء تمثل ملامح مميزة؛ المناطق حولها تختلف شدة لونها عن جوارها، وبنية هذه الملامح نمط مشترك بين كل الوجوه.")+
+sh("Comparison","المقارنة")+
+tbl([["Pattern Recognition","التعرف على الأنماط"],["Machine Learning","تعلّم الآلة"]],[
+[["Recognition of patterns and regularities in data.","التعرف على الأنماط والانتظامات في البيانات."],["Construction and study of systems that learn from data; machines learn PATTERNS.","بناء ودراسة أنظمة تتعلم من البيانات؛ الآلات تتعلم الأنماط."]],
+[["Pattern Recognition is a Problem.","التعرف على الأنماط مشكلة."],["Machine Learning is a Solution.","تعلّم الآلة حل."]],
+[["Pattern Recognition is an engineering application of Machine Learning.","التعرف على الأنماط تطبيق هندسي لتعلم الآلة."],["—","—"]],
+[["Patterns can be considered as discriminative factors among different data instances.","يمكن اعتبار الأنماط عوامل تمييز بين حالات البيانات المختلفة."],["Machine Learning is responsible for discovering patterns in data in order to make actions over data based on these recognized patterns.","تعلّم الآلة مسؤول عن اكتشاف الأنماط في البيانات لاتخاذ إجراءات عليها بناءً على هذه الأنماط."]]])+
+sh("Pseudo-code: apples","شبه الشيفرة: التفاح")+
+"<div class='two'><pre class='pc'>Pattern Recognition\nInput : 5 images of apples\nGoal  : discover common patterns\nTechnique: edge detection\nOutput: approximate geometric\n        structure of an apple</pre><pre class='pc'>Machine Learning\nInput : 5 images of apples\nGoal  : recognize different fruits\nTechnique: Decision Tree model learns\n  the apple shape, using pattern\n  recognition over the images\nOutput: fruit class</pre></div>"+
+sh("Check yourself","اختبر نفسك")+
+mq("“Pattern recognition is a problem, machine learning is a ___.”","«التعرف على الأنماط مشكلة وتعلّم الآلة ___.»",["Dataset","Solution","Signal","Label"],1,"The slide states ML is the solution and PR the problem.","السلايد يقول إن ML هو الحل وPR هي المشكلة.")
+)]);
+S.push(["sup","Supervised","الخاضع للإشراف",sec("sup","Supervised Learning Foundations","أساسيات التعلّم الخاضع للإشراف",
+L("Supervised learning learns a function that maps an input to an output from example input-output pairs, called the <b>training set</b>.","التعلم الخاضع للإشراف يتعلم دالة تربط المدخل بالمخرج من أمثلة مدخل-مخرج تسمى <b>مجموعة التدريب</b>.")+
+sh("Classification vs Regression","التصنيف مقابل الانحدار")+
+tbl([["Type","النوع"],["Output","المخرج"],["Examples","أمثلة"]],[
+[["Classification","التصنيف"],["A category (discrete)","فئة (قيمة منفصلة)"],["Red or blue, apple or banana","أحمر أو أزرق، تفاحة أو موزة"]],
+[["Regression","الانحدار"],["A continuous variable","متغير مستمر"],["Temperature, weight","درجة الحرارة، الوزن"]]])+
+wn("The slide boxes show the two descriptions side by side; continuous output is regression and category output is classification.","في السلايد تظهر الجملتان متجاورتين؛ المخرج المستمر هو الانحدار والمخرج الفئوي هو التصنيف.")+
+sh("Computational model vs ML model","النموذج الحسابي مقابل نموذج ML")+
+ul([L("<b>Computational model:</b> a mathematical framework governing a goal-oriented process through equations, parameters, assumptions and constraints.","<b>النموذج الحسابي:</b> إطار رياضي يحكم عملية موجهة لهدف عبر المعادلات والمعاملات والافتراضات والقيود."),L("<b>ML model:</b> a computational model that mimics human learning for prediction, detection or recognition. “Model” because it can be reused on different supervised data.","<b>نموذج ML:</b> نموذج حسابي يحاكي تعلم الإنسان للتنبؤ أو الكشف أو التعرف. سُمّي نموذجاً لإمكانية إعادة استخدامه على بيانات مختلفة.")])+
+mt("<b class='nb'>Y</b> = f ( <b class='nb'>X</b> )")+
+L("A model learns f, mapping inputs X to outputs Y, from the training data. The form of f is unknown, and different models make different assumptions about it.","النموذج يتعلم الدالة f التي تربط المدخلات X بالمخرجات Y من بيانات التدريب. شكل f مجهول، والنماذج المختلفة تفترض أشكالاً مختلفة.")+
+sh("Parametric vs Non-parametric","المعلمي مقابل غير المعلمي")+
+tbl([["","" ],["Parametric","معلمي"],["Non-parametric","غير معلمي"]],[
+[["Idea","الفكرة"],["Simplifies f to a known form.","يبسّط f إلى شكل معروف."],["No strong assumptions about the form of f.","لا افتراضات قوية عن شكل f."]],
+[["Assumption","الافتراض"],["The learned function is the model’s assumption.","الدالة المتعلمة هي افتراض النموذج."],["The training instances are the model’s assumption.","حالات التدريب هي افتراض النموذج."]],
+[["Pros","المزايا"],["Simple, fast, needs less data.","بسيط وسريع ويحتاج بيانات أقل."],["Flexible and powerful (no assumptions).","مرن وقوي (دون افتراضات)."]],
+[["Cons","العيوب"],["Limits what can be learned, suited to simple problems, poor fit.","يحد ما يمكن تعلمه، مناسب لمسائل بسيطة، ملاءمة ضعيفة."],["Needs more data, slower, overfitting.","يحتاج بيانات أكثر، أبطأ، فرط التخصيص."]],
+[["Good when","جيد عندما"],["There is prior knowledge of the distribution and key parameters.","توجد معرفة مسبقة بالتوزيع والمعاملات المهمة."],["There is lots of data, no prior knowledge, and exact features matter less.","بيانات كثيرة ولا معرفة مسبقة واختيار الميزات أقل أهمية."]],
+[["Examples","أمثلة"],["Linear Regression, Logistic Regression, Naïve Bayes","الانحدار الخطي، اللوجستي، Naïve Bayes"],["k-Nearest Neighbors, Decision Trees","أقرب الجيران، أشجار القرار"]]])+
+sh("Overview of classification models","نظرة على نماذج التصنيف")+
+L("Classification finds a model that separates data into discrete classes (apples, pears, tomatoes; cows, dogs, horses) and predicts labels for new data.","التصنيف يجد نموذجاً يفصل البيانات إلى فئات منفصلة (تفاح، كمثرى، طماطم؛ أبقار، كلاب، خيول) ويتنبأ بتسمية البيانات الجديدة.")+
+cards([["🌳","Decision Trees","أشجار القرار","Split data by attribute tests (see the challenge in the Naïve Bayes lab).","تقسيم البيانات باختبارات على الخصائص."],["📍","K-nearest Neighbor","أقرب الجيران","Vote of the k closest examples (KNN lab).","تصويت أقرب k مثالاً (مختبر KNN)."],["🎲","Naïve Bayes","Naïve Bayes","Reasoning under uncertainty with probabilities.","الاستدلال في ظل عدم اليقين بالاحتمالات."],["➖","SVM","آلة المتجهات الداعمة","Support Vector Machine.","Support Vector Machine."],["🧺","Bagging & Boosting","Bagging وBoosting","Ensemble methods that combine many models.","طرق جماعية تجمع عدة نماذج."]])+
+sh("Check yourself","اختبر نفسك")+
+mq("Which model is non-parametric?","أي نموذج غير معلمي؟",["Linear Regression","Logistic Regression","Naïve Bayes","k-Nearest Neighbors"],3,"KNN makes no assumption about the form of f; the training instances are the model.","KNN لا يفترض شكل f؛ حالات التدريب هي النموذج.")
+)]);
+S.push(["knn","KNN Lab","مختبر KNN",sec("knn","K-Nearest Neighbor: Interactive Solver","أقرب الجيران: محلّل تفاعلي",
+L("KNN is a <b>non-parametric</b> classifier. Given a dataset D, a test instance x and a parameter k:","KNN مصنِّف <b>غير معلمي</b>. بإعطاء مجموعة بيانات D وحالة اختبار x ومعامل k:")+
+"<ol><li>"+L("Compute the distance between x and every example in D.","احسب المسافة بين x وكل مثال في D.")+"</li><li>"+L("Choose the k examples nearest to x, a set P ⊆ D.","اختر أقرب k مثالاً إلى x، المجموعة P ⊆ D.")+"</li><li>"+L("Assign x the most frequent class in P (majority vote).","أعطِ x الفئة الأكثر تكراراً في P (تصويت الأغلبية).")+"</li></ol>"+
+"<pre class='pc'>KNN Algorithm (D, x, k)\nD: dataset · x: testing instance · k: judging parameter\n1. Compute the distance between x and every example in D\n2. Choose the k examples in D nearest to x (set P ⊆ D)\n3. Assign x the class that is most frequent in P</pre>"+mt("d(x,y) = √( (x<sub>1</sub>−y<sub>1</sub>)² + (x<sub>2</sub>−y<sub>2</sub>)² + … )")+
+sh("Choosing k: the error rate","اختيار k: معدل الخطأ")+
+mt("err( f<sub>k</sub> , D ) = "+fr("1","N")+" Σ<sub>i=1</sub><sup>N</sup> <span style='font-size:1.7em;vertical-align:middle'>{</span><span style='display:inline-flex;flex-direction:column;vertical-align:middle;text-align:left;font-size:.85em;line-height:1.4'><span>1, &nbsp; f<sub>k</sub>(x<sub>i</sub>) ≠ y<sub>i</sub></span><span>0, &nbsp; otherwise</span></span>")+
+L("How to pick k: compute the misclassification rate on the training set for each candidate k (the slide compares K = 4 and K = 11) and select the k with the minimum error rate. Tiny k follows noise; huge k blurs the classes.","كيف نختار k: نحسب معدل سوء التصنيف على مجموعة التدريب لكل k مرشح (السلايد يقارن K = 4 وK = 11) ونختار k صاحب أقل خطأ. k الصغير جداً يتبع الضجيج، والكبير جداً يطمس الفئات.")+sh("The k puzzle (slide 29)","لغز k (سلايد 29)")+L("Is the puzzle piece a smiley or a sun? Drag k: the red circle (k = 4) and the blue circle (k = 11) on the slide can lead to different answers. Positions are approximated from the slide picture.","هل قطعة الأحجية ابتسامة أم شمس؟ حرّك k: الدائرة الحمراء (k = 4) والزرقاء (k = 11) في السلايد قد تعطيان إجابتين مختلفتين. المواضع مقرَّبة من صورة السلايد.")+"<div id='kp'></div>"+
+sh("Problem (slides 31–34)","المسألة (سلايد 31–34)")+
+L("Predict whether a patient is diabetic from BMI and Age with K = 3. Test example: BMI = 43.6, Age = 40, Sugar = ?","تنبأ إن كان المريض مصاباً بالسكري من BMI والعمر مع K = 3. حالة الاختبار: BMI = 43.6، العمر = 40، Sugar = ؟")+
+"<div id='knn-w'></div>"+
+wn("Slide 34 prints 14.4 for the first row; the exact value √(10² + 10²) is 14.14. The rank (2nd) is the same.","السلايد 34 يطبع 14.4 للصف الأول؛ القيمة الدقيقة √(10² + 10²) = 14.14 والترتيب نفسه (الثاني).")+
+sh("Check yourself","اختبر نفسك")+
+mq("With K = 3 the neighbors have Sugar 1, 1 and 0. What is the prediction?","مع K = 3 كانت تسميات الجيران 1 و1 و0. ما التنبؤ؟",["Sugar = 0","Sugar = 1","Tie","Cannot decide"],1,"Majority vote: two 1s beat one 0.","تصويت الأغلبية: واحدان يتغلبان على صفر واحد.")
+)]);
+S.push(["nb","Naive Bayes Lab","مختبر Naïve Bayes",sec("nb","Naïve Bayes: Probability Lab","مختبر الاحتمالات: Naïve Bayes",
+L("In many applications the relationship between the attributes and the class is non-deterministic, so we reason with probabilities. Bayesian learning assumes a set of hypotheses, each with some probability of being correct; new data strengthens or weakens that belief. The aim: find the hypothesis with the highest probability given the data.","في تطبيقات كثيرة تكون العلاقة بين الخصائص والفئة غير حتمية فنستدل بالاحتمالات. التعلم البايزي يفترض مجموعة فرضيات لكل منها احتمال أن تكون صحيحة، والبيانات الجديدة تقوّي الاعتقاد أو تضعفه. الهدف: إيجاد الفرضية الأعلى احتمالاً بإعطاء البيانات.")+
+tbl([["Age","العمر"],["Respiratory disease","مرض تنفسي"],["COVID-19","كوفيد-19"]],[[["65","65"],["Yes","نعم"],["Yes","نعم"]],[["70","70"],["No","لا"],["Yes","نعم"]],[["25","25"],["No","لا"],["No","لا"]],[["30","30"],["Yes","نعم"],["Yes","نعم"]]])+
+L("Slide 35 dataset. Test record: age = 25, respiratory = No; the actual class is Yes.","مجموعة بيانات سلايد 35. سجل الاختبار: العمر = 25، تنفسي = لا؛ والفئة الفعلية Yes.")+
+sh("Bayes theorem","نظرية بايز")+
+mt("P( h | D ) = "+fr("P( D | h ) · P( h )","P( D )"))+ul([L("<b>h</b>: hypothesis. <b>D</b>: dataset, a set of past examples.","<b>h</b>: الفرضية. <b>D</b>: مجموعة البيانات، أمثلة سابقة."),L("<b>P(h)</b>: probability that h is correct before seeing any data (prior probability of h).","<b>P(h)</b>: احتمال صحة h قبل رؤية أي بيانات (الاحتمال المسبق)."),L("<b>P(D)</b>: probability of seeing data D.","<b>P(D)</b>: احتمال رؤية البيانات D."),L("<b>P(D|h)</b>: probability of the data given h (likelihood of h with respect to D).","<b>P(D|h)</b>: احتمال البيانات بإعطاء h (الأرجحية)."),L("<b>P(h|D)</b>: probability of h given D; our confidence that h holds after seeing the training data D.","<b>P(h|D)</b>: احتمال h بإعطاء D؛ ثقتنا أن h صحيحة بعد رؤية بيانات التدريب.")])+
+"<div class='ctl' id='bz'><button class='pill on' data-k='post'>Posterior P(h|D)</button><button class='pill' data-k='lik'>Likelihood P(D|h)</button><button class='pill' data-k='pri'>Prior P(h)</button><button class='pill' data-k='evi'>Evidence P(D)</button></div><div class='vd' id='bz-t'></div>"+
+mt("v<sub>NB</sub> = argmax<sub>v<sub>i</sub> ∈ {yes, no}</sub> P(v<sub>i</sub>) ∏<sub>i</sub> P(a<sub>i</sub> | v<sub>i</sub>)")+
+L("“Naïve” means we assume the attributes are independent given the class, so the likelihood becomes a product. Compute the score for every class, then pick the largest.","كلمة «ساذج» تعني افتراض استقلال الخصائص بإعطاء الفئة فيصبح الاحتمال حاصل ضرب. احسب الدرجة لكل فئة ثم اختر الأكبر.")+
+mt("predicted class = argmax<sub>c<sub>j</sub></sub> P( c<sub>j</sub> ) ∏<sub>i=1</sub><sup>|A|</sup> P( A<sub>i</sub> = a<sub>i</sub> | C = c<sub>j</sub> )")+sh("Solver 1: the A, B, C table (slides 38–39)","المحلّل 1: جدول A وB وC (سلايد 38–39)")+
+"<div id='nb1'></div>"+
+sh("Solver 2: Play Tennis, 14 days (slides 40–44)","المحلّل 2: لعب التنس، 14 يوماً (سلايد 40–44)")+
+"<div id='nb2'></div>"+
+sh("Decision Tree challenge (slide 41)","تحدّي شجرة القرار (سلايد 41)")+
+L("For the Play Tennis dataset, apply the Decision Tree algorithm to find the optimal tree, then predict: Outlook = Sunny, Temp = Cool, Humidity = High, Wind = Strong, Play = ?","لمجموعة بيانات Play Tennis طبّق خوارزمية شجرة القرار لإيجاد الشجرة المثلى ثم تنبأ: Outlook = Sunny، Temp = Cool، Humidity = High، Wind = Strong، Play = ؟")+
+"<div class='ctl'><button class='pill' data-h='1'>Hint 1: entropy</button><button class='pill' data-h='2'>Hint 2: best root</button><button class='pill' data-h='3'>Hint 3: the tree</button></div><div class='vd' id='dt-h'>Tap a hint.</div>"+
+sh("Check yourself","اختبر نفسك")+
+mq("In Naïve Bayes, why can we multiply P(a₁|v) · P(a₂|v)?","لماذا يمكن ضرب P(a₁|v) · P(a₂|v) في Naïve Bayes؟",["Attributes are assumed independent given the class","Attributes are always equal","The data is sorted","The classes are equal"],0,"That is the naïve independence assumption.","هذا هو افتراض الاستقلال الساذج.")
+)]);
+S.push(["cards","Flashcards","بطاقات",sec("cards","Flashcards","بطاقات المراجعة",L("Tap a card to flip it.","اضغط على البطاقة لقلبها.")+"<div class='grid' id='fcs'></div>")]);
+S.push(["quiz","Quiz","اختبار",sec("quiz","Mastery Quiz","اختبار الإتقان","<div id='qs'></div><div id='score'></div><p style='text-align:center'><button class='rb' id='rs'>Retry | إعادة الاختبار</button></p>")]);
+var F=[["Machine Learning","تعلّم الآلة","Algorithms that automatically extract valuable information from data.","خوارزميات تستخرج المعلومات القيّمة من البيانات تلقائياً."],
+["Three pillars","الركائز الثلاث","Data, Model, Learning.","البيانات، النموذج، التعلم."],
+["Generalization","التعميم","Using a learned model on unseen data.","استخدام النموذج المتعلَّم على بيانات لم يرها."],
+["Supervised learning","التعلم الخاضع","Learns from labeled examples (training set): classification, regression, ranking.","يتعلم من أمثلة معنونة: تصنيف وانحدار وترتيب."],
+["Unsupervised learning","التعلم غير الخاضع","Unlabeled data: clustering, dimensionality reduction.","بيانات غير معنونة: عنقدة وتقليل أبعاد."],
+["Reinforcement learning","التعلم التعزيزي","Trial and error to maximize rewards.","تجربة وخطأ لتعظيم المكافآت."],
+["Pattern recognition","التعرف على الأنماط","Automatic discovery of regularities in data. A problem; ML is the solution.","اكتشاف الانتظامات في البيانات تلقائياً. مشكلة؛ وML هو الحل."],
+["Y = f(X)","Y = f(X)","The model learns f, mapping inputs X to outputs Y.","النموذج يتعلم f التي تربط المدخلات X بالمخرجات Y."],
+["Parametric model","النموذج المعلمي","Known form of f; simple and fast, needs less data (Linear/Logistic Regression, Naïve Bayes).","شكل f معروف؛ بسيط وسريع ويحتاج بيانات أقل."],
+["Non-parametric model","غير المعلمي","Instances are the model; flexible, needs more data, may overfit (KNN, Decision Trees).","الحالات هي النموذج؛ مرن ويحتاج بيانات أكثر وقد يفرط التخصيص."],
+["KNN steps","خطوات KNN","Compute distances, take the k nearest, majority vote.","احسب المسافات، خذ أقرب k، تصويت الأغلبية."],
+["Bayes theorem","نظرية بايز","P(h|D) = P(D|h)·P(h) / P(D)","P(h|D) = P(D|h)·P(h) / P(D)"]];
+var Q=[["Learning in ML is best described as…",["Memorizing rules","Finding patterns by optimizing model parameters","Drawing graphs","Deleting data"],1,"Learning = optimizing parameters to find patterns.","التعلم = تحسين المعاملات لإيجاد الأنماط."],
+["Which is NOT one of the three pillars?",["Data","Model","Learning","Hardware"],3,"The pillars are Data, Model and Learning.","الركائز: البيانات والنموذج والتعلم."],
+["Learning from labeled examples is…",["Supervised","Unsupervised","Reinforcement","Clustering"],0,"Labeled training data = supervised.","بيانات معنونة = خاضع للإشراف."],
+["Clustering is an application of…",["Supervised learning","Unsupervised learning","Ranking","Regression"],1,"Clustering and dimensionality reduction are unsupervised.","العنقدة وتقليل الأبعاد غير خاضعين."],
+["Labels are expensive and unlabeled data is cheap. Best fit?",["Semi-supervised","Reinforcement","Regression","Ranking"],0,"Semi-supervised uses both kinds.","شبه الخاضع يستخدم النوعين."],
+["In v1 = [11, 7, 15] with element = 2x + 1, what is x for 15?",["5","6","7","8"],2,"x = (15 − 1) / 2 = 7.","x = (15 − 1) / 2 = 7."],
+["Pattern recognition vs ML: PR is a ___ and ML is a ___.",["solution, problem","problem, solution","signal, label","model, data"],1,"PR is the problem; ML is the solution.","PR مشكلة وML حل."],
+["A continuous output such as weight means…",["Classification","Regression","Clustering","Ranking"],1,"Continuous output = regression.","مخرج مستمر = انحدار."],
+["Which is parametric?",["KNN","Decision Trees","Logistic Regression","None"],2,"Logistic Regression assumes a known form of f.","الانحدار اللوجستي يفترض شكلاً معروفاً لـ f."],
+["KNN with K = 3: neighbors are 1, 1, 0. Prediction?",["0","1","Tie","Undefined"],1,"Majority is 1.","الأغلبية 1."],
+["In the KNN lab, which row is the nearest neighbor (distance 8.52)?",["BMI 33.6, Age 50","BMI 36.7, Age 45","BMI 25.7, Age 46","BMI 31, Age 56"],1,"√(6.9² + 5²) = 8.52.","√(6.9² + 5²) = 8.52."],
+["How do we choose k in KNN?",["Largest possible","Minimum error rate","Always 1","Random"],1,"Select the k with the minimum error rate.","اختر k صاحب أقل معدل خطأ."],
+["P(h) in Bayes theorem is the…",["Likelihood","Posterior","Prior","Evidence"],2,"P(h) is the prior probability.","P(h) هو الاحتمال المسبق."],
+["Solver 1 (A = m, B = q): which class wins?",["C = t with 2/25","C = f with 1/25","Tie","C = n"],0,"2/25 beats 1/25.","2/25 أكبر من 1/25."],
+["Play Tennis (Sunny, Cool, High, Strong): v_NB(No) ≈",["0.005","0.0206","0.795","0.5"],1,"5/14 · 3/5 · 1/5 · 4/5 · 3/5 ≈ 0.0206.","5/14 · 3/5 · 1/5 · 4/5 · 3/5 ≈ 0.0206."],
+["The normalized probability of No in that example is about…",["0.205","0.5","0.795","0.0206"],2,"0.0206 / (0.0053 + 0.0206) ≈ 0.795.","0.0206 / (0.0053 + 0.0206) ≈ 0.795."]];
+var QA=["التعلم في ML يوصف بأفضل شكل بأنه…","أيٌّ ليس من الركائز الثلاث؟","التعلم من أمثلة معنونة هو…","العنقدة تطبيق على…","التسميات مكلفة والبيانات غير المعنونة رخيصة. الأنسب؟","في v1 = [11, 7, 15] مع العنصر = 2x + 1 كم x للعدد 15؟","التعرف على الأنماط مقابل ML: PR ___ و ML ___.","المخرج المستمر كالوزن يعني…","أيٌّ معلمي؟","KNN مع K = 3: الجيران 1 و1 و0. التنبؤ؟","في مختبر KNN أي صف أقرب جار (المسافة 8.52)؟","كيف نختار k في KNN؟","P(h) في نظرية بايز هو…","المحلل 1 (A = m، B = q): أي فئة تفوز؟","Play Tennis (Sunny, Cool, High, Strong): قيمة v_NB(No) ≈","الاحتمال المطبَّع لـ No في ذلك المثال حوالي…"];
+
+document.getElementById("nav").innerHTML="<a class='home' href='index.html'>🏠 "+L("Home","الرئيسية")+"</a>"+S.map(function(s){return "<a href='#"+s[0]+"'>"+L(s[1],s[2])+"</a>"}).join("")+"<button class='gl' id='gl'>🌐 عربي / English</button>";
+document.getElementById("app").innerHTML=S.map(function(s){return s[3]}).join("");
+
+document.querySelectorAll("#app section").forEach(function(sec){if(sec.id=="map")return;var kids=Array.prototype.slice.call(sec.children),groups=[],grp=null;kids.shift();
+kids.forEach(function(k){if(k.tagName=="H3"||!grp){grp={h:k.tagName=="H3"?k:null,n:[]};groups.push(grp)}if(k.tagName!="H3")grp.n.push(k)});
+groups.forEach(function(g){var d=document.createElement("div");d.className="br";var hd=document.createElement("div");hd.className="bh";if(g.h)hd.appendChild(g.h);var b=document.createElement("button");b.className="bt";b.innerHTML="🌐 "+L("عربي","English");b.onclick=function(){d.classList.toggle("sa")};hd.appendChild(b);d.appendChild(hd);g.n.forEach(function(n){d.appendChild(n)});sec.appendChild(d)})});
+document.body.className="en";document.querySelectorAll(".tg button").forEach(function(b){b.classList.toggle("on",b.dataset.l=="en")});
+document.getElementById("fcs").innerHTML=F.map(function(f){return "<button class='fc'><span><em>"+L(f[0],f[1])+"</em></span></button>"}).join("");
+document.querySelectorAll(".fc").forEach(function(b,i){b.onclick=function(){b.classList.toggle("f");b.firstChild.firstChild.innerHTML=b.classList.contains("f")?L(F[i][2],F[i][3]):L(F[i][0],F[i][1])}});
+var sc=0,dn=0,sd=document.getElementById("score");
+function build(){sc=0;dn=0;sd.textContent="0 / "+Q.length;document.getElementById("qs").innerHTML="";
+Q.forEach(function(q,i){var d=document.createElement("div");d.className="q";
+d.innerHTML="<p><b>Q"+(i+1)+".</b> "+q[0]+"</p><div lang='ar' style='direction:rtl;text-align:right'>"+QA[i]+"</div>"+q[1].map(function(o,j){return "<button data-j='"+j+"'>"+o+"</button>"}).join("")+"<div class='fb'>"+L(q[3],q[4])+"</div>";
+d.querySelectorAll("button").forEach(function(b){b.onclick=function(){var j=+b.dataset.j,bs=d.querySelectorAll("button");
+bs.forEach(function(x){x.disabled=true});bs[q[2]].classList.add("ok");
+if(j===q[2])sc++;else b.classList.add("no");
+d.classList.add("d");dn++;sd.textContent=sc+" / "+Q.length+(dn===Q.length?(sc>=Q.length*0.8?" 🔥 ممتاز / Great":" راجع / Review"):"")}});
+document.getElementById("qs").appendChild(d)})}
+build();document.getElementById("rs").onclick=build;
+document.querySelectorAll(".tg button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tg button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.body.className=b.dataset.l}});
+
+</script>
+<div id="prog"></div>
+<button class="up" id="up" aria-label="Top">↑</button>
+<script>
+(function(){
+var d=document.documentElement,pg=document.getElementById("prog"),up=document.getElementById("up");
+addEventListener("scroll",function(){pg.style.width=(scrollY/Math.max(1,d.scrollHeight-innerHeight)*100)+"%";up.classList.toggle("on",scrollY>600)});
+up.onclick=function(){scrollTo({top:0,behavior:"smooth"})};
+var tk=document.querySelectorAll(".tick span"),ti=0;setInterval(function(){tk[ti].classList.remove("on");ti=(ti+1)%tk.length;tk[ti].classList.add("on")},2200);
+function count(id,n){var el=document.getElementById(id),t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+var secs=document.querySelectorAll("main section");
+count("n-s",secs.length);count("n-f",F.length);count("n-q",Q.length);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.04});
+secs.forEach(function(s){s.classList.add("rv");io.observe(s)});
+var links={};document.querySelectorAll("nav a[href^='#']").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.remove("active")});var a=links[e.target.id];if(a){a.classList.add("active");var n=document.getElementById("nav");if(matchMedia("(min-width:1000px)").matches)n.scrollTo({top:a.offsetTop-n.clientHeight/2+a.clientHeight/2,behavior:"smooth"});else n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.clientWidth/2-(document.dir=="rtl"?0:0),behavior:"smooth"})}}})},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(function(s){spy.observe(s)});
+document.addEventListener("mousemove",function(e){var c=e.target.closest&&e.target.closest(".c");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+var cv=document.getElementById("bg"),cx=cv.getContext("2d"),N=[],P=[],M={x:-999,y:-999},W,H;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;N=[];var c=Math.min(90,Math.round(W*H/16000));for(var i=0;i<c;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:1.2+Math.random()*1.8})}
+rs();addEventListener("resize",rs);addEventListener("mousemove",function(e){M.x=e.clientX;M.y=e.clientY});addEventListener("touchmove",function(e){M.x=e.touches[0].clientX;M.y=e.touches[0].clientY},{passive:true});
+setInterval(function(){var a=N[Math.random()*N.length|0],b=N[Math.random()*N.length|0];if(a&&b&&Math.hypot(a.x-b.x,a.y-b.y)<150)P.push({a:a,b:b,t:0})},180);
+function f(){cx.clearRect(0,0,W,H);
+for(var i=0;i<N.length;i++){var a=N[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+var dm=Math.hypot(a.x-M.x,a.y-M.y);if(dm<150){a.x+=(M.x-a.x)*.012;a.y+=(M.y-a.y)*.012;cx.strokeStyle="rgba(245,215,110,"+(.5*(1-dm/150))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(M.x,M.y);cx.stroke()}
+cx.fillStyle="rgba(245,215,110,.85)";cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill();
+for(var j=i+1;j<N.length;j++){var b=N[j],dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<140){cx.strokeStyle="rgba(212,175,55,"+(.22*(1-dd/140))+")";cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}}
+P=P.filter(function(p){p.t+=.03;var x=p.a.x+(p.b.x-p.a.x)*p.t,y=p.a.y+(p.b.y-p.a.y)*p.t;cx.fillStyle="#fff6c8";cx.shadowColor="#f5d76e";cx.shadowBlur=12;cx.beginPath();cx.arc(x,y,2.4,0,7);cx.fill();cx.shadowBlur=0;return p.t<1});
+requestAnimationFrame(f)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f();
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},f2=function(x){return (Math.round(x*100)/100).toFixed(2)};
+function gcd(a,b){return b?gcd(b,a%b):a}
+function frac(n,d){var g=gcd(n,d)||1;return n/g+"/"+d/g}
+/* hero */
+(function(){var h="",L=[3,4,4,2],P=[];L.forEach(function(n,i){var a=[];for(var j=0;j<n;j++)a.push([50+i*95,85+(j-(n-1)/2)*32]);P.push(a)});
+for(var i=0;i<P.length-1;i++)P[i].forEach(function(a){P[i+1].forEach(function(b){h+="<line x1='"+a[0]+"' y1='"+a[1]+"' x2='"+b[0]+"' y2='"+b[1]+"' stroke='#b8941f' opacity='.5'/>"})});
+P.forEach(function(l,i){l.forEach(function(p){h+="<circle cx='"+p[0]+"' cy='"+p[1]+"' r='7' fill='"+(i==3?"#d4af37":"#ece6d3")+"'/>"})});
+for(var k=0;k<26;k++){var c=k%2,x=380+(c?60:0)+Math.sin(k*7.3)*38+30,y=60+(c?35:0)+Math.cos(k*3.1)*30+25;h+="<circle cx='"+x+"' cy='"+y+"' r='5' fill='"+(c?"#d4af37":"#ece6d3")+"' opacity='.85'/>"}
+if($("hsv"))$("hsv").innerHTML=h})();
+/* pattern verifier */
+var pw=$("pr-w");if(pw){var V=[["v1",[11,7,15]],["v2",[3,21,5]],["v3",[23,17,13]]];
+function cell(e){var x=(e-1)/2,ok=Number.isInteger(x)&&x>=0;return "<td>"+e+(ok?" = 2×"+x+" + 1 <span class='okc'>✔</span>":" → x = "+x+" <span class='bad'>✘</span>")+"</td>"}
+pw.innerHTML="<div class='wrap'><table class='dtl'><tr><th>Vector</th><th>1st</th><th>2nd</th><th>3rd</th></tr>"+V.map(function(v){return "<tr><td>"+v[0]+"</td>"+v[1].map(cell).join("")+"</tr>"}).join("")+"</table></div><div class='ctl'><label>Try your own vector</label><input id='pr-i' style='width:170px' value='9, 4, 13'><span id='pr-o'></span></div>";
+function chk(){var a=$("pr-i").value.split(/[ ,]+/).filter(Boolean).map(Number).filter(function(x){return !isNaN(x)});$("pr-o").innerHTML=a.length?a.map(function(e){var x=(e-1)/2,ok=Number.isInteger(x)&&x>=0;return "<b>"+e+"</b> "+(ok?"<span class='okc'>✔ x="+x+"</span>":"<span class='bad'>✘ x="+x+"</span>")}).join(" &nbsp; "):""}
+$("pr-i").oninput=chk;chk()}
+/* KNN */
+var kw=$("knn-w");if(kw){var D=[[33.6,50,1],[26.6,30,0],[23.4,40,0],[43.1,67,0],[35.3,23,1],[35.9,67,1],[36.7,45,1],[25.7,46,0],[23.3,29,0],[31,56,1]],K=3,tx=43.6,ty=40,stp=false,stg=3;
+kw.innerHTML="<div class='ctl'><label>K <select id='k-k'><option>1</option><option selected>3</option><option>5</option><option>7</option></select></label><label>BMI <input id='k-x' type='number' step='0.1' value='43.6'></label><label>Age <input id='k-y' type='number' step='1' value='40'></label><button class='pill' id='k-s'>Step-by-step: OFF</button><button class='pill' id='k-n' style='display:none'>Next ▶</button></div><div id='k-o'></div>";
+function kr(){var d=D.map(function(r,i){return {i:i,d:Math.sqrt(Math.pow(tx-r[0],2)+Math.pow(ty-r[1],2)),c:r[2],b:r[0],a:r[1]}}),o=d.slice().sort(function(p,q){return p.d-q.d}),rk={};o.forEach(function(r,j){rk[r.i]=j+1});
+var nb=o.slice(0,K),v1=nb.filter(function(r){return r.c==1}).length,v0=K-v1,res=v1>v0?1:(v0>v1?0:"tie");
+var t="<div class='wrap'><table class='dtl'><tr><th>#</th><th>BMI</th><th>Age</th><th>Sugar</th>"+(stg>=1?"<th>Distance (substitution)</th>":"")+(stg>=2?"<th>Rank</th>":"")+"</tr>"+d.map(function(r,i){var hl=stg>=2&&rk[i]<=K;return "<tr"+(hl?" class='hl'":"")+"><td>"+(i+1)+"</td><td>"+r.b+"</td><td>"+r.a+"</td><td>"+r.c+"</td>"+(stg>=1?"<td>√(("+tx+"−"+r.b+")² + ("+ty+"−"+r.a+")²) = <b>"+f2(r.d)+"</b></td>":"")+(stg>=2?"<td>"+(rk[i]<=K?"<b>"+rk[i]+"</b>":"")+"</td>":"")+"</tr>"}).join("")+"</table></div>";
+var X0=Math.min(20,tx-2),X1=Math.max(48,tx+2),Y0=Math.min(20,ty-5),Y1=Math.max(70,ty+5),sx=function(x){return 44+(x-X0)/(X1-X0)*400},sy=function(y){return 270-(y-Y0)/(Y1-Y0)*245};
+var s="<svg class='sv' viewBox='0 0 470 300' role='img' aria-label='KNN scatter plot'>";
+for(var gx=Math.ceil(X0/5)*5;gx<=X1;gx+=5)s+="<line x1='"+sx(gx)+"' y1='25' x2='"+sx(gx)+"' y2='270' stroke='#2a2515'/><text x='"+sx(gx)+"' y='288' font-size='11' text-anchor='middle' fill='#9a927c'>"+gx+"</text>";
+for(var gy=Math.ceil(Y0/10)*10;gy<=Y1;gy+=10)s+="<line x1='44' y1='"+sy(gy)+"' x2='444' y2='"+sy(gy)+"' stroke='#2a2515'/><text x='38' y='"+(sy(gy)+4)+"' font-size='11' text-anchor='end' fill='#9a927c'>"+gy+"</text>";
+s+="<text x='444' y='18' font-size='11' text-anchor='end' fill='#9a927c'>x: BMI · y: Age</text>";
+if(stg>=2){var kd=nb[K-1].d;s+="<ellipse cx='"+sx(tx)+"' cy='"+sy(ty)+"' rx='"+(kd*400/(X1-X0))+"' ry='"+(kd*245/(Y1-Y0))+"' fill='#10b9810f' stroke='#10b981' stroke-dasharray='5 4'/>"}
+d.forEach(function(r,i){var n=stg>=2&&rk[i]<=K;s+="<circle cx='"+sx(r.b)+"' cy='"+sy(r.a)+"' r='7' fill='"+(r.c?"#d4af37":"#ece6d3")+"' stroke='"+(n?"#10b981":"#000")+"' stroke-width='"+(n?3:1)+"'/>"+(n?"<text x='"+(sx(r.b)+10)+"' y='"+(sy(r.a)-8)+"' font-size='12' font-weight='700' fill='#10b981'>"+rk[i]+"</text>":"")});
+s+="<path d='M"+sx(tx)+" "+(sy(ty)-11)+" l9 11 l-9 11 l-9 -11z' fill='#f43f5e'/><text x='"+(sx(tx)+13)+"' y='"+(sy(ty)+4)+"' font-size='11' fill='#f43f5e'>test</text>";
+s+="<circle cx='60' cy='14' r='5' fill='#d4af37'/><text x='70' y='18' font-size='11' fill='#ece6d3'>Sugar 1</text><circle cx='135' cy='14' r='5' fill='#ece6d3'/><text x='145' y='18' font-size='11' fill='#ece6d3'>Sugar 0</text></svg>";
+var vt="";if(stg>=3){vt="<div class='vd'><b>Vote (K = "+K+"):</b> "+nb.map(function(r,j){return "Rank "+(j+1)+": "+f2(r.d)+" ["+r.c+"]"}).join(", ")+"<br>Sugar = 1 → "+v1+" vote"+(v1==1?"":"s")+", Sugar = 0 → "+v0+" vote"+(v0==1?"":"s")+"<br><b>Result: Sugar = "+res+"</b></div>"}else if(stp)vt="<div class='vd'>Step "+(stg+1)+" of 4: "+["Look at the data and the test point.","Compute every distance.","Rank them and mark the K nearest.","Vote and read the result."][stg]+"</div>";
+$("k-o").innerHTML=s+t+vt}
+$("k-k").onchange=function(){K=+this.value;kr()};$("k-x").oninput=function(){tx=parseFloat(this.value)||0;kr()};$("k-y").oninput=function(){ty=parseFloat(this.value)||0;kr()};
+$("k-s").onclick=function(){stp=!stp;stg=stp?0:3;this.textContent="Step-by-step: "+(stp?"ON":"OFF");this.classList.toggle("on",stp);$("k-n").style.display=stp?"":"none";kr()};
+$("k-n").onclick=function(){if(stg<3)stg++;kr()};kr()}
+/* Bayes cards */
+var BZ={post:"<b>Posterior P(h|D)</b>: our confidence that h is true after seeing data D. Example: P(Yes | Sunny, Cool, High, Strong).",lik:"<b>Likelihood P(D|h)</b>: how probable the data is if h is true. Example: P(Sunny | Yes) = 2/9.",pri:"<b>Prior P(h)</b>: belief in h before seeing any data. Example: P(Yes) = 9/14.",evi:"<b>Evidence P(D)</b>: probability of seeing the data. It is the same for all classes, so it only normalizes: v(yes) + v(no)."};
+var bz=$("bz");if(bz){var bt=$("bz-t");function sb(k){bt.innerHTML=BZ[k];bz.querySelectorAll(".pill").forEach(function(p){p.classList.toggle("on",p.dataset.k==k)})}bz.onclick=function(e){var b=e.target.closest(".pill");if(b)sb(b.dataset.k)};bz.onmouseover=function(e){var b=e.target.closest(".pill");if(b)sb(b.dataset.k)};sb("post")}
+/* Solver 1 */
+var n1=$("nb1");if(n1){var PA={t:{m:2,g:2,h:1},f:{m:1,g:2,h:2}},PB={t:{b:1,s:2,q:2},f:{b:2,s:1,q:2}};
+n1.innerHTML="<div class='wrap'><table class='dtl'><tr><th>P</th><th>m</th><th>g</th><th>h</th><th>b</th><th>s</th><th>q</th></tr><tr><td>A or B | C = t</td><td>2/5</td><td>2/5</td><td>1/5</td><td>1/5</td><td>2/5</td><td>2/5</td></tr><tr><td>A or B | C = f</td><td>1/5</td><td>2/5</td><td>2/5</td><td>2/5</td><td>1/5</td><td>2/5</td></tr></table></div><p class='ctl'><label>Pr(C=t) = Pr(C=f) = 1/2</label></p><div class='ctl'><label>A <select id='a1'><option>m</option><option>g</option><option>h</option></select></label><label>B <select id='b1'><option>b</option><option>s</option><option selected>q</option></select></label></div><div id='o1'></div>";
+function r1(){var a=$("a1").value,b=$("b1").value,o="",v={};["t","f"].forEach(function(c){var x=PA[c][a],y=PB[c][b],n=x*y,d=50;v[c]=n/d;o+="<div class='mt'>v(C = "+c+") = P("+c+") · P(A="+a+"|"+c+") · P(B="+b+"|"+c+") = "+fr(1,2)+" × "+fr(x,5)+" × "+fr(y,5)+" = "+fr(n,d)+" = "+fr(frac(n,d).split("/")[0],frac(n,d).split("/")[1])+"</div>"});
+o+="<div class='vd'>"+(v.t==v.f?"Tie: both classes have the same score.":"<b>C = "+(v.t>v.f?"t":"f")+"</b> is more probable, so it is the final class.")+"</div>";$("o1").innerHTML=o}
+$("a1").onchange=r1;$("b1").onchange=r1;r1()}
+/* Solver 2 */
+var n2=$("nb2");if(n2){var T=[["Sunny","Hot","High","Weak","No"],["Sunny","Hot","High","Strong","No"],["Overcast","Hot","High","Weak","Yes"],["Rain","Mild","High","Weak","Yes"],["Rain","Cool","Normal","Weak","Yes"],["Rain","Cool","Normal","Strong","No"],["Overcast","Cool","Normal","Weak","Yes"],["Sunny","Mild","High","Weak","No"],["Sunny","Cool","Normal","Weak","Yes"],["Rain","Mild","Normal","Strong","Yes"],["Sunny","Mild","Normal","Strong","Yes"],["Overcast","Mild","High","Strong","Yes"],["Overcast","Hot","Normal","Weak","Yes"],["Rain","Mild","High","Strong","No"]],
+AT=[["Outlook",["Sunny","Overcast","Rain"],"Sunny"],["Temp",["Hot","Mild","Cool"],"Cool"],["Humidity",["High","Normal"],"High"],["Wind",["Strong","Weak"],"Strong"]];
+function cnt(i,v,c){return T.filter(function(r){return r[i]==v&&r[4]==c}).length}
+var h="<details open><summary>Full dataset (14 days)</summary><div class='wrap'><table class='dtl'><tr><th>Day</th><th>Outlook</th><th>Temp</th><th>Humidity</th><th>Wind</th><th>Play</th></tr>"+T.map(function(r,i){return "<tr><td>"+(i+1)+"</td><td>"+r.join("</td><td>")+"</td></tr>"}).join("")+"</table></div></details><p>P(Yes) = 9/14, P(No) = 5/14. Likelihood tables (counted from the dataset):</p><div class='two'>"+AT.map(function(a,i){return "<div class='wrap'><table class='dtl'><tr><th>"+a[0]+"</th><th>Yes</th><th>No</th></tr>"+a[1].map(function(v){var y=cnt(i,v,"Yes"),n=cnt(i,v,"No");return "<tr><td>"+v+"</td><td>"+y+"/9</td><td>"+(n?n+"/5":"0")+"</td></tr>"}).join("")+"</table></div>"}).join("")+"</div><div class='ctl'>"+AT.map(function(a,i){return "<label>"+a[0]+" <select id='s2"+i+"'>"+a[1].map(function(v){return "<option"+(v==a[2]?" selected":"")+">"+v+"</option>"}).join("")+"</select></label>"}).join("")+"</div><div id='o2'></div>";
+n2.innerHTML=h;
+function r2(){var sel=AT.map(function(a,i){return $("s2"+i).value}),o="",v={},z=false;
+[["Yes",9],["No",5]].forEach(function(c){var p=c[1]/14,fs=["P("+c[0]+")"],tx="<span class='nb'>"+c[1]+"/14</span>";var pr=p,parts=[fr(c[1],14)];sel.forEach(function(s,i){var k=cnt(i,s,c[0]);if(!k)z=true;pr*=k/c[1];parts.push(fr(k,c[1]))});v[c[0]]=pr;o+="<div class='mt'>v<sub>NB</sub>("+c[0]+") = "+parts.join(" × ")+" = "+pr.toFixed(4)+"</div>"});
+var t=v.Yes+v.No,ny=t?v.Yes/t:0,nn=t?v.No/t:0;
+o+="<div class='mt'>normalized: Yes = "+fr(v.Yes.toFixed(4),"("+v.Yes.toFixed(4)+" + "+v.No.toFixed(4)+")")+" = "+ny.toFixed(3)+" &nbsp; | &nbsp; No = "+nn.toFixed(3)+"</div><div class='vd'><b>Play Tennis? "+(v.Yes>v.No?"YES":(v.No>v.Yes?"NO":"tie"))+"</b>"+(z?"<br>A zero count makes that whole product 0 (the slides do not use smoothing).":"")+"</div>";$("o2").innerHTML=o}
+AT.forEach(function(a,i){$("s2"+i).onchange=r2});r2()}
+/* signal + k puzzle */
+var sg=$("sig");if(sg){var pth="";for(var i=0;i<=250;i++){var t=i/50,x=48+t*60,y=70-48*0.82*(Math.sin(2*Math.PI*t/1.05)+Math.sin(6*Math.PI*t/1.05)/3);pth+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}
+var g="";[-2,-1,0,1,2].forEach(function(a){g+="<line x1='48' x2='348' y1='"+(70-a*48)+"' y2='"+(70-a*48)+"' stroke='#2a2515'/><text x='40' y='"+(70-a*48+4)+"' font-size='10' text-anchor='end' fill='#9a927c'>"+a+"</text>"});
+for(var q=0;q<=5;q++)g+="<line y1='-26' y2='166' x1='"+(48+q*60)+"' x2='"+(48+q*60)+"' stroke='#2a2515'/><text x='"+(48+q*60)+"' y='182' font-size='10' text-anchor='middle' fill='#9a927c'>"+q+"</text>";
+sg.innerHTML="<svg class='sv' viewBox='0 -30 380 230'>"+g+"<path d='"+pth+"' fill='none' stroke='#d4af37' stroke-width='2'/><text x='198' y='198' font-size='11' text-anchor='middle' fill='#ece6d3'>Time (milliseconds)</text><text x='12' y='70' font-size='11' fill='#ece6d3' transform='rotate(-90 12 70)' text-anchor='middle'>Amplitude</text></svg><p class='ctl'><label>A repeating waveform is a pattern over time: the same shape repeats about every millisecond.</label></p>"}
+var kp=$("kp");if(kp){var SM=[[388,222],[321,249],[350,305],[270,334],[300,408],[363,432],[365,494],[419,567],[434,319],[486,279],[443,384],[528,382],[559,458],[510,520],[563,559]],SU=[[853,145],[727,206],[896,231],[722,272],[748,333],[822,302],[904,306],[977,248],[1045,255],[1002,327],[1069,319],[945,378],[1020,410]],PZ=[633,355];
+var PT=SM.map(function(p){return {x:p[0],y:p[1],c:"smiley"}}).concat(SU.map(function(p){return {x:p[0],y:p[1],c:"sun"}}));
+kp.innerHTML="<div class='ctl'><label>k <input id='kp-k' type='range' min='1' max='15' value='4' style='width:220px'> <b id='kp-v'>4</b></label></div><div id='kp-o'></div>";
+function kq(){var k=+$("kp-k").value;$("kp-v").textContent=k;var d=PT.map(function(p){return {p:p,d:Math.hypot(p.x-PZ[0],p.y-PZ[1])}}).sort(function(a,b){return a.d-b.d}),nb=d.slice(0,k),sm=nb.filter(function(x){return x.p.c=="smiley"}).length,su=k-sm,ids=nb.map(function(x){return x.p});
+var s="<svg class='sv' viewBox='200 90 920 540'><circle cx='"+PZ[0]+"' cy='"+PZ[1]+"' r='"+(nb[k-1].d+10)+"' fill='rgba(212,175,55,.08)' stroke='#d4af37' stroke-width='5'/>";
+PT.forEach(function(p){var on=ids.indexOf(p)>=0;s+=(on?"<circle cx='"+p.x+"' cy='"+p.y+"' r='24' fill='none' stroke='#10b981' stroke-width='4'/>":"")+"<text x='"+p.x+"' y='"+(p.y+10)+"' font-size='30' text-anchor='middle'>"+(p.c=="sun"?"☀️":"🙂")+"</text>"});
+s+="<text x='"+PZ[0]+"' y='"+(PZ[1]+12)+"' font-size='38' text-anchor='middle'>🧩</text></svg>";
+$("kp-o").innerHTML=s+"<div class='vd'>k = "+k+": "+sm+" smiley"+(sm==1?"":"s")+", "+su+" sun"+(su==1?"":"s")+" → <b>"+(sm>su?"the piece is a smiley":(su>sm?"the piece is a sun":"tie: an even k can tie, so prefer an odd k"))+"</b></div>"}
+$("kp-k").oninput=kq;kq()}
+/* decision tree hints */
+var HT={1:"Entropy of the dataset (9 Yes, 5 No): H(S) = −(9/14)·log₂(9/14) − (5/14)·log₂(5/14) = <b>0.940</b>.",2:"Information gain of each attribute: Outlook <b>0.247</b>, Humidity 0.152, Wind 0.048, Temp 0.029. The largest gain is Outlook, so it is the root.",3:"<b>Outlook</b> → Overcast: Yes. Sunny → test <b>Humidity</b> (High: No, Normal: Yes). Rain → test <b>Wind</b> (Weak: Yes, Strong: No).<br>Test example: Sunny, High → <b>No</b> (same answer as Naïve Bayes)."};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-h]");if(b&&$("dt-h")){$("dt-h").innerHTML=HT[b.dataset.h];document.querySelectorAll("[data-h]").forEach(function(x){x.classList.toggle("on",x==b)})}
+if(e.target.id=="gl"){var br=document.querySelectorAll(".br"),all=Array.prototype.every.call(br,function(x){return x.classList.contains("sa")});br.forEach(function(x){x.classList.toggle("sa",!all)})}});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".c");document.querySelectorAll(".c[data-t]").forEach(function(x){if(x!==c){x.style.transform="";x.removeAttribute("data-t")}});if(!c)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.dataset.t=1;c.style.transform="perspective(700px) rotateX("+(-y*7)+"deg) rotateY("+(x*9)+"deg) translateZ(6px)"});
+})();
+</script>
+
+<footer class="ft">By Alaa Herz</footer>
+</body>
+</html>
